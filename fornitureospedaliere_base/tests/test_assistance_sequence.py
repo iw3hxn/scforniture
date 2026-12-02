@@ -6,7 +6,10 @@ from odoo.tests import TransactionCase, tagged
 
 @tagged("post_install", "-at_install")
 class TestAssistanceSequence(TransactionCase):
-    """6.1 rule: a new order of the Assistenza shop is numbered «26/0185/A», the others keep the sales sequence."""
+    """6.1 rule: a new order of the Assistenza shop is numbered «26/0185/A», the others keep the sales sequence.
+
+    The 6.1 shop is an OCA sale order type in 19: the type gives the team and the number.
+    """
 
     @classmethod
     def setUpClass(cls):
@@ -14,9 +17,16 @@ class TestAssistanceSequence(TransactionCase):
         cls.today = fields.Date.context_today(cls.env["res.users"])
         cls.sequence = cls.env.ref("fornitureospedaliere_base.seq_sale_order_assistance")
         cls._set_next(cls.sequence, cls.today, 185)
-        cls.assistance_team = cls.env["crm.team"].create({"name": "Assistance Test", "order_sequence_id": cls.sequence.id})
+        cls.assistance_team = cls.env["crm.team"].create({"name": "Assistance Test"})
         cls.sales_team = cls.env["crm.team"].create({"name": "Sales Test"})
-        cls.env.company.repair_team_id = cls.assistance_team
+        cls.sales_sequence = cls.env.ref("sale.seq_sale_order")
+        cls.assistance_type = cls.env["sale.order.type"].create(
+            {"name": "Assistance Test", "team_id": cls.assistance_team.id, "sequence_id": cls.sequence.id}
+        )
+        cls.sales_type = cls.env["sale.order.type"].create(
+            {"name": "Sales Test", "team_id": cls.sales_team.id, "sequence_id": cls.sales_sequence.id}
+        )
+        cls.env.company.repair_sale_type_id = cls.assistance_type
         cls.salesman = cls.env["res.users"].create({
             "name": "Salesman Test",
             "login": "fo_salesman_test",
@@ -44,22 +54,32 @@ class TestAssistanceSequence(TransactionCase):
         self.assertTrue(self.sequence.use_date_range)
 
     def test_assistance_order_by_salesman(self):
-        order = self.env["sale.order"].with_user(self.salesman).create({"partner_id": self.partner.id, "team_id": self.assistance_team.id})
+        order = self.env["sale.order"].with_user(self.salesman).create({"partner_id": self.partner.id, "type_id": self.assistance_type.id})
         self.assertEqual(order.name, f"{self.yy}/0185/A")
-        second = self.env["sale.order"].with_user(self.salesman).with_context(default_team_id=self.assistance_team.id).create(
-            {"partner_id": self.partner.id}
-        )
+        self.assertEqual(order.team_id, self.assistance_team)
+        # the form always sends type_id; OCA sale_order_type numbers on the type given in the values
+        second = self.env["sale.order"].with_user(self.salesman).create({"partner_id": self.partner.id, "type_id": self.assistance_type.id})
         self.assertEqual(second.name, f"{self.yy}/0186/A")
 
-    def test_normal_order_keeps_sales_sequence(self):
-        order = self.env["sale.order"].with_user(self.salesman).create({"partner_id": self.partner.id, "team_id": self.sales_team.id})
+    def test_type_changed_on_quotation(self):
+        # the user picks the type after the partner, as in the form: the draft takes the «/A» number
+        order = self.env["sale.order"].with_user(self.salesman).create({"partner_id": self.partner.id, "type_id": self.sales_type.id})
         self.assertFalse(order.name.endswith("/A"), order.name)
+        order.with_user(self.salesman).type_id = self.assistance_type
+        self.assertEqual(order.name, f"{self.yy}/0185/A")
+        self.assertEqual(order.team_id, self.assistance_team)
+
+    def test_normal_order_keeps_sales_sequence(self):
+        order = self.env["sale.order"].with_user(self.salesman).create({"partner_id": self.partner.id, "type_id": self.sales_type.id})
+        self.assertFalse(order.name.endswith("/A"), order.name)
+        self.assertEqual(order.team_id, self.sales_team)
         self.assertEqual(self.sequence.date_range_ids.filtered(lambda r: r.date_from.year == self.today.year).number_next_actual, 185)
 
     def test_order_from_repair_by_salesman(self):
         repair = self.env["repair.order"].with_user(self.salesman).create({"partner_id": self.partner.id})
         repair.with_user(self.salesman).action_create_sale_order()
         order = repair.sale_order_id
+        self.assertEqual(order.type_id, self.assistance_type)
         self.assertEqual(order.team_id, self.assistance_team)
         # as in 6.1: the repair's number, and the «/A» counter does not move
         self.assertEqual(order.name, repair.name)
@@ -68,12 +88,12 @@ class TestAssistanceSequence(TransactionCase):
     def test_yearly_reset(self):
         next_year = date(self.today.year + 1, 1, 15)
         order = self.env["sale.order"].with_user(self.salesman).create(
-            {"partner_id": self.partner.id, "team_id": self.assistance_team.id, "date_order": fields.Datetime.to_datetime(next_year)}
+            {"partner_id": self.partner.id, "type_id": self.assistance_type.id, "date_order": fields.Datetime.to_datetime(next_year)}
         )
         self.assertEqual(order.name, f"{(self.today.year + 1) % 100:02d}/0001/A")
 
     def test_given_name_is_kept(self):
-        order = self.env["sale.order"].create({"partner_id": self.partner.id, "team_id": self.assistance_team.id, "name": "26/0957"})
+        order = self.env["sale.order"].create({"partner_id": self.partner.id, "type_id": self.assistance_type.id, "name": "26/0957"})
         self.assertEqual(order.name, "26/0957")
 
     def test_assistance_order_in_italian(self):
@@ -84,5 +104,5 @@ class TestAssistanceSequence(TransactionCase):
         Order = self.env["sale.order"].with_user(self.salesman).with_context(lang="it_IT")
         new_name = Order.default_get(["name"])["name"]
         self.assertEqual(new_name, "Nuovo")
-        order = Order.create({"partner_id": self.partner.id, "team_id": self.assistance_team.id, "name": new_name})
+        order = Order.create({"partner_id": self.partner.id, "type_id": self.assistance_type.id, "name": new_name})
         self.assertEqual(order.name, f"{self.yy}/0185/A")

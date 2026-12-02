@@ -21,9 +21,12 @@ Idempotent: run it again at the cut-over, after the last delta import, and it re
 import logging
 from datetime import date
 
+import psycopg2.extras
+
 from odoo import Command, fields
 
 from .common import QUIET
+from .sales import shop_order_type
 
 _logger = logging.getLogger("fo_etl")
 
@@ -115,7 +118,7 @@ class AccessStep:
         self.settings()
         self.users()
         self.sequences()
-        self.shop_sequences()
+        self.shop_types()
         self.journals()
         self.invoice_pdf_template()
         self.partner_payment_terms()
@@ -259,26 +262,68 @@ class AccessStep:
                 sequence.number_next_actual = last + 1
             self.report.append(f"sequenza {label}: 6.1 ultimo {last}, 19 prossimo {last + 1} ({sequence.name})")
 
-    def shop_sequences(self):
-        """6.1 sale_shop.sequence_id numbered the new orders of the shop (Assistenza → «26/0184/A», 1.331 orders, none
-        made from a repair: those took the repair number) and res_company.repair_shop_id was the shop of the orders
-        made from a repair. In 19 the shop is a sales team: its «Quotation Sequence» and the company «Repair Sales Team».
+    def shop_types(self):
+        """The 6.1 shop (sale_shop: Vendite, Me.Pa., Assistenza) is an OCA sale order type in 19.
+
+        6.1 sale_shop.sequence_id numbered the new orders of the shop (Vendite and Me.Pa. «2026/0909/V», Assistenza
+        «26/0184/A», 1.331 orders, none made from a repair: those took the repair number) and res_company.repair_shop_id
+        was the shop of the orders made from a repair. The type gives team and number; the company «Repair Order
+        Type» is the type of the repair shop. Every migrated order and its customer invoices get the type of the 6.1
+        shop, in SQL: the names stay the 6.1 ones and nothing else is recomputed.
         """
-        sequences = {seq61: self._target(how) for _label, how, seq61, *_rest in SEQUENCES if how[0] == "code"}
-        standard = self.env["ir.sequence"].search([("code", "=", "sale.order"), ("company_id", "in", (False, self.company.id))], limit=1)
-        Team = self.env["crm.team"].with_context(active_test=False)
-        for row in self.etl.rows("SELECT id, name, sequence_id FROM sale_shop ORDER BY id"):
-            team = Team.browse(self.etl.new_id("sale_shop", row["id"]))
+        Type = self.env["sale.order.type"].with_context(active_test=False)
+        for row in self.etl.rows("SELECT id, name FROM sale_shop ORDER BY id"):
+            team = self.etl.new_id("sale_shop", row["id"])
             if not team:
                 self.etl.issue("shop_not_migrated", "sale_shop", row["id"], row["name"], "negozio 6.1 senza team 19")
                 continue
-            sequence = sequences.get(row["sequence_id"]) or self.env["ir.sequence"]
-            # the standard sales sequence stays the default one, not a team sequence
-            team.order_sequence_id = False if sequence == standard else sequence
-            self.report.append(f"team «{team.name}»: numerazione {team.order_sequence_id.name or standard.name}")
+            sale_type = Type.browse(shop_order_type(self.etl, row["id"], team))
+            # why: the sales step creates the type once; a re-run brings back the 6.1 sequence and team
+            sale_type.write({"team_id": team, "active": True})
+            self.report.append(f"tipo d'ordine «{sale_type.name}»: team «{sale_type.team_id.name}», numerazione {sale_type.sequence_id.name}")
+        # the OCA default type «Normal Order» has no 6.1 shop: archived, so that a new order proposes the first shop
+        normal = self.env.ref("sale_order_type.normal_sale_type", raise_if_not_found=False)
+        if normal and normal.active and not self.env["sale.order"].search_count([("type_id", "=", normal.id)], limit=1):
+            normal.active = False
         repair_shop = self.etl.rows("SELECT repair_shop_id FROM res_company WHERE id = 1")[0]["repair_shop_id"]
-        self.company.repair_team_id = Team.browse(self.etl.new_id("sale_shop", repair_shop))
-        self.report.append(f"team degli ordini da riparazione: «{self.company.repair_team_id.name}»")
+        self.company.repair_sale_type_id = Type.browse(self.etl.new_id("sale_shop_type", repair_shop))
+        self.report.append(f"tipo d'ordine degli ordini da riparazione: «{self.company.repair_sale_type_id.name}»")
+        self._order_types()
+
+    def _order_types(self):
+        """type_id of every migrated order from its 6.1 shop, then of the customer invoices of those orders."""
+        orders = self.etl.id_map("sale_order")
+        types = self.etl.id_map("sale_shop_type")
+        values = [(orders[r["id"]], types[r["shop_id"]]) for r in self.etl.rows("SELECT id, shop_id FROM sale_order")
+                  if r["id"] in orders and r["shop_id"] in types]
+        self.env.flush_all()
+        cr = self.env.cr
+        if values:
+            psycopg2.extras.execute_values(
+                cr._obj,
+                """UPDATE sale_order AS s SET type_id = v.type_id FROM (VALUES %s) AS v(id, type_id)
+                   WHERE s.id = v.id AND s.type_id IS DISTINCT FROM v.type_id""",
+                values,
+                page_size=len(values),  # one statement, so that rowcount counts every order
+            )
+        orders_set = cr.rowcount if values else 0
+        # an invoice takes the type of its orders when they agree (6.1 grouped invoices of one shop only)
+        cr.execute("""
+            UPDATE account_move AS m SET sale_type_id = t.type_id
+              FROM (SELECT l.move_id, min(so.type_id) AS type_id
+                      FROM sale_order_line_invoice_rel r
+                      JOIN account_move_line l ON l.id = r.invoice_line_id
+                      JOIN sale_order_line sol ON sol.id = r.order_line_id
+                      JOIN sale_order so ON so.id = sol.order_id
+                     WHERE so.type_id IS NOT NULL
+                     GROUP BY l.move_id HAVING count(DISTINCT so.type_id) = 1) AS t
+             WHERE m.id = t.move_id AND m.move_type IN ('out_invoice', 'out_refund')
+               AND m.sale_type_id IS DISTINCT FROM t.type_id""")
+        invoices_set = cr.rowcount
+        self.env.invalidate_all()
+        cr.execute("SELECT coalesce(t.name->>'it_IT', t.name->>'en_US'), count(*) FROM sale_order s LEFT JOIN sale_order_type t ON t.id = s.type_id GROUP BY 1 ORDER BY 1")
+        by_type = ", ".join(f"{name or 'senza tipo'} {count}" for name, count in cr.fetchall())
+        self.report.append(f"tipo d'ordine scritto su {orders_set} ordini e {invoices_set} fatture; ordini per tipo: {by_type}")
 
     # --------------------------------------------------------------- journals
     def journals(self):
@@ -399,9 +444,9 @@ class AccessStep:
 
         order = env["sale.order"].with_context(**QUIET).create({"partner_id": partner.id, "order_line": [Command.create({"product_id": product.id, "product_uom_qty": 1})]})
         out.append(f"sale.order {order.name} (validità fino al {order.validity_date})")
-        if self.company.repair_team_id.order_sequence_id:
-            assistance = env["sale.order"].with_context(**QUIET).create({"partner_id": partner.id, "team_id": self.company.repair_team_id.id})
-            out.append(f"sale.order {self.company.repair_team_id.name} {assistance.name}")
+        for sale_type in env["sale.order.type"].search([("company_id", "in", (False, self.company.id))]):
+            typed = env["sale.order"].with_context(**QUIET).create({"partner_id": partner.id, "type_id": sale_type.id})
+            out.append(f"sale.order tipo {sale_type.name}: {typed.name} (team {typed.team_id.name})")
         purchase = env["purchase.order"].with_context(**QUIET).create({"partner_id": supplier.id, "order_line": [Command.create({"product_id": product.id, "product_qty": 1})]})
         out.append(f"purchase.order {purchase.name}")
 

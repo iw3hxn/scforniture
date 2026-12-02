@@ -22,7 +22,7 @@ invoice status come back; qty_delivered is computed from the pickings of the pic
 
 Shared reference data created here when missing, bound fo61 so other steps reuse it: payment terms
 (``account_payment_term_<id>``), sale channels (``sale_shop_<id>``, the same binding of the purchases step),
-price lists (``product_pricelist_<id>``, rules ``product_pricelist_item_<id>``), sale kits (``mrp_bom_<id>``).
+sale order types (``sale_shop_type_<id>``, the 6.1 shop with its numbering: see ``shop_order_type``), price lists (``product_pricelist_<id>``, rules ``product_pricelist_item_<id>``), sale kits (``mrp_bom_<id>``).
 
 Run per year (``--year 2015``) or all at once.
 """
@@ -43,6 +43,9 @@ from odoo.tools import plaintext2html
 
 from .common import QUIET
 from .taxes import TaxStep
+
+# 6.1 ir_sequence of a shop → code of the 19 sequence of its order type (access.SEQUENCES continues the counters)
+SHOP_SEQUENCES = {35: "sale.order", 65: "sale.order.assistance"}
 
 _logger = logging.getLogger("fo_etl")
 
@@ -110,6 +113,51 @@ def _at_midnight(day):
 
 def _money(value):
     return f"{float(value or 0):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+
+def shop_order_type(etl, shop_id, team_id):
+    """6.1 sale.shop → OCA sale order type, bound ``sale_shop_type_<id>`` (``sale_shop_<id>`` is the crm.team).
+
+    The type carries what the 6.1 shop gave a new order and 19 can hold: the team (channel), the numbering
+    (Vendite and Me.Pa. «2026/0909/V», Assistenza «26/0185/A») and the warehouse. Not the price list and the payment
+    term: the shops had «Public Pricelist» and «30 Days End of Month», but the orders took the partner's ones (15.385
+    orders on price list 97 of 375 partners, payment term 1 on none of the 6 most used); on the type they would
+    override the partner's in every new order. A type of the same team made by the module migration is reused.
+    """
+    if not shop_id:
+        return False
+    found = etl.new_id("sale_shop_type", shop_id)
+    if found:
+        return found
+    env = etl.env
+    shop = etl.rows("SELECT id, name, sequence_id, sequence, warehouse_id FROM sale_shop WHERE id = %s", (shop_id,))[0]
+    company = env.company
+    Type = env["sale.order.type"].with_context(active_test=False)
+    sale_type = Type.search([("team_id", "=", team_id), ("company_id", "in", (False, company.id))], limit=1)
+    code = SHOP_SEQUENCES.get(shop["sequence_id"])
+    sequence = env["ir.sequence"]
+    if code:
+        sequence = env["ir.sequence"].search([("code", "=", code), ("company_id", "in", (False, company.id))], limit=1)
+    else:
+        etl.issue("shop_sequence_unmapped", "sale_shop", shop_id, shop["name"], f"sequenza 6.1 {shop['sequence_id']} senza equivalente: tipo con la numerazione standard")
+    warehouses = env["stock.warehouse"].search([("company_id", "=", company.id)])
+    vals = {
+        "name": shop["name"],
+        "team_id": team_id,
+        "sequence_id": sequence.id or env.ref("sale.seq_sale_order").id,
+        "sequence": shop["sequence"],
+        "company_id": company.id,
+        # one warehouse in 6.1 («Sede SC», all three shops) and in 19
+        "warehouse_id": warehouses.id if len(warehouses) == 1 else False,
+        "active": True,
+    }
+    if sale_type:
+        sale_type.with_context(**QUIET).write(vals)
+    else:
+        sale_type = Type.with_context(**QUIET).create(vals)
+    etl.bind("sale_shop_type", "sale.order.type", [(shop_id, sale_type.id)])
+    return sale_type.id
 
 
 class SaleStep:
@@ -472,6 +520,7 @@ class SaleStep:
             "origin": _clean(order["origin"]),
             "user_id": self.etl.new_id("res_users", order["user_id"]),
             "team_id": self._team(order["shop_id"]),
+            "type_id": shop_order_type(self.etl, order["shop_id"], self._team(order["shop_id"])),
             "payment_term_id": self.etl.new_id("account_payment_term", order["payment_term"]),
             "fiscal_position_id": fiscal_position,
             "note": plaintext2html(order["note"]) if _clean(order["note"]) else False,

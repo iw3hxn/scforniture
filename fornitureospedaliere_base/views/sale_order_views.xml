@@ -60,7 +60,6 @@
         <field name="arch" type="xml">
             <xpath expr="//group[@name='left']" position="inside">
                 <field name="note"/>
-                <field name="order_sequence_id" groups="base.group_system" options="{'no_create': True}"/>
             </xpath>
         </field>
     </record>
@@ -71,7 +70,7 @@
         <field name="inherit_id" ref="base.view_company_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='currency_id']" position="after">
-                <field name="repair_team_id" options="{'no_create': True}"/>
+                <field name="repair_sale_type_id" options="{'no_create': True}"/>
             </xpath>
         </field>
     </record>

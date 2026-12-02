@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo noupdate="1">
     <!-- OpenERP 6.1 «Sales Order Assistenza» (ir_sequence 65): 26/0185/A, yearly reset.
-         Used by the sales team that carries it in «Quotation Sequence»; the migration sets the next number. -->
+         Entry sequence of the sale order type «Assistenza» (OCA sale_order_type); the migration sets the next number. -->
     <record id="seq_sale_order_assistance" model="ir.sequence">
         <field name="name">Sales Order Assistance</field>
         <field name="code">sale.order.assistance</field>

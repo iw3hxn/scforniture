@@ -59,31 +59,13 @@ class SaleOrder(models.Model):
         help="Date the order was confirmed in OpenERP 6.1. Printed in the order references of invoices.",
     )
     # «Ns. referente» del 6.1 (section_id, un team per persona con il telefono nella nota): su 44.475 ordini 6.1.
-    # Non è team_id, che qui porta il canale (Vendite / Me.Pa. / Assistenza).
+    # Non è team_id, che qui porta il canale (Vendite / Me.Pa. / Assistenza): il 6.1 sale_shop è il tipo d'ordine
+    # (OCA sale_order_type), che dà team e numerazione («2026/0909/V», Assistenza «26/0185/A»).
     referent_team_id = fields.Many2one(
         "crm.team",
         string="Our Contact",
         help="Our person in charge of the order, printed on the quotation with the note of the team.",
     )
-
-    @api.model_create_multi
-    def create(self, vals_list):
-        # 6.1 sale_order_version: a new order of a shop with its own sequence took the number from it (shop
-        # Assistenza «26/0184/A», 1.331 orders 2015-2026); the others keep the standard «2026/0909/V»
-        new = self.env._("New")
-        default_team = self.env.context.get("default_team_id")
-        for vals in vals_list:
-            if vals.get("name", new) != new:
-                continue
-            # why: a salesman reads the team but the sequence is read here only to draw the number
-            sequence = self.env["crm.team"].browse(vals.get("team_id") or default_team).sudo().order_sequence_id
-            if not sequence:
-                continue
-            seq_date = None
-            if vals.get("date_order"):
-                seq_date = fields.Datetime.context_timestamp(self, fields.Datetime.to_datetime(vals["date_order"]))
-            vals["name"] = sequence.with_company(vals.get("company_id")).next_by_id(sequence_date=seq_date)
-        return super().create(vals_list)
 
 
 class CrmTeam(models.Model):
@@ -92,11 +74,6 @@ class CrmTeam(models.Model):
     note = fields.Text(
         string="Notes",
         help="Printed next to the name when the team is the contact person of an order (e.g. a phone number).",
-    )
-    order_sequence_id = fields.Many2one(
-        "ir.sequence",
-        string="Quotation Sequence",
-        help="Numbers the new quotations of this team instead of the standard sales order sequence.",
     )
 
 

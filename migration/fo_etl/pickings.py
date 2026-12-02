@@ -33,6 +33,7 @@ odd or missing dates included), links backorders and writes the verification in 
 import csv
 import logging
 import os
+import re
 from collections import Counter, defaultdict
 
 import psycopg2.extras
@@ -81,6 +82,8 @@ APPEARANCES = {
     "CARTONI-PALLETS": "l10n_it_delivery_note.goods_appearance_CBA",
 }
 INVOICE_STATUS = {"invoiced": "invoiced", "2binvoiced": "to invoice", "none": "no"}
+# 6.1 customer invoice origin «OUT/30678:2026/0731/V V.2, OUT/30679:2026/0731/V V.2»: the pickings it was made from
+ORIGIN_PICKING = re.compile(r"\bOUT/\d+")
 
 
 def _clean(value):
@@ -135,6 +138,7 @@ class PickingStep:
             self._fix_kit_prices(self.env["stock.delivery.note"].search([]))
         if not self.year:
             self._backorders()
+            self._invoice_from_ddt()
         self._rebuild_quants()
         if not self.year:
             self._verify()
@@ -744,6 +748,125 @@ class PickingStep:
         self.env.flush_all()
         self._execute_values("UPDATE stock_picking AS p SET backorder_id = v.bo FROM (VALUES %s) AS v(id, bo) WHERE p.id = v.id", values)
         _logger.info("pickings: %s backorder links", len(values))
+
+    # =========================================== invoicing from the DDT
+    def _invoice_from_ddt(self):
+        """Customers are invoiced from the DDT, as in 6.1: invoice ↔ DDT links, DDT invoice status, setup.
+
+        6.1 (01/12/2026 dump): the «Vendite» shop orders are ``order_policy = picking`` (8.143 pickings invoiced from
+        the picking, 5 still «2binvoiced»), the «Assistenza» ones ``manual`` (invoiced from the order). The invoice
+        made from pickings names them in ``origin``; ``account_invoice.picking_id`` is never filled.
+        """
+        self._ddt_invoicing_setup()
+        self._ddt_invoice_links()
+        self._ddt_invoice_states()
+
+    def _ddt_invoicing_setup(self):
+        env = self.env
+        # why: l10n_it_delivery_note depends on l10n_it_stock_ddt (it cannot be uninstalled), which draws a second,
+        # hidden DDT number on every validated delivery from the operation type sequence: without the sequence it
+        # draws none, and the only DDT number is the one of the delivery note
+        types = env["stock.picking.type"].with_context(active_test=False).search([("l10n_it_ddt_sequence_id", "!=", False)])
+        sequences = types.l10n_it_ddt_sequence_id
+        if types:
+            types.write({"l10n_it_ddt_sequence_id": False})
+            sequences.filtered("active").action_archive()
+            _logger.info("pickings: l10n_it_stock_ddt sequence removed from %s operation types", len(types))
+        # why: «Create invoice» on a DDT refuses products invoiced on ordered quantities; goods are invoiced on the
+        # delivered ones (6.1 order_policy «picking»). Written in SQL: the sale lines do not depend on the product
+        # policy (sale_order_line._compute_qty_to_invoice), so the imported history does not change
+        env.cr.execute("UPDATE product_template SET invoice_policy = 'delivery' WHERE type = 'consu' AND invoice_policy IS DISTINCT FROM 'delivery'")
+        _logger.info("pickings: %s goods set to invoice on delivered quantities", env.cr.rowcount)
+        env["product.template"].invalidate_model(["invoice_policy"])
+        env["ir.default"].set("product.template", "invoice_policy", "delivery")
+
+    def _ddt_invoice_links(self):
+        """DDT ↔ customer invoice from the 6.1 origin; the links the origin contradicts are removed."""
+        cr = self.env.cr
+        self.env.flush_all()
+        picking61 = {r["name"]: r["id"] for r in self.etl.rows("SELECT id, name FROM stock_picking WHERE type = 'out'")}
+        cr.execute("SELECT id, delivery_note_id FROM stock_picking WHERE delivery_note_id IS NOT NULL")
+        note_of = dict(cr.fetchall())
+        cr.execute("SELECT id, state FROM stock_delivery_note")
+        note_state = dict(cr.fetchall())
+        named = {}
+        for row in self.etl.rows("SELECT id, origin FROM account_invoice WHERE type IN ('out_invoice', 'out_refund') AND origin ~ 'OUT/'"):
+            invoice = self.etl.new_id("account_invoice", row["id"])
+            if not invoice:
+                continue
+            notes = set()
+            for name in ORIGIN_PICKING.findall(row["origin"]):
+                note = note_of.get(self.etl.new_id("stock_picking", picking61.get(name)))
+                if not note:
+                    self.etl.issue("ddt_invoice_origin_unknown", "account_invoice", row["id"], name,
+                                   f"origine «{row['origin']}»: il picking non ha un DDT in 19")
+                elif note_state[note] == "cancel":
+                    self.etl.issue("ddt_invoice_cancelled", "account_invoice", row["id"], name,
+                                   "la fattura nomina un picking annullato in 6.1: DDT annullato, non collegato")
+                else:
+                    notes.add(note)
+            named[invoice] = notes
+        cr.execute("SELECT delivery_note_id, invoice_id FROM stock_delivery_note_account_invoice_rel")
+        existing = set(cr.fetchall())
+        wrong = [(note, invoice) for note, invoice in existing if invoice in named and note not in named[invoice]]
+        missing = [(note, invoice) for invoice, notes in named.items() for note in notes if (note, invoice) not in existing]
+        if wrong:
+            # why: the links deduced from the order lines join every invoice of a multi-delivery order to every DDT
+            cr.execute("DELETE FROM stock_delivery_note_account_invoice_rel WHERE (delivery_note_id, invoice_id) IN %s", (tuple(wrong),))
+        self._execute_values("INSERT INTO stock_delivery_note_account_invoice_rel (delivery_note_id, invoice_id) VALUES %s ON CONFLICT DO NOTHING", missing)
+        _logger.info("pickings: DDT ↔ invoice links from the 6.1 origin: %s added, %s removed", len(missing), len(wrong))
+
+    def _ddt_invoice_states(self):
+        """Invoice status of the outgoing DDT as in 6.1: to invoice, invoiced, nothing to invoice.
+
+        A DDT is «to invoice» when one of its pickings is «2binvoiced» in 6.1, «invoiced» when all are invoiced or an
+        invoice names it; the state follows (confirm / invoiced), drafts and cancelled DDT stay as they are.
+        """
+        cr = self.env.cr
+        self.env.flush_all()
+        invoice_state61 = {r["id"]: r["invoice_state"] for r in self.etl.rows("SELECT id, invoice_state FROM stock_picking WHERE type = 'out'")}
+        reverse = self._reverse("stock_picking")
+        cr.execute("""SELECT n.id, n.state, array_agg(p.id), bool_and(p.state = 'done'),
+                             EXISTS (SELECT 1 FROM stock_delivery_note_account_invoice_rel r JOIN account_move m ON m.id = r.invoice_id
+                                     WHERE r.delivery_note_id = n.id AND m.state != 'cancel')
+                      FROM stock_delivery_note n JOIN stock_delivery_note_type t ON t.id = n.type_id
+                      JOIN stock_picking p ON p.delivery_note_id = n.id
+                      WHERE t.code = 'outgoing' AND n.state != 'cancel' GROUP BY n.id""")
+        values = []
+        for note, state, pickings, done, linked in cr.fetchall():
+            status61 = {invoice_state61.get(reverse.get(picking)) for picking in pickings}
+            if "2binvoiced" in status61:
+                status = "to invoice"
+            elif status61 == {"invoiced"} or linked:
+                status = "invoiced"
+            else:
+                status = "no"
+            if not done:
+                new_state = "draft"
+            else:
+                new_state = "invoiced" if status == "invoiced" else "confirm"
+            values.append((note, new_state, status))
+        self._execute_values(
+            "UPDATE stock_delivery_note AS n SET state = v.state, invoice_status = v.status FROM (VALUES %s) AS v(id, state, status) "
+            "WHERE n.id = v.id AND (n.state, n.invoice_status) IS DISTINCT FROM (v.state, v.status)", values)
+        # the lines follow the DDT: a line without an order line is never «to invoice» (nothing to invoice it from)
+        self._execute_values(
+            "UPDATE stock_delivery_note_line AS l SET invoice_status = CASE WHEN v.status = 'to invoice' AND l.sale_line_id IS NULL THEN 'no' ELSE v.status END "
+            "FROM (VALUES %s) AS v(id, state, status) WHERE l.delivery_note_id = v.id", values)
+        # a cancelled DDT has nothing to invoice, whatever its picking said in 6.1
+        cr.execute("""UPDATE stock_delivery_note_line l SET invoice_status = 'no' FROM stock_delivery_note n
+                      WHERE n.id = l.delivery_note_id AND n.state = 'cancel' AND l.invoice_status != 'no'""")
+        cr.execute("UPDATE stock_delivery_note SET invoice_status = 'no' WHERE state = 'cancel' AND invoice_status != 'no'")
+        self.env.invalidate_all()
+        # the order lines of the DDT to invoice are proposed again (fornitureospedaliere_base, stock_delivery_note.py)
+        to_invoice = [note for note, _s, status in values if status == "to invoice"]
+        lines = self.env["stock.delivery.note"].browse(to_invoice).line_ids.sale_line_id
+        if lines:
+            self.env.add_to_compute(lines._fields["invoice_status"], lines)
+            self.env.flush_all()
+            self.env.add_to_compute(lines.order_id._fields["invoice_status"], lines.order_id)
+            self.env.flush_all()
+        _logger.info("pickings: outgoing DDT invoice status %s", dict(Counter((s, st) for _n, s, st in values)))
 
     def _rebuild_quants(self):
         """Quants = sum of the done move lines by product, internal location and lot.

@@ -631,15 +631,6 @@ msgid "Notes printed on the invoice of the repair."
 msgstr "Note riportate sulla fattura della riparazione."
 
 #. module: fornitureospedaliere_base
-#: model:ir.model.fields,help:fornitureospedaliere_base.field_crm_team__order_sequence_id
-msgid ""
-"Numbers the new quotations of this team instead of the standard sales order "
-"sequence."
-msgstr ""
-"Numera i nuovi preventivi di questo team al posto della numerazione standard"
-" degli ordini di vendita."
-
-#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__legacy_state
 msgid "OpenERP 6.1 State"
 msgstr "Stato OpenERP 6.1"
@@ -759,11 +750,6 @@ msgid "Quotation Option"
 msgstr "Opzione"
 
 #. module: fornitureospedaliere_base
-#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__order_sequence_id
-msgid "Quotation Sequence"
-msgstr "Numerazione preventivi"
-
-#. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__ready
 msgid "Ready to Repair"
 msgstr "Pronto per la riparazione"
@@ -816,9 +802,9 @@ msgid "Repair Order"
 msgstr "Ordine di riparazione"
 
 #. module: fornitureospedaliere_base
-#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__repair_team_id
-msgid "Repair Sales Team"
-msgstr "Team vendite delle riparazioni"
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__repair_sale_type_id
+msgid "Repair Order Type"
+msgstr "Tipo d'ordine delle riparazioni"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__quotation_id
@@ -891,13 +877,13 @@ msgid "Sales Team"
 msgstr "Team di vendita"
 
 #. module: fornitureospedaliere_base
-#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_company__repair_team_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_company__repair_sale_type_id
 msgid ""
-"Sales team given to the sales orders created from a repair order; its "
-"quotation sequence numbers them."
+"Type given to the sales orders created from a repair order. The order keeps "
+"the number of the repair."
 msgstr ""
-"Team vendite assegnato agli ordini di vendita creati da una riparazione; la "
-"sua numerazione preventivi li numera."
+"Tipo dato agli ordini di vendita creati da una riparazione. L'ordine tiene "
+"il numero della riparazione."
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__send_to_customer

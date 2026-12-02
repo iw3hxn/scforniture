@@ -85,10 +85,10 @@ class RepairOrder(models.Model):
     def _get_sale_order_values(self):
         # why: in 6.1 the orders made from a repair went to the company repair shop (Assistenza) and took the
         # repair's number («26/0957» for RO 26/0957: 34.082 orders, none in the «/A» series, which is for the
-        # direct Assistenza quotations only); in 19 the shop is a sales team
+        # direct Assistenza quotations only); in 19 the shop is a sale order type, which also gives the team
         values = super()._get_sale_order_values()
-        team = self.company_id.repair_team_id
-        if team:
-            values["team_id"] = team.id
+        sale_type = self.company_id.repair_sale_type_id
+        if sale_type:
+            values["type_id"] = sale_type.id
         values["name"] = self.name
         return values

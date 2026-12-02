@@ -8,3 +8,4 @@ from . import account_move
 from . import res_partner
 from . import res_users
 from . import res_company
+from . import stock_delivery_note
