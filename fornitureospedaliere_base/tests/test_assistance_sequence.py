@@ -93,8 +93,8 @@ class TestAssistanceSequence(TransactionCase):
         self.assertEqual(order.name, f"{(self.today.year + 1) % 100:02d}/0001/A")
 
     def test_given_name_is_kept(self):
-        order = self.env["sale.order"].create({"partner_id": self.partner.id, "type_id": self.assistance_type.id, "name": "26/0957"})
-        self.assertEqual(order.name, "26/0957")
+        order = self.env["sale.order"].create({"partner_id": self.partner.id, "type_id": self.assistance_type.id, "name": "TEST/GIVEN/0001"})  # a name not used by the migrated orders
+        self.assertEqual(order.name, "TEST/GIVEN/0001")
 
     def test_assistance_order_in_italian(self):
         # the web client sends the default name of sale, translated («Nuovo» for the 6.1 users, all it_IT)

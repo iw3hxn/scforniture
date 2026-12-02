@@ -49,6 +49,17 @@ LAZY_STEPS = {
     "complete": ("complete", "CompleteStep"),
     "access": ("access", "AccessStep"),
     "settings": ("settings", "SettingsStep"),
+    # moduli_61_19.md §2-§3 (A1-A9, D1-D13), approved 02/12/2026
+    "price_history": ("price_history", "PriceHistoryStep"),
+    "fiscal_years": ("fiscal_years", "FiscalYearStep"),
+    "sales_extra": ("sales_extra", "SalesExtraStep"),
+    "riba_history": ("riba_history", "RibaHistoryStep"),
+    "vat_settlements": ("vat_settlements", "VatSettlementStep"),
+    "partners_extra": ("partners_extra", "PartnersExtraStep"),
+    "expenses": ("expenses", "ExpensesStep"),
+    "flows": ("flows", "FlowStep"),
+    "sales_status": ("sales_extra", "SaleInvoiceStatusStep"),
+    "tools": ("tools", "ToolsStep"),
 }
 
 STEPS = {"partners": PartnerStep, "products": ProductStep, "equipment": EquipmentStep, "accounts": AccountStep, "taxes": TaxStep, "stamp": StampStep, "invoices": InvoiceStep, "moves": MoveStep, "reconcile": ReconcileStep, "verify": VerifyStep}

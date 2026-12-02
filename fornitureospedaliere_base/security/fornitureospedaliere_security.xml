@@ -1,0 +1,22 @@
+<odoo>
+    <!-- The three reviews of OpenERP 6.1 sale_order_confirm (groups sale.verify_technical, sale.verify_manager,
+         sale.verify_supervisor_validation): reviewers of the sale order tier definitions (OCA sale_tier_validation).
+         The definitions are created by the migration, because they point to the migrated order types. -->
+    <record id="group_sale_technical_validation" model="res.groups">
+        <field name="name">Sales: Technical Validation</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="comment">Reviews the quotations that need a technical check before confirmation.</field>
+    </record>
+
+    <record id="group_sale_manager_validation" model="res.groups">
+        <field name="name">Sales: Manager Validation</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="comment">Reviews the quotations that need the approval of the person in charge.</field>
+    </record>
+
+    <record id="group_sale_customer_validation" model="res.groups">
+        <field name="name">Sales: Customer Order Validation</field>
+        <field name="implied_ids" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+        <field name="comment">Records that the customer accepted the quotation, so that it can be confirmed.</field>
+    </record>
+</odoo>

@@ -1,3 +1,17 @@
+## 19.0.1.2.0 (2026-12-02)
+
+### Features
+
+- I preventivi di Vendite e Me.Pa. si confermano dopo l'approvazione «Validazione ordine cliente» (modulo OCA sale_tier_validation), come il passo «Confirm by Customer» della 6.1: chi vende preme Richiedi validazione, il responsabile Valida, poi si conferma. I preventivi in attesa del cliente in 6.1 hanno già la richiesta aperta. Le approvazioni tecnica e del responsabile ci sono, spente come in 6.1.
+  Dove: Vendite > Ordini > Preventivi
+  Come provarlo: confermare un preventivo di tipo Vendite: Odoo chiede l'approvazione; un utente del gruppo «Vendite: validazione ordine cliente» preme Valida
+- Alla conferma di un ordine i prodotti acquistati su ordine generano una richiesta d'acquisto approvata (modulo OCA purchase_request), con la quantità che manca a magazzino, il fornitore preferito della riga e il cliente; chi compra la trasforma in ordine fornitore con Crea RdP.
+  Dove: Vendite > Ordini > bottone Richieste d'acquisto; Acquisti > Ordini > Righe richieste di acquisto
+  Come provarlo: confermare un ordine con un prodotto senza giacenza e un fornitore sulla riga: compare il bottone Richieste d'acquisto
+- Storico prezzi del prodotto: ogni variazione del prezzo di vendita e del costo, con data e utente, comprese le 499.119 righe della 6.1. Lo vedono i responsabili di Vendite e Acquisti.
+  Dove: prodotto > Altro > Storico prezzi; Vendite > Prodotti > Storico prezzi
+  Come provarlo: cambiare il prezzo di vendita di un prodotto e aprire Storico prezzi
+
 ## 19.0.1.1.0 (2026-12-02)
 
 ### Features

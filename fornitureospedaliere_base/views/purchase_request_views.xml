@@ -1,0 +1,13 @@
+<odoo>
+    <record id="purchase_request_purchase_request_line_tree_inherit" model="ir.ui.view">
+        <field name="name">purchase.request.purchase.request.line.tree.inherit</field>
+        <field name="model">purchase.request.line</field>
+        <field name="inherit_id" ref="purchase_request.purchase_request_line_tree"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='supplier_id']" position="before">
+                <field name="sale_partner_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

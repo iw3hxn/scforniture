@@ -7,6 +7,15 @@
         <field name="arch" type="xml">
             <!-- the team decides the number when the order is created (Assistenza «26/0185/A», else «2026/0910/V»), as
                  the 6.1 shop on top of the form: it cannot stay in the «Other Info» tab -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_purchase_requests" type="object" class="oe_stat_button" icon="fa-shopping-basket"
+                        help="Purchase requests created by the confirmation for the products bought on order, with the supplier of the line. The buyers turn them into purchase orders."
+                        groups="purchase_request.group_purchase_request_user,purchase_request.group_purchase_request_manager"
+                        invisible="not purchase_request_count">
+                    <field name="purchase_request_count" widget="statinfo" string="Purchase Requests"/>
+                </button>
+            </xpath>
+
             <xpath expr="//group[@name='order_details']/field[@name='validity_date']" position="before">
                 <xpath expr="//group[@name='sales_person']/field[@name='team_id']" position="move"/>
             </xpath>

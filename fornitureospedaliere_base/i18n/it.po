@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 23:17+0000\n"
-"PO-Revision-Date: 2026-12-01 23:17+0000\n"
+"POT-Creation-Date: 2026-12-02 13:52+0000\n"
+"PO-Revision-Date: 2026-12-02 13:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: it\n"
@@ -159,6 +159,15 @@ msgstr ""
 " il loro risultato."
 
 #. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.product_product_template_form_view_inherit
+msgid ""
+"Changes of the sales price and of the cost of this product, with date and "
+"user, also from OpenERP 6.1."
+msgstr ""
+"Variazioni del prezzo di vendita e del costo di questo prodotto, con data e "
+"utente, anche quelle di OpenERP 6.1."
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__customer_code
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__customer_code
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__customer_code
@@ -262,6 +271,26 @@ msgid "Convention Code"
 msgstr "Codice commessa convenzione"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__create_uid
+msgid "Created by"
+msgstr "Creato da"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__create_date
+msgid "Created on"
+msgstr "Creato il"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__currency_id
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_request_line__sale_partner_id
+msgid "Customer"
+msgstr "Cliente"
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__customer_address_id
 msgid "Customer Address"
 msgstr "Indirizzo cliente"
@@ -303,6 +332,12 @@ msgstr "In attesa del cliente"
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__payment_issue
 msgid "Customer with Payment Issues"
 msgstr "Cliente con problemi di pagamento"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__date
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.product_price_history_view_search
+msgid "Date"
+msgstr "Data"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__confirmation_date
@@ -364,8 +399,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_product__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_template__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_request_line__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__display_name
@@ -374,6 +413,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_move__display_name
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_rule__display_name
 msgid "Display Name"
 msgstr "Nome visualizzato"
 
@@ -456,8 +496,12 @@ msgstr "Ore"
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_product__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_template__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_request_line__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__id
@@ -466,6 +510,7 @@ msgstr "Ore"
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_move__id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_rule__id
 msgid "ID"
 msgstr "ID"
 
@@ -563,6 +608,16 @@ msgid "Lab Hours"
 msgstr "Ore laboratorio"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__write_uid
+msgid "Last Updated by"
+msgstr "Ultimo aggiornamento di"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__write_date
+msgid "Last Updated on"
+msgstr "Ultimo aggiornamento il"
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__note
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_move__note
 msgid "Line Note"
@@ -572,6 +627,11 @@ msgstr "Nota di riga"
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order_line__is_free
 msgid "Line delivered without charge to the customer."
 msgstr "Riga consegnata al cliente senza addebito."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_purchase_request_line__sale_line_id
+msgid "Line of the confirmed sale order that needs this purchase."
+msgstr "Riga dell'ordine di vendita confermato che richiede questo acquisto."
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__wait_manager_validation
@@ -600,10 +660,14 @@ msgid "Multiple Discount"
 msgstr "Sconto multiplo"
 
 #. module: fornitureospedaliere_base
-#. odoo-python
-#: code:addons/fornitureospedaliere_base/models/sale_order.py:0
-msgid "New"
-msgstr "Nuovo"
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__new_standard_price
+msgid "New Cost"
+msgstr "Nuovo costo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__new_list_price
+msgid "New Sales Price"
+msgstr "Nuovo prezzo di vendita"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__payment_issue__no
@@ -629,6 +693,11 @@ msgstr "Note"
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__repair_note
 msgid "Notes printed on the invoice of the repair."
 msgstr "Note riportate sulla fattura della riparazione."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__legacy_id
+msgid "OpenERP 6.1 ID"
+msgstr "ID OpenERP 6.1"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__legacy_state
@@ -693,6 +762,31 @@ msgid "Preferred Supplier"
 msgstr "Fornitore preferito"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__standard_price
+msgid "Previous Cost"
+msgstr "Costo precedente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__list_price
+msgid "Previous Sales Price"
+msgstr "Prezzo di vendita precedente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.actions.act_window,name:fornitureospedaliere_base.action_product_price_history
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_product__price_history_ids
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_template__price_history_ids
+#: model:ir.ui.menu,name:fornitureospedaliere_base.menu_product_price_history
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.product_product_template_form_view_inherit
+msgid "Price History"
+msgstr "Storico prezzi"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_product__price_history_count
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_template__price_history_count
+msgid "Price History Count"
+msgstr "Numero variazioni di prezzo"
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_stock_move__note
 msgid "Printed after the product name on the delivery note."
 msgstr "Stampata dopo il nome del prodotto sul DDT."
@@ -717,6 +811,23 @@ msgid "Processed"
 msgstr "Elaborato"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_product_template
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.product_price_history_view_search
+msgid "Product"
+msgstr "Prodotto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_product_price_history
+msgid "Product Price History"
+msgstr "Storico prezzi prodotto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_product_product
+msgid "Product Variant"
+msgstr "Variante prodotto"
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__used_products_html
 #: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
 msgid "Products Used"
@@ -738,6 +849,32 @@ msgid "Purchase Order Line"
 msgstr "Riga ordine di acquisto"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__purchase_request_count
+msgid "Purchase Request Count"
+msgstr "Numero richieste d'acquisto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_purchase_request_line
+msgid "Purchase Request Line"
+msgstr "Riga richiesta di acquisto"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.sale_view_order_form_inherit
+msgid "Purchase Requests"
+msgstr "Richieste d'acquisto"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.sale_view_order_form_inherit
+msgid ""
+"Purchase requests created by the confirmation for the products bought on "
+"order, with the supplier of the line. The buyers turn them into purchase "
+"orders."
+msgstr ""
+"Richieste d'acquisto create dalla conferma per i prodotti acquistati su "
+"ordine, con il fornitore della riga. Gli addetti agli acquisti le "
+"trasformano in ordini fornitore."
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__quotation_id
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__draft
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__draft
@@ -753,6 +890,15 @@ msgstr "Opzione"
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__ready
 msgid "Ready to Repair"
 msgstr "Pronto per la riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:res.groups,comment:fornitureospedaliere_base.group_sale_customer_validation
+msgid ""
+"Records that the customer accepted the quotation, so that it can be "
+"confirmed."
+msgstr ""
+"Registra che il cliente ha accettato il preventivo, così che si possa "
+"confermare."
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__regeneration_move_ids
@@ -838,6 +984,19 @@ msgid "Request"
 msgstr "Richiesta"
 
 #. module: fornitureospedaliere_base
+#: model:res.groups,comment:fornitureospedaliere_base.group_sale_technical_validation
+msgid ""
+"Reviews the quotations that need a technical check before confirmation."
+msgstr ""
+"Approva i preventivi che richiedono un controllo tecnico prima della "
+"conferma."
+
+#. module: fornitureospedaliere_base
+#: model:res.groups,comment:fornitureospedaliere_base.group_sale_manager_validation
+msgid "Reviews the quotations that need the approval of the person in charge."
+msgstr "Approva i preventivi che richiedono l'approvazione del responsabile."
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__riba_bank_id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__riba_bank_id
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__riba_bank_id
@@ -854,6 +1013,16 @@ msgstr "Distanza andata e ritorno dalla sede."
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_order__travel_duration
 msgid "Round trip driving time in hours."
 msgstr "Tempo di guida andata e ritorno, in ore."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_product_price_history__legacy_id
+msgid "Row of the OpenERP 6.1 price history this line comes from."
+msgstr "Riga dello storico prezzi di OpenERP 6.1 da cui viene questa riga."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_request_line__sale_line_id
+msgid "Sale Order Line"
+msgstr "Riga ordine di vendita"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__team_id
@@ -877,13 +1046,19 @@ msgid "Sales Team"
 msgstr "Team di vendita"
 
 #. module: fornitureospedaliere_base
-#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_company__repair_sale_type_id
-msgid ""
-"Type given to the sales orders created from a repair order. The order keeps "
-"the number of the repair."
-msgstr ""
-"Tipo dato agli ordini di vendita creati da una riparazione. L'ordine tiene "
-"il numero della riparazione."
+#: model:res.groups,name:fornitureospedaliere_base.group_sale_customer_validation
+msgid "Sales: Customer Order Validation"
+msgstr "Vendite: validazione ordine cliente"
+
+#. module: fornitureospedaliere_base
+#: model:res.groups,name:fornitureospedaliere_base.group_sale_manager_validation
+msgid "Sales: Manager Validation"
+msgstr "Vendite: validazione del responsabile"
+
+#. module: fornitureospedaliere_base
+#: model:res.groups,name:fornitureospedaliere_base.group_sale_technical_validation
+msgid "Sales: Technical Validation"
+msgstr "Vendite: validazione tecnica"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__send_to_customer
@@ -926,12 +1101,18 @@ msgid "Stock Move"
 msgstr "Movimento di magazzino"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_stock_rule
+msgid "Stock Rule"
+msgstr "Regola di giacenza"
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__wait_supervisor_validation
 msgid "Supervisor Validation"
 msgstr "Validazione supervisore"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__supplier_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__supplier_id
 msgid "Supplier"
 msgstr "Fornitore"
 
@@ -999,6 +1180,15 @@ msgid "Travel Hours"
 msgstr "Ore viaggio"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_company__repair_sale_type_id
+msgid ""
+"Type given to the sales orders created from a repair order. The order keeps "
+"the number of the repair."
+msgstr ""
+"Tipo dato agli ordini di vendita creati da una riparazione. L'ordine tiene "
+"il numero della riparazione."
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__analyzing
 msgid "Under Examination"
 msgstr "In esame"
@@ -1025,6 +1215,12 @@ msgstr "Costo unitario (6.1)"
 #: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order_line__legacy_cost_price
 msgid "Unit cost of the product recorded on the line in OpenERP 6.1."
 msgstr "Costo unitario del prodotto registrato sulla riga in OpenERP 6.1."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_product_price_history__user_id
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.product_price_history_view_search
+msgid "User"
+msgstr "Utente"
 
 #. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__supplier_code

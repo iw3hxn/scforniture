@@ -110,3 +110,31 @@ class SaleOrderLine(models.Model):
         # invoice (warranty, contracts) and must not be proposed again among the orders to invoice
         for line in self.filtered(lambda sol: sol.invoice_status == "to invoice" and sol.order_id.legacy_state == "done"):
             line.invoice_status = "invoiced" if line.qty_invoiced else "no"
+
+
+class SaleOrderPurchaseRequest(models.Model):
+    _inherit = "sale.order"
+
+    purchase_request_count = fields.Integer(compute="_compute_purchase_request_count", compute_sudo=True)
+
+    def _compute_purchase_request_count(self):
+        counts = dict(
+            self.env["purchase.request"]._read_group([("origin", "in", self.mapped("name"))], ["origin"], ["__count"])
+        )
+        for order in self:
+            order.purchase_request_count = counts.get(order.name, 0)
+
+    def action_confirm(self):
+        res = super().action_confirm()
+        # why: the confirmed order is the approval of what it needs (6.1 created the supplier order at once): the
+        # requests it generated go straight to the buyers, who are not reviewers of the salesperson's requests
+        requests = self.env["purchase.request"].sudo().search([("origin", "in", self.mapped("name")), ("state", "=", "draft")])
+        requests.filtered(lambda request: request.line_ids).button_approved()
+        return res
+
+    def action_view_purchase_requests(self):
+        self.ensure_one()
+        action = self.env["ir.actions.act_window"]._for_xml_id("purchase_request.purchase_request_form_action")
+        action["domain"] = [("origin", "=", self.name)]
+        action["context"] = {"create": False}
+        return action

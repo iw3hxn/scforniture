@@ -1,14 +1,16 @@
 # SC Forniture Ospedaliere — Base: guida di installazione
 
-Modulo `fornitureospedaliere_base`, versione 19.0.1.1.0, Odoo 19 Community + OCA. Guida del 02/12/2026, scritta
+Modulo `fornitureospedaliere_base`, versione 19.0.1.2.0, Odoo 19 Community + OCA. Guida del 02/12/2026, scritta
 sul db `fornitureospedaliere19` (copia locale con lo storico 6.1 migrato); la serie «/A» con i tipi d'ordine
-(19.0.1.1.0) è provata sul db `fornitureospedaliere19_travaso4`. Le schermate sono prese da utenti reali
-non amministratori (Simona Virgili, vendite; Sandro Ancona, tecnico; Ilaria Mattetti, amministrazione).
+(19.0.1.1.0) e i flussi della 19.0.1.2.0 (approvazione, richieste d'acquisto, rotte, storico prezzi) sono provati sul
+db `fornitureospedaliere19_travaso4`. Le schermate sono prese da utenti reali
+non amministratori (Simona Virgili e Sabrina Isidori, vendite; Roberto Screpanti, responsabile; Elena Granatelli,
+acquisti; Sandro Ancona, tecnico; Ilaria Mattetti, amministrazione).
 
 ## 1. Cosa fa
 
 Il modulo porta in Odoo 19 i dati e i campi che la 6.1 (`repair_center`, `profile_sc`) usava ogni giorno e che
-Odoo standard non ha. Non aggiunge menu né app: estende le schede che già ci sono.
+Odoo standard non ha. Estende le schede che già ci sono; l'unico menu nuovo è *Vendite › Prodotti › Storico prezzi*.
 
 | Dove | Cosa aggiunge |
 |---|---|
@@ -21,6 +23,9 @@ Odoo standard non ha. Non aggiunge menu né app: estende le schede che già ci s
 | **Ordine fornitore** | vettore, condizione di trasporto, canale, approvatore; su riga lo sconto digitato |
 | **Fattura** (righe) | origine 6.1, nota di riga, sconto digitato, riparazione |
 | **Picking / DDT** | CIG, CUP, causale, indirizzo cliente stampato sul DDT; nota del movimento |
+| **Approvazione del preventivo** (dalla 19.0.1.2.0) | i tre gruppi di revisori della 6.1 (`sale_order_confirm`): **Vendite: validazione tecnica**, **del responsabile**, **ordine cliente**, usati dalle regole di approvazione del modulo OCA `sale_tier_validation`. Le regole le crea l'ETL (step `flows`), perché puntano ai tipi d'ordine migrati (§5.8) |
+| **Richieste d'acquisto dall'ordine** (dalla 19.0.1.2.0) | alla conferma di un ordine, i prodotti «acquista su ordine» generano una richiesta d'acquisto (OCA `purchase_request`) già approvata, una per ordine, con il **fornitore preferito** della riga (in 6.1 `sale_direct_buy`) e il cliente sulla riga; bottone **Richieste d'acquisto** sull'ordine |
+| **Storico prezzi** (dalla 19.0.1.2.0) | ogni variazione del prezzo di vendita o del costo di un prodotto, con data e utente (in 6.1 `product_price_history`, 499.119 righe migrate); bottone **Storico prezzi** sul prodotto per i responsabili |
 | **Fatturazione dai DDT** | i clienti si fatturano dai DDT (`l10n_it_delivery_note`), come in 6.1: un ordine chiuso in 6.1 il cui DDT era ancora «da fatturare» torna fatturabile dal bottone **Crea fattura** del DDT (§5.7) |
 
 ![La riparazione con i campi del modulo](img/riparazione.png)
@@ -31,9 +36,22 @@ Odoo standard non ha. Non aggiunge menu né app: estende le schede che già ci s
 
 ![La macchina, con matricola, inventario e il bottone Riparazioni](img/attrezzatura.png)
 
+![Conferma rifiutata: serve l'approvazione «Validazione ordine cliente»](img/ordine_approvazione_richiesta.png)
+
+![Il preventivo approvato dal responsabile](img/ordine_approvato.png)
+
+![L'ordine confermato con la sua richiesta d'acquisto](img/ordine_richiesta_acquisto.png)
+
+![Dalla richiesta all'ordine fornitore: il fornitore è quello della riga](img/richiesta_crea_rdp.png)
+
+![Lo storico prezzi di un prodotto](img/storico_prezzi.png)
+
 ## 2. Cosa non fa
 
-- Non crea gruppi né regole di accesso: i diritti sono quelli delle app standard (§6).
+- Non crea regole di accesso: oltre ai tre gruppi di revisori e alla lettura dello storico prezzi, i diritti sono
+  quelli delle app standard (§6).
+- Non crea le regole di approvazione né le rotte dei prodotti: sono dati della migrazione (step `flows`, §5.8 e §5.9).
+- Non porta le 17.530 richieste d'acquisto della 6.1 (§8).
 - Non stampa: le stampe 6.1 sono nel modulo `fornitureospedaliere_report`, con la sua guida.
 - Non migra dati: l'ETL è `fornitureospedaliere/migration/run.py` e gira una volta, al travaso.
 - Non chiama più «<riparazione> Consuntivo» gli ordini nati dalle riparazioni: è un punto aperto (§8).
@@ -49,11 +67,13 @@ Odoo standard non ha. Non aggiunge menu né app: estende le schede che già ci s
 | `field-service` | `fieldservice`, `fieldservice_repair`, `fieldservice_agreement`, `fieldservice_stock`, `fieldservice_equipment_stock`, `fieldservice_sale`, `fieldservice_sign`, `fieldservice_timesheet` |
 | `agreement` | `agreement` |
 | `sale-workflow` | `sale_order_type` (i negozi 6.1) |
+| `tier-validation` | `base_tier_validation`, `sale_tier_validation` (approvazione del preventivo; repository da aggiungere all'`addons_path`) |
+| `purchase-workflow` | `purchase_request` (richieste d'acquisto) |
 | `l10n-italy` | `l10n_it_delivery_note`, `l10n_it_abicab`, `l10n_it_vat_registries`, `l10n_it_account_vat_period_end_settlement`, `l10n_it_riba_oca` (oggi dalla PR OCA #5090, in `fornitureospedaliere/oca_pr`) |
 | `brand`, `product-attribute` | `product_brand`, `product_manufacturer` |
 | `sign`, `server-*`, `web`, `queue`, `account-*`, `bank-payment`, `reporting-engine`, `sale-workflow`, `purchase-workflow`, `stock-logistics-workflow`, `delivery-carrier`, `partner-contact` | dipendenze dei moduli sopra |
 
-Moduli del core che il modulo richiede: `sale_management`, `purchase`, `repair`, `stock`. L'elenco esatto è in
+Moduli del core che il modulo richiede: `sale_management`, `sale_stock`, `purchase`, `repair`, `stock`. L'elenco esatto è in
 `etc/odoo_fornitureospedaliere.conf`.
 
 ## 4. Installazione
@@ -82,6 +102,10 @@ flock <scratchpad>/fo19_upgrade.lock ./odoo/odoo-bin -c etc/odoo_fornitureospeda
 - Dalla 19.0.1.1.0 installa `sale_order_type` (tipo d'ordine su preventivi e fatture, obbligatorio per azienda).
   L'aggiornamento da 19.0.1.0.x crea un tipo per ogni team che aveva una **Numerazione preventivi** (sul db
   migrato: «Assistenza») e lo mette come tipo delle riparazioni; i vecchi campi restano nel db, non più usati.
+- Dalla 19.0.1.2.0 installa `sale_tier_validation` (con `base_tier_validation`) e `purchase_request`, e crea i tre
+  gruppi di revisori, il modello **Storico prezzi** (solo lettura per Vendite / Amministratore e Acquisti /
+  Amministratore) e il campo **Riga ordine di vendita** sulle righe delle richieste d'acquisto. Nessuna regola di
+  approvazione e nessuna rotta: sono dello step `flows` dell'ETL.
 - **DDT: uno solo, quello di `l10n_it_delivery_note`.** Il modulo OCA 19.0 dipende dal modulo del core
   `l10n_it_stock_ddt` (che è anche `auto_install`): non si può disinstallare senza togliere i DDT OCA. Il modulo OCA
   ne nasconde numero, stampa e campo in fattura e non lo esporta nell'XML; l'unico effetto rimasto, un secondo
@@ -92,7 +116,20 @@ flock <scratchpad>/fo19_upgrade.lock ./odoo/odoo-bin -c etc/odoo_fornitureospeda
 ha il campo **Tipo** (il negozio della 6.1), che decide team e numero: tipo Assistenza `26/0185/A` e seguenti, tipi
 Vendite e Me.Pa. `2026/0909/V`; il tipo proposto è Vendite. **Crea preventivo** da una riparazione dà il tipo
 Assistenza e il numero della riparazione. Su un db senza ETL c'è solo il tipo OCA «Normal Order» e la numerazione
-resta quella standard. Il nome «Macchina» sostituisce «Attrezzatura» nei campi del modulo; i menu OCA restano «Attrezzature».
+resta quella standard.
+
+Dalla 19.0.1.2.0, sul db migrato (con lo step `flows`):
+
+- **chi vende Vendite e Me.Pa.** non conferma più direttamente: **Conferma** risponde «Quest'azione deve essere
+  approvata… Validazione ordine cliente». Si preme **Richiedi validazione**, il responsabile (rscrepanti,
+  mcvirgili) preme **Valida**, poi **Conferma**. È il passo «Confirm by Customer» della 6.1, che c'era su tutti gli
+  ordini confermati di Vendite (6.785 su 6.928) e Me.Pa. (239 su 239). L'Assistenza conferma come prima;
+- **alla conferma** dei prodotti «acquista su ordine» nasce una richiesta d'acquisto approvata, con la quantità che
+  manca a magazzino (prima prende dallo stock, come la 6.1);
+- **chi compra** (gli 8 utenti Acquisti) trova le richieste in *Acquisti › Ordini › Righe richieste di acquisto*,
+  con cliente e fornitore, e le trasforma in ordini fornitore;
+- **una riparazione** con ricambi «acquista su ordine» genera anch'essa una richiesta d'acquisto, in bozza (§8);
+- **i responsabili** vedono il bottone **Storico prezzi** sul prodotto; gli altri no. Il nome «Macchina» sostituisce «Attrezzatura» nei campi del modulo; i menu OCA restano «Attrezzature».
 
 ## 5. Configurazione, passo per passo
 
@@ -146,6 +183,28 @@ responsabile dell'app.
 
 ![I campi 6.1 sulla scheda del cliente](img/cliente_vendite_acquisti.png)
 
+8. **Approvazione del preventivo** (la fa lo step `flows` dell'ETL; a mano, da un amministratore):
+   *Impostazioni › Tecnico › Livelli di Approvazione › Definizione livello* (modalità sviluppatore), tre regole
+   sul modello Ordine di vendita, revisore un gruppo, approvazione in sequenza:
+   - **Validazione ordine cliente**, attiva, gruppo «Vendite: validazione ordine cliente», dominio `type_id` in
+     Vendite e Me.Pa.;
+   - **Validazione tecnica**, spenta, gruppo «Vendite: validazione tecnica» (in 6.1 serviva se una riga non aveva
+     prodotto, con l'interruttore aziendale spento);
+   - **Validazione del responsabile**, spenta, gruppo «Vendite: validazione del responsabile» (in 6.1 interruttore
+     aziendale spento, soglie di sconto e margine mai impostate).
+
+   I gruppi: *Impostazioni › Utenti › <utente> › Diritti extra*. Sul db migrato «validazione ordine cliente» =
+   rscrepanti (6.1 «Verify Manager») e mcvirgili (Vendite / Amministratore).
+9. **Rotte dei prodotti** (le fa lo step `flows`; a mano, da un responsabile di Magazzino):
+   - *Magazzino › Configurazione › Impostazioni › Percorsi multi-fase* attivo, poi *Magazzino › Configurazione ›
+     Percorsi*: «Rifornimento su ordine (MTO)» non archiviato e la sua regola del magazzino con «Metodo di
+     approvvigionamento» = **Preleva dalle scorte, se non disponibili attiva un'altra regola**;
+   - sul prodotto, scheda **Magazzino**: **Acquisto** + **Rifornimento su ordine (MTO)** per i 19.944 beni 6.1
+     «acquista su ordine», con **Richiesta d'acquisto** spuntato nella scheda **Acquisto**; **Produzione** per i
+     363 kit 6.1 «produrre»;
+   - *Impostazioni › Utenti*: gli utenti Acquisti hanno **Responsabile richiesta di acquisto**, i venditori
+     **Utente richiesta di acquisto**.
+
 ## 6. Diritti
 
 Il modulo non ne aggiunge: ogni campo segue i diritti del documento su cui sta.
@@ -158,6 +217,10 @@ Il modulo non ne aggiunge: ogni campo segue i diritti del documento su cui sta.
 | Vendite / Amministratore | tipi d'ordine | tipi d'ordine (Vendite / Utente li legge e li sceglie) |
 | Amministrazione: Impostazioni | azienda, sequenze | **Tipo d'ordine delle riparazioni**, sequenza |
 | Contabilità / Fatturazione | fatture e righe con origine, nota, sconto, riparazione | fatture in bozza |
+| Vendite / Utente | le richieste d'acquisto dei propri ordini (con «Utente richiesta di acquisto») | chiede l'approvazione del preventivo |
+| Vendite: validazione ordine cliente | i preventivi da approvare | **Valida** / **Rifiuta** |
+| Acquisti / Utente con «Responsabile richiesta di acquisto» | tutte le richieste d'acquisto | **Crea RdP** dalle righe |
+| Vendite / Amministratore, Acquisti / Amministratore | **Storico prezzi** del prodotto e il menu *Vendite › Prodotti › Storico prezzi* | niente: lo storico è in sola lettura, lo scrive Odoo a ogni variazione |
 | Contabilità / Fatturazione (con Magazzino / Utente) | DDT da fatturare | **Crea fattura** sul DDT e *Azioni › Crea fatture* (il bottone è del solo gruppo Fatturazione) |
 
 Lo step `access` dell'ETL ha dato ai tecnici 6.1 (Repair/User) Magazzino/Utente, Assistenza sul campo/Dispatcher e
@@ -184,6 +247,17 @@ Contratti/Utente.
    96,00 €: 71,00 € del DDT più 25,00 € di spese amministrative dell'ordine. Le fatture di prova sono state
    cancellate e i DDT rimessi «da fatturare».
 
+7. **Approvazione** (provata a schermo il 02/12/2026 sul db `fornitureospedaliere19_travaso4`): come sisidori,
+   preventivo `2026/0909/V` di tipo Vendite, **Conferma**: rifiutata con «Validazione ordine cliente»;
+   **Richiedi validazione**. Come rscrepanti, stesso preventivo, **Valida**: «L'operazione è stata validata».
+   Come sisidori, **Conferma**: ordine di vendita, bottone **Richieste d'acquisto 1**.
+8. **Richiesta → ordine fornitore**: la richiesta `PR00005` è **Approvato**, richiesta da Sabrina Isidori, 2 pezzi,
+   fornitore «0731 GIUGLIANO DOMENICO» (quello della riga; il fornitore principale del prodotto è un altro). Come
+   egranatelli, *Acquisti › Ordini › Righe richieste di acquisto*, selezionare la riga, *Azioni › Crea RdP*: il
+   fornitore è già quello della riga, **Crea RdP** dà `PO0999/2026` in bozza.
+9. **Storico prezzi**: come rscrepanti, prodotto «BANCO DI LAVORO 2 SCRIVANIA…», *Altro › Storico prezzi*: la riga
+   6.1 del 23/09/2019 (costo da 1,00 a 660,00, Sabrina Isidori). Come sisidori il bottone non c'è.
+
 **Disinstallare.** *Applicazioni › SC Forniture Ospedaliere - Base › Disinstalla*. Si perdono le colonne del modulo
 e quindi i dati 6.1 che portano (codici cliente, ore dei rapporti, matricole, ordine del cliente): su un db
 migrato non va disinstallato. Disinstallare prima `fornitureospedaliere_report`, che dipende da questo modulo.
@@ -207,5 +281,16 @@ migrato non va disinstallato. Disinstallare prima `fornitureospedaliere_report`,
 5. **Macchine senza lotto**: la vista OCA `fieldservice_equipment_stock` rende obbligatorio «Nr. seriale» (lotto),
    e 5.494 macchine su 8.114 non l'hanno (4.330 con un prodotto non tracciato). Chi le modifica non riesce a
    salvare. Raccomandato: nel modulo, renderlo obbligatorio solo per i prodotti tracciati per lotto o seriale.
-6. **Posizioni fiscali create dalla 6.1**: collegate alle imposte 19 dallo step `settings` dell'ETL (decisione di
+6. **Chi registra l'accettazione del cliente** (ipotesi da confermare). In 6.1 il bottone «Confirm by Customer» non
+   aveva gruppo: lo premeva chi vendeva. In 19 lo fa il gruppo «Vendite: validazione ordine cliente» (oggi
+   rscrepanti e mcvirgili). Per tornare alla 6.1 basta aggiungere i venditori al gruppo.
+7. **Approvazioni tecnica e del responsabile**: spente come in 6.1 (0 ordini). Se servono, si accendono dalla
+   definizione, con la soglia (sconto, margine) scritta nel dominio.
+8. **Richieste d'acquisto della 6.1 non migrate**: 17.530, tutte in bozza, nessuna mai diventata ordine
+   fornitore; delle 2.628 del 2025-26, 2.313 sono di ordini già chiusi. Restano leggibili nella 6.1.
+9. **Richieste dalle riparazioni**: un ricambio «acquista su ordine» su una riparazione genera una richiesta in
+   bozza, che va approvata dal responsabile Acquisti (le richieste degli ordini di vendita nascono approvate).
+10. **Prodotti 6.1 «produrre» senza distinta**: 3 beni restano senza rotta (elenco in `etl_reports/flows_issues.tsv`);
+   i 123 servizi «produrre» non hanno rotte in 19.
+11. **Posizioni fiscali create dalla 6.1**: collegate alle imposte 19 dallo step `settings` dell'ETL (decisione di
    Carlo del 02/12/2026; dettaglio in `mappa_61_19.md` §7).

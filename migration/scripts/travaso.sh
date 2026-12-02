@@ -7,7 +7,7 @@
 #   restore   dump 6.1 → db sorgente (saltato se il db sorgente esiste già: si riusa, è sola lettura)
 #   install   crea il db 19 con i moduli dell'installato di riferimento (MODULES), lingua it_IT, senza demo
 #   settings  configurazione ripetibile (fo_etl/settings.py), prima e dopo i documenti
-#   ETL       partners … access, con --commit, per anno dove lo step lo supporta, poi il giro senza anno
+#   ETL       partners … access (+ gli step A1-A9/D1-D13 di moduli_61_19.md, tools per ultimo), con --commit, per anno dove lo step lo supporta, poi il giro senza anno
 #   verify    step verify + controlli finali (controlli_finali.sql)
 #
 # Si ferma al primo errore. Ripartibile: un passo finito lascia <cartella_report>/state/<passo>.done e non si
@@ -35,8 +35,8 @@ YEARS=${YEARS:-$(seq 2014 "$(date +%Y)")}
 MIN_FREE_GB=${MIN_FREE_GB:-30}
 FILESTORE_ROOT=${FILESTORE_ROOT:-$HOME/.local/share/Odoo/filestore}
 
-# moduli installati su fornitureospedaliere19 (ir_module_module state='installed', 156, misurato il 02/12/2026)
-MODULES=account,account_add_gln,account_usability,account_financial_report,l10n_it_appointment_code,l10n_it_central_journal_reportlab,l10n_it_financial_statements_report,sale_order_type,web_responsive,account_debit_note,account_due_list,account_edi_proxy_client,account_edi_ubl_cii,account_fiscal_year,account_payment,account_payment_term_extension,account_qr_code_sepa,account_tax_balance,agreement,analytic,api_doc,auth_passkey,auth_passkey_portal,auth_signup,auth_totp,auth_totp_mail,auth_totp_portal,barcodes,barcodes_gs1_nomenclature,base,base_geolocalize,base_iban,base_import,base_import_module,base_install_request,base_setup,base_territory,base_vat,bus,certificate,contacts,date_range,date_range_account,delivery,delivery_carrier_partner,digest,fieldservice,fieldservice_account,fieldservice_agreement,fieldservice_equipment_stock,fieldservice_project,fieldservice_repair,fieldservice_sale,fieldservice_sale_stock,fieldservice_sign,fieldservice_stock,fieldservice_timesheet,fornitureospedaliere_base,fornitureospedaliere_report,google_gmail,hr,hr_homeworking,hr_hourly_cost,hr_org_chart,hr_skills,hr_timesheet,html_editor,http_routing,iap,iap_mail,l10n_it,l10n_it_abicab,l10n_it_account,l10n_it_account_vat_period_end_settlement,l10n_it_delivery_note,l10n_it_edi,l10n_it_edi_related_document,l10n_it_edi_sale,l10n_it_fiscalcode_sale,l10n_it_riba_oca,l10n_it_stock_ddt,l10n_it_vat_registries,mail,mail_bot,mail_bot_hr,microsoft_outlook,mrp,mrp_account,mrp_repair,onboarding,partner_autocomplete,payment,payment_custom,phone_validation,portal,portal_rating,privacy_lookup,product,product_brand,product_manufacturer,project,project_account,project_hr_skills,project_mrp,project_mrp_account,project_mrp_sale,project_purchase,project_purchase_stock,project_sms,project_stock,project_stock_account,project_todo,purchase,purchase_edi_ubl_bis3,purchase_mrp,purchase_product_template_tags,purchase_repair,purchase_stock,rating,repair,report_xlsx,report_xlsx_helper,resource,resource_mail,rpc,sale,sale_edi_ubl,sale_management,sale_mrp,sale_pdf_quote_builder,sale_project,sale_project_stock,sale_project_stock_account,sale_purchase,sale_purchase_project,sale_purchase_stock,sale_service,sale_sms,sale_stock,sale_timesheet,sales_team,sign_oca,sms,snailmail,snailmail_account,spreadsheet,spreadsheet_account,spreadsheet_dashboard,spreadsheet_dashboard_account,spreadsheet_dashboard_hr_timesheet,spreadsheet_dashboard_sale,spreadsheet_dashboard_sale_timesheet,spreadsheet_dashboard_stock_account,stock,stock_account,stock_delivery,stock_sms,uom,utm,web,web_hierarchy,web_tour,web_unsplash
+# moduli installati su fornitureospedaliere19_travaso4 (ir_module_module state='installed', 189, misurato il 02/12/2026)
+MODULES=account,account_add_gln,account_debit_note,account_due_list,account_edi_proxy_client,account_edi_ubl_cii,account_financial_report,account_fiscal_year,account_fiscal_year_closing,account_payment,account_payment_term_extension,account_qr_code_sepa,account_reconcile_oca,account_statement_base,account_statement_import_base,account_statement_import_camt,account_statement_import_file,account_statement_import_file_reconcile_oca,account_statement_import_sheet_file,account_tax_balance,account_usability,agreement,analytic,api_doc,auditlog,auth_passkey,auth_passkey_portal,auth_signup,auth_totp,auth_totp_mail,auth_totp_portal,barcodes,barcodes_gs1_nomenclature,base,base_geolocalize,base_iban,base_import,base_import_module,base_install_request,base_revision,base_setup,base_territory,base_tier_validation,base_vat,bus,certificate,contacts,date_range,date_range_account,delivery,delivery_carrier_partner,digest,fieldservice,fieldservice_account,fieldservice_agreement,fieldservice_equipment_stock,fieldservice_project,fieldservice_repair,fieldservice_sale,fieldservice_sale_stock,fieldservice_sign,fieldservice_stock,fieldservice_timesheet,fornitureospedaliere_base,fornitureospedaliere_report,google_gmail,hr,hr_expense,hr_homeworking,hr_hourly_cost,hr_org_chart,hr_skills,hr_timesheet,html_editor,http_routing,iap,iap_mail,l10n_it,l10n_it_abicab,l10n_it_account,l10n_it_account_vat_period_end_settlement,l10n_it_appointment_code,l10n_it_central_journal_reportlab,l10n_it_delivery_note,l10n_it_edi,l10n_it_edi_related_document,l10n_it_edi_sale,l10n_it_financial_statements_report,l10n_it_fiscalcode_sale,l10n_it_riba_oca,l10n_it_stock_ddt,l10n_it_vat_registries,mail,mail_bot,mail_bot_hr,microsoft_outlook,mrp,mrp_account,mrp_repair,onboarding,partner_autocomplete,partner_vat_unique,payment,payment_custom,phone_validation,portal,portal_rating,privacy_lookup,product,product_brand,product_manufacturer,project,project_account,project_hr_expense,project_hr_skills,project_mrp,project_mrp_account,project_mrp_sale,project_purchase,project_purchase_stock,project_sale_expense,project_sms,project_stock,project_stock_account,project_todo,purchase,purchase_edi_ubl_bis3,purchase_mrp,purchase_product_template_tags,purchase_repair,purchase_request,purchase_stock,rating,repair,report_xlsx,report_xlsx_helper,resource,resource_mail,rpc,sale,sale_edi_ubl,sale_expense,sale_expense_margin,sale_management,sale_margin,sale_mrp,sale_mrp_bom,sale_order_revision,sale_order_type,sale_pdf_quote_builder,sale_project,sale_project_stock,sale_project_stock_account,sale_purchase,sale_purchase_project,sale_purchase_stock,sale_service,sale_sms,sale_stock,sale_stock_margin,sale_tier_validation,sale_timesheet,sale_timesheet_margin,sales_team,server_action_mass_edit,sign_oca,sms,snailmail,snailmail_account,spreadsheet,spreadsheet_account,spreadsheet_dashboard,spreadsheet_dashboard_account,spreadsheet_dashboard_hr_expense,spreadsheet_dashboard_hr_timesheet,spreadsheet_dashboard_sale,spreadsheet_dashboard_sale_timesheet,spreadsheet_dashboard_stock_account,stock,stock_account,stock_delivery,stock_sms,uom,utm,web,web_hierarchy,web_responsive,web_tour,web_unsplash
 
 mkdir -p "$REPORT/logs" "$REPORT/state"
 DURATE=$REPORT/durate.tsv
@@ -124,6 +124,7 @@ step 02_install do_install
 step 03_settings etl settings
 step 04_partners etl partners
 step 05_products etl products
+step 05b_price_history etl price_history
 step 06_equipment etl equipment
 step 07_accounts etl accounts
 step 08_taxes etl taxes
@@ -131,6 +132,7 @@ step 09_stamp etl stamp
 for y in $YEARS; do step "10_invoices_$y" etl invoices "$y"; done
 for y in $YEARS; do step "11_moves_$y" etl moves "$y"; done
 step 12_reconcile etl reconcile
+step 12b_fiscal_years etl fiscal_years
 for y in $YEARS; do step "13_purchases_$y" etl purchases "$y"; done
 step 13_purchases_all etl purchases
 for y in $YEARS; do step "14_sales_$y" etl sales "$y"; done
@@ -141,11 +143,19 @@ step 16_contracts_before etl contracts
 for y in $YEARS; do step "17_repairs_$y" etl repairs "$y"; done
 step 17_repairs_all etl repairs
 step 18_contracts_after etl contracts
+step 18b_sales_extra etl sales_extra
 for y in $YEARS; do step "19_attachments_$y" etl attachments "$y"; done
 step 19_attachments_all etl attachments
 step 20_complete etl complete
+step 20b_riba_history etl riba_history
+step 20c_vat_settlements etl vat_settlements
 step 21_access etl access
+step 21b_partners_extra etl partners_extra
+step 21c_expenses etl expenses
+step 21d_flows etl flows
+step 21e_sales_status etl sales_status
 step 22_settings_after etl settings
+step 22b_tools etl tools
 step 23_verify etl verify
 step 24_controlli psql -d "$DB" -v ON_ERROR_STOP=1 -f "$HERE/controlli_finali.sql"
 say "travaso finito in $(( ($(date +%s) - T0) / 60 )) min di questo giro; durate in $DURATE"

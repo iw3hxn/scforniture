@@ -9,3 +9,5 @@ from . import res_partner
 from . import res_users
 from . import res_company
 from . import stock_delivery_note
+from . import product_price_history
+from . import stock_rule
