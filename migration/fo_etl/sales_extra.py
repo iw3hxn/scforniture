@@ -426,6 +426,14 @@ class SaleLineBomStep:
         if group not in salesman.implied_ids:
             salesman.write({"implied_ids": [Command.link(group.id)]})
             self.stats["group_given_to_salesmen"] = 1
+        # Carlo, 02/12/2026: as in 6.1 the salesman makes and changes the kit of a line, without the MRP manager group
+        Access = self.env["ir.model.access"]
+        for model, unlink in (("mrp.bom", False), ("mrp.bom.line", True)):
+            model_rec = self.env["ir.model"]._get(model)
+            if not Access.search_count([("model_id", "=", model_rec.id), ("group_id", "=", salesman.id), ("perm_create", "=", True)]):
+                Access.create({"name": f"{model} salesman (fo61)", "model_id": model_rec.id, "group_id": salesman.id,
+                               "perm_read": True, "perm_write": True, "perm_create": True, "perm_unlink": unlink})
+                self.stats["kit_rights_given_to_salesmen"] += 1
 
     def _bom_key(self, bom):
         factor = bom.product_qty or 1.0

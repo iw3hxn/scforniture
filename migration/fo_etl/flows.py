@@ -44,7 +44,8 @@ TIERS = [
 GROUPS = {
     "technical": "fornitureospedaliere_base.group_sale_technical_validation",
     "manager": "fornitureospedaliere_base.group_sale_manager_validation",
-    "customer": "fornitureospedaliere_base.group_sale_customer_validation",
+    # Carlo, 02/12/2026: as in 6.1, every salesman records the customer's acceptance (632 orders in 2026)
+    "customer": "sales_team.group_sale_salesman",
 }
 # 6.1 shops whose orders need the customer validation (sale_shop id → 19 order type sale_shop_type_<id>)
 CUSTOMER_VALIDATION_SHOPS = (1, 2)
@@ -91,9 +92,8 @@ class FlowStep:
         for kind, name, sequence, groups61, active in TIERS:
             group = self.env.ref(GROUPS[kind])
             members = self._users_of_61_groups(groups61)
-            if kind == "customer":
-                members |= sale_managers.filtered(lambda u: u != self.env.ref("base.user_admin"))
-            group.user_ids = [(4, user.id) for user in members]
+            if kind != "customer":  # the salesman group is the reviewer: its members are the salesmen already
+                group.user_ids = [(4, user.id) for user in members]
             xmlid = f"{XMLID_MODULE}.sale_order_confirm_tier_{kind}"
             definition = self.env.ref(xmlid, raise_if_not_found=False)
             vals = {
