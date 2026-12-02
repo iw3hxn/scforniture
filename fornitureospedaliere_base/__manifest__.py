@@ -1,7 +1,7 @@
 {
     "name": "SC Forniture Ospedaliere - Base",
     "summary": "Medical equipment identifiers and repair visits for SC Forniture Ospedaliere",
-    "version": "19.0.1.2.0",
+    "version": "19.0.1.2.1",
     "category": "Services/Field Service",
     "author": "EsseTech by DueEsseTi Srl",
     "website": "https://www.dueesseti.it",

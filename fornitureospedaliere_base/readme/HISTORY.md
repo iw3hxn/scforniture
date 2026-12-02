@@ -1,3 +1,17 @@
+## 19.0.1.2.1 (2026-12-02)
+
+### Features
+
+- Le nuove revisioni di un preventivo si chiamano come in OpenERP 6.1: «2026/0561/V V.4», a partire da V.2.
+  Dove: Vendite > Ordini > Preventivi > preventivo annullato > Nuova revisione preventivo
+  Come provarlo: annullare un preventivo e premere Nuova revisione preventivo: il nuovo ha « V.2» in fondo al numero
+
+### Bugfixes
+
+- La «Validazione ordine cliente» la può dare ogni venditore, come in 6.1 (prima solo i responsabili).
+- Lo storico prezzi del prodotto lo vede ogni utente interno, come in 6.1 (prima solo i responsabili).
+- I venditori creano e modificano i kit della riga d'ordine senza il gruppo Responsabile produzione.
+
 ## 19.0.1.2.0 (2026-12-02)
 
 ### Features

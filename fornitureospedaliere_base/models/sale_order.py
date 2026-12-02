@@ -26,6 +26,14 @@ QUOTE_OPTIONS = [("0", "Base"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4")]
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
+    def _get_new_rev_data(self, new_rev_number):
+        # why: 6.1 sale_order_version named a new version «<first name> V.<n>», starting from V.2
+        # (version = (version or 1) + 1): 1.148 «V.2», 176 «V.3» ... up to «V.8». OCA would give «-01».
+        values = super()._get_new_rev_data(new_rev_number)
+        number = (self.revision_number or 1) + 1
+        values.update(revision_number=number, name=f"{self.unrevisioned_name} V.{number}")
+        return values
+
     legacy_state = fields.Selection(
         LEGACY_STATES,
         string="OpenERP 6.1 Status",
