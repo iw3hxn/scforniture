@@ -1,0 +1,95 @@
+<odoo>
+
+    <!--
+      Rapporto Tecnico (visita fsm.order) e Ordine di Lavoro (riparazione repair.order) come le stampe Aeroo
+      del 6.1 (profile_sc/repair_machine/report/rapporto_tecnico4.odt e richiesta_intervento4.odt).
+      L'impaginazione la fa report/repair/repair_report.py: qui si disegnano le pagine che restituisce,
+      elemento per elemento, a coordinate in mm. Testata e piede stanno dentro le pagine, come nell'ODT
+      (la testata solo sulla prima, il codice del modulo dopo l'ultima tabella).
+    -->
+    <record id="paperformat_fo_repair" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Repair A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <!-- dpi 192 e documento a zoom 2 (report_fo_odt_style): un mm del CSS resta un mm della carta,
+             e il motore arrotonda a 0,13 mm invece che a 0,26. -->
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <!-- Il Rapporto Tecnico prende il posto dell'ordine di servizio di Field Service nel menu Stampa. -->
+    <record id="fieldservice.action_report_fsm_order" model="ir.actions.report">
+        <field name="name">Technical Report</field>
+        <field name="report_name">fornitureospedaliere_report.report_fo_rapporto_tecnico</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_rapporto_tecnico</field>
+        <field name="print_report_name">(object.name or 'RT').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_fo_repair"/>
+    </record>
+
+    <!-- L'Ordine di Lavoro prende il posto della stampa standard della riparazione (menu Stampa,
+         pulsante, e-mail): nel 6.1 «Ordine di Lavoro» e «Ordine di Lavoro Nuovo» erano lo stesso modello. -->
+    <record id="repair.action_report_repair_order" model="ir.actions.report">
+        <field name="name">Work Order</field>
+        <field name="report_name">fornitureospedaliere_report.report_fo_repair_order</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_repair_order</field>
+        <field name="print_report_name">(object.name or 'OdL').replace('/', '-')</field>
+        <field name="paperformat_id" ref="paperformat_fo_repair"/>
+    </record>
+
+    <!-- I nomi tradotti dei due record standard: fieldservice e repair hanno gia' caricato i loro. -->
+    <function model="fornitureospedaliere.repair.print.data" name="_sync_report_names"/>
+
+    <template id="report_fo_repair_page">
+        <div class="fo-rep-page" t-att-style="'page-break-after: always;' if not page_last else ''">
+            <t t-foreach="page['items']" t-as="item">
+                <img t-if="item['kind'] == 'img'" class="fo-rep-img" t-att-src="item['src']" t-att-style="item['style']" alt=""/>
+                <div t-elif="item['kind'] == 'rule'" class="fo-rep-rule" t-att-style="item['style']"/>
+                <span t-else="" class="fo-rep-text" t-att-style="item['style']" t-out="item['text']"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_repair_document">
+        <t t-set="layout" t-value="layouts[o.id]"/>
+        <div class="article fo-rep" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+            <style>
+                .fo-rep-page { position: relative; width: 210mm; height: 296.5mm; overflow: hidden; }
+                .fo-rep-text { position: absolute; display: inline-block; white-space: pre; line-height: 1;
+                               color: #000; font-style: normal;
+                               text-rendering: optimizeLegibility; font-kerning: normal;
+                               -webkit-font-variant-ligatures: no-common-ligatures; font-feature-settings: "liga" 0, "clig" 0; }
+                .fo-rep-rule { position: absolute; background: #000; }
+                .fo-rep-img { position: absolute; }
+            </style>
+            <t t-foreach="layout['pages']" t-as="page">
+                <t t-call="fornitureospedaliere_report.report_fo_repair_page"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_rapporto_tecnico">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="fornitureospedaliere_report.report_fo_repair_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_fo_repair_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="fornitureospedaliere_report.report_fo_repair_document"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

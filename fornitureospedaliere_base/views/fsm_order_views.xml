@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="fsm_order_form" model="ir.ui.view">
+        <field name="name">fsm.order.form - fornitureospedaliere_base</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_form" />
+        <field name="arch" type="xml">
+            <field name="location_id" position="before">
+                <field name="repair_id" />
+                <field name="visit_date" />
+            </field>
+            <page name="planning_page" position="before">
+                <page string="Visit Report" name="visit_report">
+                    <group>
+                        <group string="Hours">
+                            <field name="customer_hours" widget="float_time" />
+                            <field name="lab_hours" widget="float_time" />
+                            <field name="travel_hours" widget="float_time" />
+                            <field name="total_hours" widget="float_time" />
+                        </group>
+                        <group string="Travel">
+                            <field name="distance_km" />
+                            <field name="travel_duration" widget="float_time" />
+                            <field name="travel_zone" />
+                            <field name="is_partial" />
+                            <field name="is_completed" />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Fault Search">
+                            <field name="fault_search" nolabel="1" colspan="2" />
+                        </group>
+                        <group string="Fault Found">
+                            <field name="fault_found" nolabel="1" colspan="2" />
+                        </group>
+                        <group string="Functional Check">
+                            <field name="functional_check" nolabel="1" colspan="2" />
+                        </group>
+                    </group>
+                    <group string="Products Used" invisible="not used_products_html">
+                        <field name="used_products_html" nolabel="1" colspan="2" />
+                    </group>
+                    <group string="Regenerated Products" invisible="not regenerated_products_html and not regeneration_picking_id">
+                        <field name="regeneration_picking_id" />
+                        <field name="regeneration_value" />
+                        <field name="regenerated_products_html" nolabel="1" colspan="2" />
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="fsm_order_list_view" model="ir.ui.view">
+        <field name="name">fsm.order.list - fornitureospedaliere_base</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_list_view" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="visit_date" optional="show" />
+                <field name="repair_id" optional="show" />
+            </field>
+            <field name="person_id" position="after">
+                <field name="total_hours" widget="float_time" optional="show" sum="Total" />
+            </field>
+        </field>
+    </record>
+
+    <record id="fsm_order_search_view" model="ir.ui.view">
+        <field name="name">fsm.order.search - fornitureospedaliere_base</field>
+        <field name="model">fsm.order</field>
+        <field name="inherit_id" ref="fieldservice.fsm_order_search_view" />
+        <field name="arch" type="xml">
+            <field name="location_id" position="before">
+                <field name="repair_id" />
+                <field name="equipment_ids" />
+            </field>
+        </field>
+    </record>
+</odoo>

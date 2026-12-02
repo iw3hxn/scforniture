@@ -1,0 +1,37 @@
+<odoo>
+    <record id="stock_view_picking_form_inherit" model="ir.ui.view">
+        <field name="name">stock.view.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='origin']" position="after">
+                <field name="operation_reason_id" options="{'no_create': True}"/>
+                <field name="customer_address_id" invisible="picking_type_code != 'outgoing'" options="{'no_create': True}"/>
+            </xpath>
+
+            <xpath expr="//group[@name='other_infos']" position="inside">
+                <field name="cig"/>
+                <field name="cup"/>
+            </xpath>
+
+            <xpath expr="//field[@name='move_ids']/list/field[@name='description_picking']" position="after">
+                <field name="note" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="stock_view_picking_internal_search_inherit" model="ir.ui.view">
+        <field name="name">stock.view.picking.internal.search.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="cig"/>
+                <field name="operation_reason_id"/>
+                <filter name="group_operation_reason" string="Operation Reason" context="{'group_by': 'operation_reason_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

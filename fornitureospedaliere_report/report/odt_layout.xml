@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+      Stampe SC Forniture Ospedaliere che nel 6.1 erano modelli ODT (Aeroo, impaginati da
+      LibreOffice): fattura, ordini, DDT, rapporti. Qui stanno le due cose che hanno in
+      comune: il foglio di stile e l'impaginazione.
+
+      Regole comuni ai tre documenti che wkhtmltopdf impagina separatamente
+      (testata, corpo, piede): ciascuno riceve la sua copia. Il body di Odoo e'
+      un `.container` Bootstrap (padding laterale e larghezza massima): qui le
+      coordinate sono quelle della pagina, in mm.
+
+      `.odt-x105` / `.odt-x95`: le scale orizzontali dei paragrafi dell'ODT
+      (style:text-scale 105% e 95%). Il corpo resta 7,5 pt, si allarga solo il
+      disegno, come nel 6.1.
+    -->
+    <template id="report_fo_odt_style">
+        <style>
+            body.o_body_pdf { max-width: none !important; margin: 0 !important; padding: 0 !important; zoom: 2; }
+            /* Interlinea 1,164: quella di DejaVu Sans (ascendente + discendente),
+               cioe' il "100%" dell'ODT. `normal` in QtWebKit arrotonda per eccesso. */
+            .fo-odt, .fo-odt table { font-family: 'DejaVu Sans', sans-serif; color: #000;
+                                       line-height: 1.164; font-size: 7.5pt; }
+            .fo-odt table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+            /* Il rientro delle celle dell'ODT e' 0,0382 in (0,97 mm); sotto 0,1 mm in
+               piu' perche' il motore tronca ogni altezza al passo di 0,13 mm, e
+               cosi' una riga da due linee esce alta 8,07 mm contro gli 8,10 del 6.1. */
+            .fo-odt td, .fo-odt th { padding: 0.97mm 0.97mm 1.07mm; vertical-align: top; font-weight: normal;
+                                       background: transparent; border: 0; text-align: left; }
+            .fo-odt p { margin: 0; }
+            /* Interlinee fisse per i corpi del DDT, in px a zoom 2 (passo 0,13 mm):
+               le stesse altezze di riga di LibreOffice, una per corpo. */
+            .fo-odt .odt-lh6 { line-height: 9.5px; }
+            .fo-odt .odt-lh7 { line-height: 11px; }
+            .fo-odt .odt-lh75 { line-height: 11.5px; }
+            .fo-odt .odt-lh8 { line-height: 12.5px; }
+            .fo-odt .odt-lh85 { line-height: 13px; }
+            .fo-odt .odt-lh9 { line-height: 14px; }
+            .fo-odt b, .fo-odt .odt-b { font-weight: bold; }
+            .fo-odt .odt-x105, .fo-odt .odt-x95 { display: inline-block; white-space: nowrap; }
+            .fo-odt .odt-x105 { -webkit-transform: scaleX(1.05); }
+            .fo-odt .odt-x95 { -webkit-transform: scaleX(0.95); }
+            .fo-odt .odt-l { -webkit-transform-origin: 0 0; }
+            .fo-odt .odt-r { -webkit-transform-origin: 100% 0; }
+            .fo-odt .odt-x105, .fo-odt .odt-x95, .fo-odt .odt-z { vertical-align: top; }
+            .fo-odt .odt-z { display: inline-block; white-space: nowrap; font-size: 7.5pt;
+                             -webkit-transform-origin: 0 0; }
+            .fo-odt .odt-z70 { -webkit-transform: scale(0.9333); }
+            .fo-odt .odt-z80 { -webkit-transform: scale(1.0667); }
+            .fo-odt .odt-z85 { -webkit-transform: scale(1.1333); }
+            .fo-odt .e-t { box-shadow: inset 0 1px 0 #000; }
+            .fo-odt .e-b { box-shadow: inset 0 -1px 0 #000; }
+            .fo-odt .e-l { box-shadow: inset 1px 0 0 #000; }
+            .fo-odt .e-tl { box-shadow: inset 1px 1px 0 #000; }
+            .fo-odt .e-bl { box-shadow: inset 1px -1px 0 #000; }
+            .fo-odt .e-tr { box-shadow: inset -1px 1px 0 #000; }
+            .fo-odt .e-br { box-shadow: inset -1px -1px 0 #000; }
+            .fo-odt .e-lr { box-shadow: inset 1px 0 0 #000, inset -1px 0 0 #000; }
+            .fo-odt .e-tb { box-shadow: inset 0 1px 0 #000, inset 0 -1px 0 #000; }
+            .fo-odt .e-tlr { box-shadow: inset 1px 1px 0 #000, inset -1px 0 0 #000; }
+            .fo-odt .e-blr { box-shadow: inset 1px -1px 0 #000, inset -1px 0 0 #000; }
+            .fo-odt .e-tbl { box-shadow: inset 1px 1px 0 #000, inset 0 -1px 0 #000; }
+            .fo-odt .e-tbr { box-shadow: inset -1px 1px 0 #000, inset 0 -1px 0 #000; }
+            .fo-odt .e-tblr { box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #000; }
+        </style>
+    </template>
+
+    <!--
+      L'impaginazione del 6.1, rifatta qui. wkhtmltopdf taglia il flusso a ogni
+      pagina e non sa ancorare un blocco al fondo: lo script spezza la tabella
+      delle righe (`table.odt-rows`) dove il 6.1 va a pagina nuova, a riga
+      intera, e mette il riquadro di chiusura (`.odt-closing`) in fondo
+      all'ultima pagina, o da solo in fondo alla successiva se le righe non gli
+      lasciano posto.
+
+      Il contenitore `.fo-odt-doc` dice come:
+        data-page-mm     altezza utile della pagina (formato meno i margini)
+        data-anchor-mm   lo spazio che il riquadro vuole sopra di se': i
+                         paragrafi vuoti a cui l'ODT ancora la cornice
+        data-repeat-head "1" se l'intestazione delle righe si ripete a ogni
+                         pagina (ordine fornitore), "0" se no (DDT)
+      Gli elementi `.odt-after` seguono le righe nel flusso (le note del DDT).
+
+      Le misure devono essere quelle stampate, cioe' con i caratteri gia'
+      caricati. Il `load` non aspetta una variante di @font-face che nessun
+      testo ha ancora usato: un ordine con le note in grassetto (PO250096)
+      veniva misurato col carattere sostitutivo, 13 px piu' basso, e la firma
+      finiva da sola su una terza pagina. Quindi: uno span per variante,
+      nascosto, letto subito (cosi' il `load` aspetta i file), e la misura
+      300 ms dopo il `load`, dentro il ritardo JavaScript che Odoo passa a
+      wkhtmltopdf (report.print_delay, 1000 ms).
+
+      Un riquadro piu' alto di una pagina (note lunghissime) non si ancora:
+      scorre subito dopo le righe. Senza JavaScript il documento resta
+      leggibile, con il riquadro subito dopo le righe.
+    -->
+    <template id="report_fo_odt_paginate">
+        <div class="odt-font-preload" aria-hidden="true"
+             style="position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap;">
+            <span style="font-family: 'DejaVu Sans';">Ag</span>
+            <span style="font-family: 'DejaVu Sans'; font-weight: bold;">Ag</span>
+            <span style="font-family: 'DejaVu Sans'; font-style: italic;">Ag</span>
+            <span style="font-family: 'DejaVu Sans'; font-weight: bold; font-style: italic;">Ag</span>
+            <span style="font-family: 'Liberation Sans';">Ag</span>
+            <span style="font-family: 'Liberation Sans Narrow';">Ag</span>
+        </div>
+        <script>
+            (function () {
+                var spans = document.querySelectorAll('.odt-font-preload span');
+                for (var f = 0; f &lt; spans.length; f++) { spans[f].offsetWidth; }
+            })();
+            window.addEventListener('load', function () { setTimeout(function () {
+                var docs = document.querySelectorAll('.fo-odt-doc');
+                for (var d = 0; d &lt; docs.length; d++) {
+                    var doc = docs[d];
+                    var probe = document.createElement('div');
+                    probe.style.height = '100mm';
+                    doc.appendChild(probe);
+                    var mm = probe.offsetHeight / 100;
+                    doc.removeChild(probe);
+                    var pageH = parseFloat(doc.getAttribute('data-page-mm')) * mm;
+                    var anchorGap = parseFloat(doc.getAttribute('data-anchor-mm') || '0') * mm;
+                    var repeatHead = doc.getAttribute('data-repeat-head') === '1';
+                    var table = doc.querySelector('table.odt-rows');
+                    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+                    var headH = table.tHead ? table.tHead.offsetHeight : 0;
+                    var heights = rows.map(function (r) { return r.offsetHeight; });
+                    var cursor = table.offsetTop - doc.offsetTop + headH;
+                    var current = table;
+                    for (var i = 0; i &lt; rows.length; i++) {
+                        if (cursor + heights[i] &gt; pageH &amp;&amp; current.tBodies[0].rows.length) {
+                            var next = table.cloneNode(false);
+                            next.innerHTML = table.querySelector('colgroup').outerHTML
+                                + (repeatHead &amp;&amp; table.tHead ? table.tHead.outerHTML : '') + '&lt;tbody&gt;&lt;/tbody&gt;';
+                            next.style.pageBreakBefore = 'always';
+                            current.parentNode.insertBefore(next, current.nextSibling);
+                            current = next;
+                            cursor = repeatHead ? headH : 0;
+                        }
+                        current.tBodies[0].appendChild(rows[i]);
+                        cursor += heights[i];
+                    }
+                    var after = doc.querySelectorAll('.odt-after');
+                    for (var a = 0; a &lt; after.length; a++) {
+                        var h = after[a].offsetHeight;
+                        if (cursor + h &gt; pageH) {
+                            after[a].style.pageBreakBefore = 'always';
+                            cursor = 0;
+                        }
+                        cursor += h;
+                    }
+                    var wrap = doc.querySelector('.odt-closing-wrap');
+                    var boxH = doc.querySelector('.odt-closing').offsetHeight;
+                    var spacer = doc.querySelector('.odt-spacer');
+                    if (boxH &gt;= pageH) {
+                        continue;
+                    }
+                    if (cursor + anchorGap + boxH &lt;= pageH) {
+                        spacer.style.height = Math.max(0, pageH - cursor - boxH - 1) + 'px';
+                    } else {
+                        wrap.style.pageBreakBefore = 'always';
+                        spacer.style.height = Math.max(0, pageH - boxH - 1) + 'px';
+                    }
+                }
+            }, 300); });
+        </script>
+    </template>
+
+</odoo>

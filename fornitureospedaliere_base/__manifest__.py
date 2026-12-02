@@ -1,0 +1,23 @@
+{
+    "name": "SC Forniture Ospedaliere - Base",
+    "summary": "Medical equipment identifiers and repair visits for SC Forniture Ospedaliere",
+    "version": "19.0.1.0.1",
+    "category": "Services/Field Service",
+    "author": "EsseTech by DueEsseTi Srl",
+    "website": "https://www.dueesseti.it",
+    "license": "LGPL-3",
+    "depends": ["fieldservice_repair", "fieldservice_agreement", "sale_management", "purchase", "l10n_it_delivery_note"],
+    "data": [
+        "data/ir_sequence_data.xml",
+        "views/fsm_equipment_views.xml",
+        "views/fsm_order_views.xml",
+        "views/repair_order_views.xml",
+        "views/sale_order_views.xml",
+        "views/purchase_order_views.xml",
+        "views/stock_picking_views.xml",
+        "views/account_move_views.xml",
+        "views/res_partner_views.xml",
+        "views/res_users_views.xml",
+    ],
+    "installable": True,
+}

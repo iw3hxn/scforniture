@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_repair_order_form" model="ir.ui.view">
+        <field name="name">repair.order.form - fornitureospedaliere_base</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form" />
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_visits" type="object" class="oe_stat_button" icon="fa-truck">
+                    <field name="visit_count" widget="statinfo" string="Visits" />
+                </button>
+            </div>
+            <field name="product_id" position="before">
+                <field name="equipment_id" />
+                <field name="fsm_location_id" />
+            </field>
+            <field name="under_warranty" position="after">
+                <field name="agreement_id" />
+                <field name="agreement_type_id" />
+            </field>
+            <field name="tag_ids" position="attributes">
+                <attribute name="string">Delay Reasons</attribute>
+            </field>
+            <field name="tag_ids" position="before">
+                <field name="intervention_tag_ids" widget="many2many_tags" options="{'color_field': 'color', 'no_create_edit': True}" />
+            </field>
+            <field name="tag_ids" position="after">
+                <field name="repair_end_date" />
+                <field name="delay_days" invisible="not repair_end_date" />
+                <field name="total_hours" widget="float_time" invisible="not visit_count" />
+                <field name="legacy_state" invisible="not legacy_state" />
+            </field>
+            <page name="parts" position="before">
+                <page string="Request" name="request">
+                    <group>
+                        <group string="Reported Fault">
+                            <field name="fault_description" nolabel="1" colspan="2" />
+                        </group>
+                        <group string="Customer Order">
+                            <field name="customer_ref" />
+                            <field name="customer_ref_date" />
+                            <field name="electronic_order_number" />
+                            <field name="electronic_order_date" />
+                            <field name="cig" />
+                            <field name="convention_code" />
+                        </group>
+                        <group string="Contact">
+                            <field name="contact_name" />
+                            <field name="contact_phone" widget="phone" />
+                            <field name="contact_email" widget="email" />
+                            <field name="payment_issue" />
+                        </group>
+                        <group string="Invoicing">
+                            <field name="legacy_invoice_method" />
+                            <field name="quotation_id" invisible="not quotation_id" />
+                            <field name="repair_note" />
+                        </group>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="view_repair_order_tree" model="ir.ui.view">
+        <field name="name">repair.order.list - fornitureospedaliere_base</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_tree" />
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="equipment_id" optional="show" />
+                <field name="fsm_location_id" optional="show" />
+                <field name="repair_end_date" optional="hide" />
+                <field name="customer_ref" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <record id="view_repair_order_form_filter" model="ir.ui.view">
+        <field name="name">repair.order.search - fornitureospedaliere_base</field>
+        <field name="model">repair.order</field>
+        <field name="inherit_id" ref="repair.view_repair_order_form_filter" />
+        <field name="arch" type="xml">
+            <field name="sale_order_id" position="after">
+                <field name="equipment_id" />
+                <field name="fsm_location_id" />
+                <field name="customer_ref" />
+                <field name="electronic_order_number" />
+                <field name="cig" />
+                <field name="agreement_id" />
+            </field>
+        </field>
+    </record>
+</odoo>

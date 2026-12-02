@@ -1,0 +1,774 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fornitureospedaliere_report
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 21:30+0000\n"
+"PO-Revision-Date: 2026-12-01 21:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fornitureospedaliere_report
+#: model:ir.actions.report,name:fornitureospedaliere_report.action_report_fo_invoice
+msgid "Invoice"
+msgstr "Fattura"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "INVOICE"
+msgstr "FATTURA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "CREDIT NOTE"
+msgstr "NOTA ACCREDITO"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "INVOICE COPY - ORIGINAL ISSUED ELECTRONICALLY"
+msgstr "COPIA FATTURA - ORIGINALE EMESSO ELETTRONICAMENTE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Your order reference"
+msgstr "Vs. riferimento Ordine"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Messrs"
+msgstr "Spett.le"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Cust. Code"
+msgstr "Cod. Cli."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "VAT Number"
+msgstr "Partita IVA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Fiscal Code"
+msgstr "Codice fiscale"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Unique Code"
+msgstr "Codice Univoco"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Currency"
+msgstr "Valuta"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Doc. Number"
+msgstr "Numero doc."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Doc. Date"
+msgstr "Data doc."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Page"
+msgstr "Pag."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "%(page)s Of %(pages)s"
+msgstr "%(page)s Di %(pages)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Payment terms"
+msgstr "Codice e descrizione pagamento"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "CONAI contribution paid where due"
+msgstr "Contributo CONAI assolto se dovuto"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Goods total"
+msgstr "Totale merce"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "VAT amount"
+msgstr "Importo IVA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "DOCUMENT TOTAL"
+msgstr "TOTALE DOCUMENTO"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "NET TO PAY"
+msgstr "NETTO A PAGARE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Due dates"
+msgstr "Scadenze"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Bank"
+msgstr "Banca d'appoggio"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "In case of late payment, legal interest will be charged from the day after the payment due date."
+msgstr "In caso di ritardato pagamento saranno addebitati interessi legali a decorrere dal giorno successivo alla scadenza dei termini di pagamento."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Code"
+msgstr "Codice"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Description"
+msgstr "Descrizione"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "UoM"
+msgstr "U.M."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Quantity"
+msgstr "Quantità"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Unit Price"
+msgstr "Prezzo Un."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Disc. %"
+msgstr "Sc %"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Net Amount"
+msgstr "Imp. Netto"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "VAT"
+msgstr "IVA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "%(ref)s of %(date)s"
+msgstr "%(ref)s del %(date)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "Our delivery note %(name)s of %(date)s"
+msgstr "Rif. Ns. DDT %(name)s del %(date)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "Our order confirmation %(name)s of %(date)s"
+msgstr "Rif. Ns. Conferma Ordine %(name)s del %(date)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid ", your order %(ref)s"
+msgstr ", Vs. Ordine %(ref)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "REQUEST FOR QUOTATION"
+msgstr "RICHIESTA PREVENTIVO   FORNITORE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "PURCHASE ORDER"
+msgstr "ORDINE  FORNITORE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Dear Sirs"
+msgstr "Spett.le"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Supplier code"
+msgstr "Cod. Forn."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "VAT number"
+msgstr "Partita Iva"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Tax code"
+msgstr "Codice fiscale"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Phone"
+msgstr "Telefono"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Order number"
+msgstr "Numero ordine"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Order date"
+msgstr "Data ordine"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Payment conditions"
+msgstr "Condizioni di pagamento"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Agent"
+msgstr "Agente"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Our contact"
+msgstr "Ns. referente"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Supplier fax/email"
+msgstr "Fax/email Fornitore"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Internal ref."
+msgstr "Rif. int"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "UNTAXED TOTAL"
+msgstr "TOT.IMPONIBILE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "TOTAL TAX"
+msgstr "TOTALE IMPOSTA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "ORDER TOTAL"
+msgstr "TOT.ORDINE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Shipping type"
+msgstr "Tipo Spedizione"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Carriage"
+msgstr "Porto"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Delivery address"
+msgstr "Indirizzo di spedizione"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Carrier"
+msgstr "Incaricato del trasporto"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Delivery: by "
+msgstr "Consegna: entro "
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "30 days"
+msgstr "30 giorni"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Notes"
+msgstr "Note"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Item"
+msgstr "Articolo"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Qty"
+msgstr "Q.tà"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Price"
+msgstr "Prezzo"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Discounts"
+msgstr "Sconti"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/purchase_order/purchase_order_report.py:0
+msgid "Line amount"
+msgstr "Importo Riga"
+
+#. module: fornitureospedaliere_report
+#: model:ir.actions.report,name:fornitureospedaliere_report.action_report_fo_sale_order
+msgid "Quotation / Order"
+msgstr "Preventivo / Ordine"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "QUOTATION"
+msgstr "PREVENTIVO"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "SERVICE"
+msgstr "ASSISTENZA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "CUSTOMER ORDER CONFIRMATION"
+msgstr "CONFERMA ORD. CLIENTI"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "REPAIR FINAL STATEMENT"
+msgstr "CONSUNTIVO RIPARAZIONE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Quotation No."
+msgstr "Num. Preventivo"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Order Confirmation No."
+msgstr "Num. conferma ordine"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "No."
+msgstr "Num."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "S/N"
+msgstr "S/N"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Work Done"
+msgstr "Lavoro Eseguito"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Work To Do"
+msgstr "Lavoro Da Eseguire"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Repair"
+msgstr "Riparazione"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Base Solution"
+msgstr "Soluzione Base"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+#, python-format
+msgid "Option: %(option)s"
+msgstr "Opzione: %(option)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Consisting of:"
+msgstr "Composto da:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Attn:"
+msgstr "C. Att.ne:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Your reference"
+msgstr "Vs. riferimento"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Fax"
+msgstr "Fax"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Date"
+msgstr "Data"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Our contact:"
+msgstr "Ns. referente:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Customer fax/e-mail:"
+msgstr "Fax/e-mail cliente:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Minimum quotation: if further hours of work, travel, transfer and/or spare parts are needed, either more or less, we will issue a detailed final statement of costs."
+msgstr "Preventivo di minima, in caso siano necessarie ulteriori ore di lavoro, viaggio, trasferta e/o ulteriori ricambi, sia in eccesso che in difetto, emetteremo dettagliato consuntivo di spesa."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Warranty: 3 months, except for improper use of the item, excluding consumables."
+msgstr "Garanzia: 3 mesi, salvo un uso improprio del bene, con esclusione dei materiali di consumo."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "If this quotation is not accepted and/or the instrument is not repaired, the technical report for preparing the quotation will be charged as reimbursement for troubleshooting."
+msgstr "In caso di non accettazione del presente preventivo e/o non riparazione dello strumento, verranno addebitati il/o rapporto tecnico per la preparazione del preventivo a titolo di rimborso per ricerca guasto."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "The repair will be carried out only after this quotation is accepted."
+msgstr "La riparazione sarà eseguita solo dopo l'accettazione del presente preventivo."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "We remain at your disposal for any further clarification and take this opportunity to send our best regards."
+msgstr "A disposizione per eventuali ulteriori chiarimenti cogliamo l'occasione per porgere distinti saluti."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "If the customer chooses to group several orders in a single invoice with a taxable amount above 200,00 Euro, the administrative charges will not be applied"
+msgstr "Nel caso in cui il cliente scelga di raggruppare più ordini in una unica fattura con importo superiore a 200,00 Euro di imponibile le spese amministrative non verranno addebitate"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "GENERAL SUPPLY CONDITIONS"
+msgstr "CONDIZIONI GENERALI DI FORNITURA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+#, python-format
+msgid "Validity: %(days)s days"
+msgstr "Validità: %(days)s giorni"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+#, python-format
+msgid "Delivery: ready subject to prior sale and in any case within %(days)s days of the order date, we do not guarantee the stated times for orders received in August and December."
+msgstr "Consegna: pronto salvo venduto e comunque entro %(days)s gg. data ordine, non garantiamo il rispetto dei tempi indicati per gli ordini arrivati nei mesi di agosto e dicembre."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Minimum invoiceable amount: € 200+VAT For amounts below € 200€ + VAT, € 25 + VAT will be charged as administrative costs. "
+msgstr "Importo minimo fatturabile: € 200+IVA Per gli importi al di sotto di € 200€ + iva verranno addebitati € 25 + iva come spese amministrative. "
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "QUOTATION TOTAL"
+msgstr "TOTALE PREVENTIVO"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Shipping costs: EUR 20,00 VAT excluded; at our expense for amounts above EUR 400,00 VAT excluded"
+msgstr "Spese di spedizione: EUR 20,00 Iva esclusa; a ns. carico per importi superiori a EUR 400,00 Iva esclusa"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "SC Forniture Ospedaliere applies all the measures required by Legislative Decree no. 81/2008 and subsequent amendments to all the employees of the company, therefore the customer, to safeguard the health and safety of our operators, must take all the precautions required by law."
+msgstr "L'azienda SC Forniture Ospedaliere attua tutti i dispositivi previsti dal decreto legislativo n. 81/2008 e successive modifiche a tutti i dipendenti dell'azienda, pertanto il committente, per salvaguardare la salute e la sicurezza dei nostri operatori, dovrà prendere tutte le precauzioni previste dalla legge."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Date, stamp and signature of the customer for acceptance"
+msgstr "Data, timbro e firma del cliente per accettazione"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "SIGNATURE"
+msgstr "FIRMA"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "WORK ON:"
+msgstr "INTERVENTO SU:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "AT:"
+msgstr "PRESSO:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "FOR:"
+msgstr "PER:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "NOTE"
+msgstr "NOTE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "of"
+msgstr "del"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "TOTAL"
+msgstr "TOTALE"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/sale_order/sale_order_report.py:0
+msgid "Internal reference"
+msgstr "Rif. int."
+
+#. module: fornitureospedaliere_report
+#: model:ir.actions.report,name:fornitureospedaliere_report.action_report_fo_dn_noserial
+msgid "Delivery Note without Serial Numbers"
+msgstr "DDT Senza Seriali"
+
+#. module: fornitureospedaliere_report
+#: model:ir.actions.report,name:fornitureospedaliere_report.action_report_fo_acceptance_test
+msgid "Acceptance Test Report"
+msgstr "Verbale di Collaudo"
+
+#. module: fornitureospedaliere_report
+#: model:ir.actions.report,name:fornitureospedaliere_report.action_report_fo_green_tag
+msgid "Green Tag"
+msgstr "Stampa Cartellino Verde"
+
+#. module: fornitureospedaliere_report
+#: model:ir.actions.report,name:fornitureospedaliere_report.action_report_fo_green_label
+msgid "Green Label"
+msgstr "Stampa Etichetta Verde"
+
+#. module: fornitureospedaliere_report
+#: model:ir.model.fields,field_description:fornitureospedaliere_report.field_stock_move__delivery_balance
+msgid "Balance (S/P)"
+msgstr "Saldo (S/P)"
+
+#. module: fornitureospedaliere_report
+#: model:ir.model.fields,help:fornitureospedaliere_report.field_stock_move__delivery_balance
+msgid ""
+"Printed as S (balance) on the delivery note when the move was delivered in "
+"full or its remainder was dropped, as P (partial) when a backorder keeps the"
+" rest. Set when the transfer is validated."
+msgstr ""
+"Stampato come S (saldo) sul DDT quando il movimento è stato consegnato per "
+"intero o il residuo è stato annullato, come P (parziale) quando un ordine "
+"residuo tiene il resto. Si imposta alla convalida del trasferimento."
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/repair/repair_report.py:0
+#: model:ir.actions.report,name:fieldservice.action_report_fsm_order
+msgid "Technical Report"
+msgstr "Rapporto Tecnico"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/repair/repair_report.py:0
+#: model:ir.actions.report,name:repair.action_report_repair_order
+msgid "Work Order"
+msgstr "Ordine di Lavoro"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "Our ref. %(name)s of %(date)s"
+msgstr "Rif. Ns. %(name)s del %(date)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "SERVICE CARRIED OUT ON : %(machine)s"
+msgstr "INTERVENTO EFFETTUATA SU : %(machine)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Serial No.:"
+msgstr "Matricola:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "Inv.:"
+msgstr "Inv:"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "Site: %(site)s"
+msgstr "Presidio: %(site)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "Ward: %(ward)s"
+msgstr "Reparto: %(ward)s"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+msgid "OUR TECHNICAL REPORTS"
+msgstr "NOSTRI RAPPORTI TECNICI"
+
+#. module: fornitureospedaliere_report
+#. odoo-python
+#: code:addons/fornitureospedaliere_report/report/invoice/invoice_report.py:0
+#, python-format
+msgid "N %(name)s OF : %(date)s"
+msgstr "N %(name)s DEL : %(date)s"

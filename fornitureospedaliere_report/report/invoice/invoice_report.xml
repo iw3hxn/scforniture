@@ -1,0 +1,88 @@
+<odoo>
+
+    <!--
+      Fattura e nota di credito clienti come la stampa del 6.1 (report Aeroo
+      account.invoice.sc, modello profile_sc/account_invoice/templates/fattura.odt).
+      L'impaginazione la fa report/invoice/invoice_report.py: qui si disegnano
+      le pagine che restituisce, elemento per elemento, a coordinate in pt.
+      Testata e piede stanno dentro ogni pagina (non nei documenti separati di
+      wkhtmltopdf): la loro altezza cambia da una fattura all'altra e fra la
+      prima pagina e le seguenti, come nelle due pagine maestre dell'ODT.
+    -->
+    <record id="paperformat_fo_invoice" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Invoice A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <!-- dpi 192 e documento a zoom 2 (report_fo_odt_style): un pt del CSS
+             resta un pt della carta, e il motore arrotonda a 0,375 pt invece
+             che a 0,75. -->
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_fo_invoice" model="ir.actions.report">
+        <field name="name">Invoice</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fornitureospedaliere_report.report_invoice_fo</field>
+        <field name="report_file">fornitureospedaliere_report.report_invoice_fo</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'INV%s' % (object.name or '').replace('/', '')</field>
+        <field name="paperformat_id" ref="paperformat_fo_invoice"/>
+        <!-- why: è il PDF che «Invia», il portale e la FatturaPA (Allegati) prendono dal registro
+             (invoice_template_pdf_report_id, impostato dallo step access sui registri vendite). -->
+        <field name="is_invoice_report" eval="True"/>
+    </record>
+
+    <!-- La stampa del 6.1 sostituisce le due standard nel menu Stampa. Restano
+         usate da «Invia e stampa» e dalla fattura elettronica. -->
+    <record id="account.account_invoices" model="ir.actions.report">
+        <field name="binding_model_id" eval="False"/>
+    </record>
+    <record id="account.account_invoices_without_payment" model="ir.actions.report">
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <template id="report_invoice_fo_page">
+        <div class="fo-inv-page" t-att-style="'page-break-after: always;' if not page_last else ''">
+            <t t-foreach="page['items']" t-as="item">
+                <img t-if="item['kind'] == 'img'" class="fo-inv-img" t-att-src="item['src']" t-att-style="item['style']" alt=""/>
+                <div t-elif="item['kind'] == 'rule'" class="fo-inv-rule" t-att-style="item['style']"/>
+                <div t-else="" class="fo-inv-text" t-att-style="item['style']"><t t-foreach="item['parts']" t-as="part"><span t-att-style="part['style']" t-out="part['text']"/></t></div>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_invoice_fo">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+                     t-att-data-oe-lang="o.partner_id.lang">
+                    <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+                    <style>
+                        .fo-inv-page { position: relative; width: 595.28pt; height: 841.4pt; overflow: hidden;
+                                       margin: 0; padding: 0; background: #fff; }
+                        .fo-inv-page .fo-inv-text { position: absolute; white-space: pre !important; word-wrap: normal !important;
+                                                    overflow-wrap: normal !important; color: #000; }
+                        .fo-inv-page .fo-inv-text span { line-height: inherit; white-space: pre !important; }
+                        .fo-inv-page .fo-inv-rule, .fo-inv-page .fo-inv-img { position: absolute; }
+                    </style>
+                    <t t-set="pages" t-value="layouts[o.id]"/>
+                    <t t-foreach="pages" t-as="page">
+                        <t t-set="page_last" t-value="page_index == len(pages) - 1"/>
+                        <t t-call="fornitureospedaliere_report.report_invoice_fo_page"/>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

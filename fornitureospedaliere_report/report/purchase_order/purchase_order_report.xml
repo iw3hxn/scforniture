@@ -1,0 +1,84 @@
+<odoo>
+
+    <!--
+      Ordine fornitore e richiesta di preventivo come la stampa del 6.1 (report
+      Aeroo purchase.order e purchase.quotation, stesso modello
+      profile_sc/purchase_order/templates/purchase_order.odt).
+      L'impaginazione la fa report/purchase_order/purchase_order_report.py: qui
+      si disegnano le pagine che restituisce, elemento per elemento, a
+      coordinate in mm. Testata e piede stanno dentro ogni pagina (non nei
+      documenti separati di wkhtmltopdf): la loro altezza cambia da un ordine
+      all'altro e fra la prima pagina e le seguenti, come nelle due pagine
+      maestre dell'ODT.
+    -->
+    <record id="paperformat_fo_purchase_order" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Purchase order A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <!-- dpi 192 e documento a zoom 2 (report_fo_odt_style): un mm del CSS
+             resta un mm della carta, e il motore arrotonda a 0,13 mm invece
+             che a 0,26. -->
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <!--
+      Le due stampe standard dell'ordine d'acquisto disegnano la stampa del
+      6.1: restano le stesse azioni (menu Stampa, pulsante «Stampa RdP»,
+      modelli e-mail, portale), cambia il modello QWeb.
+    -->
+    <record id="purchase.action_report_purchase_order" model="ir.actions.report">
+        <field name="report_name">fornitureospedaliere_report.report_fo_purchase_order</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_purchase_order</field>
+        <field name="paperformat_id" ref="paperformat_fo_purchase_order"/>
+    </record>
+    <record id="purchase.report_purchase_quotation" model="ir.actions.report">
+        <field name="report_name">fornitureospedaliere_report.report_fo_purchase_order</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_purchase_order</field>
+        <field name="paperformat_id" ref="paperformat_fo_purchase_order"/>
+    </record>
+
+    <template id="report_fo_purchase_order_page">
+        <div class="fo-po-page" t-att-style="'page-break-after: always;' if not page_last else ''">
+            <t t-foreach="page['items']" t-as="item">
+                <img t-if="item['kind'] == 'img'" class="fo-po-img" t-att-src="item['src']" t-att-style="item['style']" alt=""/>
+                <div t-elif="item['kind'] == 'rule'" class="fo-po-rule" t-att-style="item['style']"/>
+                <span t-else="" class="fo-po-text" t-att-style="item['style']" t-out="item['text']"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_purchase_order_document">
+        <t t-set="layout" t-value="layouts[o.id]"/>
+        <div class="article fo-po" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+            <style>
+                .fo-po-page { position: relative; width: 210mm; height: 296.5mm; overflow: hidden; }
+                .fo-po-text { position: absolute; display: inline-block; white-space: pre; line-height: 1;
+                              color: #000; font-style: normal; }
+                .fo-po-rule { position: absolute; background: #000; }
+                .fo-po-img { position: absolute; }
+            </style>
+            <t t-foreach="layout['pages']" t-as="page">
+                <t t-call="fornitureospedaliere_report.report_fo_purchase_order_page"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_purchase_order">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="fornitureospedaliere_report.report_fo_purchase_order_document"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>

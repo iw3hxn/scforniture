@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="fsm_equipment_form_view" model="ir.ui.view">
+        <field name="name">fsm.equipment.form - fornitureospedaliere_base</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice.fsm_equipment_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/label[@for='name']" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_repairs" type="object" class="oe_stat_button" icon="fa-wrench" invisible="not repair_count">
+                        <field name="repair_count" widget="statinfo" string="Repairs" />
+                    </button>
+                </div>
+            </xpath>
+            <group id="secondary" position="inside">
+                <group string="Identification">
+                    <field name="serial_number" />
+                    <field name="inventory_code" />
+                    <field name="internal_code" />
+                    <field name="model" />
+                </group>
+                <group string="Dates and supplier">
+                    <field name="test_date" />
+                    <field name="warranty_end_date" />
+                    <field name="supplier_id" />
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="fsm_equipment_search_view" model="ir.ui.view">
+        <field name="name">fsm.equipment.search - fornitureospedaliere_base</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice.fsm_equipment_search_view" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="serial_number" />
+                <field name="inventory_code" />
+            </field>
+        </field>
+    </record>
+    <!-- why: 5.494 macchine 6.1 su 8.114 non hanno un seriale a lotto (il telaio sta in serial_number);
+         con il lotto obbligatorio di fieldservice_equipment_stock non si potrebbero più salvare. -->
+    <record id="fsm_equipment_form_view_stock" model="ir.ui.view">
+        <field name="name">fsm.equipment.form.stock - fornitureospedaliere_base</field>
+        <field name="model">fsm.equipment</field>
+        <field name="inherit_id" ref="fieldservice_equipment_stock.fsm_equipment_form_view_stock" />
+        <field name="arch" type="xml">
+            <field name="lot_id" position="attributes">
+                <attribute name="required">0</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

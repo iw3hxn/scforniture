@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_view" model="ir.ui.view">
+        <field name="name">purchase.order.form.fornitureospedaliere</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/field[@name='partner_ref']" position="after">
+                <field name="team_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@name='other_info']/field[@name='user_id']" position="after">
+                <field name="approver_id" invisible="not approver_id"/>
+            </xpath>
+            <xpath expr="//group[@name='other_info']/field[@name='origin']" position="after">
+                <field name="carrier_partner_id" options="{'no_create': True}"/>
+                <field name="transport_condition_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="before">
+                <field name="multiple_discount" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_search_view" model="ir.ui.view">
+        <field name="name">purchase.order.search.fornitureospedaliere</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="team_id"/>
+                <filter string="Sales Channel" name="group_team" context="{'group_by': 'team_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

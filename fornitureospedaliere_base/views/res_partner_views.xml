@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_form_view" model="ir.ui.view">
+        <field name="name">res.partner.form.fornitureospedaliere</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale']" position="inside">
+                <field name="customer_code"/>
+                <field name="referent_team_id" options="{'no_create': True}"/>
+                <field name="company_bank_id" options="{'no_create': True}"/>
+                <field name="riba_bank_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@name='purchase']" position="inside">
+                <field name="supplier_code"/>
+            </xpath>
+            <xpath expr="//group[@name='misc']/field[@name='ref']" position="after">
+                <field name="fax"/>
+                <field name="unique_office_code"/>
+                <field name="ipa_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_partner_search_view" model="ir.ui.view">
+        <field name="name">res.partner.search.fornitureospedaliere</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="customer_code"/>
+                <field name="supplier_code"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_bank_form_inherit" model="ir.ui.view">
+        <field name="name">res.partner.bank.form.inherit</field>
+        <field name="model">res.partner.bank</field>
+        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field name="arch" type="xml">
+            <field name="bank_id" position="after">
+                <field name="print_bank_name"/>
+            </field>
+        </field>
+    </record>
+</odoo>

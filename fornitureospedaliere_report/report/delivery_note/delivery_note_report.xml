@@ -1,0 +1,846 @@
+<odoo>
+
+    <!--
+      DDT come la stampa del 6.1 (Aeroo, profile_sc/stock_picking/templates/
+      DDT_Consegna.odt e DDT_Consegna_noseriale.odt, parser
+      repair_center/ddt.py). Misure prese dal PDF del 6.1 (DDT 0739/2026,
+      0731/2026, 0470/2025 su otto pagine, 0265/2026 senza seriali).
+
+      Nell'ODT testata e piede sono le pagine maestre: si ripetono su ogni
+      pagina, la testata con "Pag. N Di M". La testata si allunga con gli
+      indirizzi, il piede sta in fondo alla pagina. Il corpo (intestazione delle
+      colonne, solo sulla prima pagina, e le righe) scorre fra i due. Lo
+      impagina lo script in fondo al documento, a blocco intero come
+      LibreOffice (`may-break-between-rows=false` sulle tabelle delle righe).
+    -->
+    <record id="paperformat_fo_delivery_note" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Delivery note A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <!-- dpi 192 e documento a zoom 2 (report_fo_odt_style): passo di 0,13 mm. -->
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <!-- La stampa del DDT della OCA disegna quella del 6.1: stessa azione (menu
+         Stampa, pulsante del DDT), modello QWeb nuovo. -->
+    <record id="l10n_it_delivery_note.delivery_note_report_action" model="ir.actions.report">
+        <field name="report_name">fornitureospedaliere_report.report_fo_delivery_note</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_delivery_note</field>
+        <field name="paperformat_id" ref="paperformat_fo_delivery_note"/>
+    </record>
+
+    <!-- "DDT Senza Seriali" del 6.1: lo stesso DDT senza la riga "Lotto S/N". -->
+    <record id="action_report_fo_dn_noserial" model="ir.actions.report">
+        <field name="name">Delivery Note without Serial Numbers</field>
+        <field name="model">stock.delivery.note</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fornitureospedaliere_report.report_fo_dn_noserial</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_dn_noserial</field>
+        <field name="print_report_name">'DDT - %s' % (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="l10n_it_delivery_note.model_stock_delivery_note"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_fo_delivery_note"/>
+    </record>
+
+    <!--
+      Stile del DDT. Le misure sono quelle dell'ODT: rientro delle celle
+      0,97 mm, interlinea di LibreOffice (DejaVu 1,164 del corpo, Liberation
+      Sans Narrow 1,149). I filetti sono `box-shadow` interne come nelle altre
+      stampe (report_fo_odt_style): non spostano il testo.
+    -->
+    <template id="report_fo_delivery_note_style">
+        <style>
+            .fo-dn, .fo-dn table { font-family: 'DejaVu Sans', sans-serif; color: #000; font-size: 7.5pt; line-height: 11.5px;
+                                    word-wrap: normal; overflow-wrap: normal; }
+            .fo-dn table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+            .fo-dn td { padding: 3.5px 3.5px 4px; vertical-align: top; text-align: left; font-weight: normal; border: 0; background: transparent; }
+            .fo-dn .dn-page { position: relative; width: 210mm; height: 296.9mm; overflow: hidden; }
+            .fo-dn .dn-break { page-break-after: always; }
+            .fo-dn .dn-abs { position: absolute; }
+            .fo-dn .dn-head { position: relative; }
+            .fo-dn .dn-body { position: absolute; left: 0; width: 210mm; }
+            .fo-dn .dn-foot { position: absolute; left: 5.01mm; width: 196mm; }
+            .fo-dn .dn-proto { display: none; }
+            .fo-dn .s7 { font-size: 7pt; line-height: 11px; }
+            .fo-dn .s75 { font-size: 7.5pt; line-height: 11.5px; }
+            .fo-dn .s8 { font-size: 8pt; line-height: 12.5px; }
+            .fo-dn .s85 { font-size: 8.5pt; line-height: 13px; }
+            .fo-dn .s9 { font-size: 9pt; line-height: 14px; }
+            .fo-dn .s65 { font-size: 6.5pt; line-height: 10px; }
+            .fo-dn .s155 { font-size: 15.5pt; line-height: 24px; }
+            .fo-dn .narrow { font-family: 'Liberation Sans Narrow', 'Arial Narrow', sans-serif; font-size: 9.5pt; line-height: 14.5px; }
+            .fo-dn .b { font-weight: bold; }
+            .fo-dn .c { text-align: center; }
+            .fo-dn .r { text-align: right; }
+            .fo-dn .m { vertical-align: middle; }
+            .fo-dn .pre { white-space: pre-wrap; }
+            .fo-dn .nw { white-space: nowrap; }
+            /* Scala orizzontale 105% dei paragrafi MP13 (riferimenti) e MP28/MP29
+               (numero e data del DDT): si allarga il disegno, non il corpo. */
+            .fo-dn .x105 { -webkit-transform: scaleX(1.05); -webkit-transform-origin: 0 0; }
+            .fo-dn span.x105 { display: inline-block; white-space: nowrap; }
+            .fo-dn .e-t { box-shadow: inset 0 0.5px 0 #000; }
+            .fo-dn .e-tl { box-shadow: inset 0.5px 0.5px 0 #000; }
+            .fo-dn .e-tr { box-shadow: inset -0.5px 0.5px 0 #000; }
+            .fo-dn .e-tb { box-shadow: inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000; }
+            .fo-dn .e-tbl { box-shadow: inset 0.5px 0.5px 0 #000, inset 0 -0.5px 0 #000; }
+            .fo-dn .e-tbr { box-shadow: inset -0.5px 0.5px 0 #000, inset 0 -0.5px 0 #000; }
+            .fo-dn .e-tlr { box-shadow: inset 0.5px 0.5px 0 #000, inset -0.5px 0 0 #000; }
+            .fo-dn .e-blr { box-shadow: inset 0.5px -0.5px 0 #000, inset -0.5px 0 0 #000; }
+            .fo-dn .e-tblr { box-shadow: inset 0.5px 0.5px 0 #000, inset -0.5px -0.5px 0 #000; }
+        </style>
+    </template>
+
+    <!-- Testata: carta intestata e titolo fissi, poi destinatario e fascia
+         dati, che si allungano con gli indirizzi. -->
+    <template id="report_fo_delivery_note_head">
+        <div class="dn-head">
+            <img class="dn-abs" src="/fornitureospedaliere_report/static/src/img/delivery_note/company_logo.png" alt=""
+                 style="left: 5.8mm; top: 11.0mm; width: 43.69mm; height: 23.5mm;"/>
+            <img class="dn-abs" src="/fornitureospedaliere_report/static/src/img/delivery_note/quality_marks.jpg" alt=""
+                 style="left: 157.6mm; top: 11.0mm; width: 42.6mm; height: 19.3mm;"/>
+            <div class="dn-abs narrow c" style="left: 51.68mm; top: 14.98mm; width: 99.92mm;">
+                <div class="b">SC FORNITURE OSPEDALIERE S.R.L.</div>
+                <div>Via Galileo Galilei, 33 - 63822 Porto San Giorgio (FM)</div>
+                <div>Tel. 0734 673043 - Fax. 0734 672604</div>
+                <div>Codice fiscale e Partita Iva 02025770443- REA: FM 191721</div>
+                <div>www.scfornitureospedaliere.it - info@scfornitureospedaliere.it</div>
+            </div>
+            <div class="dn-abs s155 b nw" style="right: 10.9mm; top: 42.23mm;">DOCUMENTO DI TRASPORTO</div>
+            <div class="dn-abs s65 nw" style="right: 10.0mm; top: 48.67mm;">(D.P.R. 472 del 14/8/96<span style="font-family: 'Liberation Sans Narrow', sans-serif;">)</span></div>
+            <div style="height: 56.38mm;"/>
+            <!-- Destinatario: riferimenti, ente padre (se c'e'), cliente. -->
+            <table style="margin-left: 5.01mm; width: 195.93mm;">
+                <colgroup><col style="width: 67.52mm;"/><col style="width: 64.19mm;"/><col style="width: 64.22mm;"/></colgroup>
+                <tr>
+                    <td class="s85 b">Vs. riferimento</td>
+                    <td><t t-if="p['parent_lines']">Spett.le</t></td>
+                    <td>Spett.le</td>
+                </tr>
+                <tr>
+                    <td class="s9"><div class="x105" style="width: 62.46mm;"><t t-foreach="p['references']" t-as="ref"><div t-out="ref"/></t></div></td>
+                    <td class="s9 b"><t t-foreach="p['parent_lines']" t-as="line"><div class="pre" t-out="line"/></t></td>
+                    <td class="s9 b"><t t-foreach="p['partner_lines']" t-as="line"><div class="pre" t-out="line"/></t></td>
+                </tr>
+            </table>
+            <div style="height: 4.9mm;"/>
+            <table style="margin-left: 5.01mm; width: 196.0mm;">
+                <colgroup>
+                    <col style="width: 18.98mm;"/><col style="width: 37.99mm;"/><col style="width: 43.11mm;"/><col style="width: 43.89mm;"/>
+                    <col style="width: 20.0mm;"/><col style="width: 19.02mm;"/><col style="width: 13.01mm;"/>
+                </colgroup>
+                <tr>
+                    <td class="e-tlr">Cod. Cli.</td>
+                    <td class="e-tlr">Partita IVA</td>
+                    <td class="e-tlr">Codice fiscale</td>
+                    <td class="e-tlr">Riferimente Telefonici</td>
+                    <td class="e-tlr">Numero D.D.T.</td>
+                    <td class="e-tlr">Data D.D.T.</td>
+                    <td class="e-tlr">Pag.</td>
+                </tr>
+                <tr>
+                    <td class="e-blr s8 b" t-out="p['customer_code']"/>
+                    <td class="e-blr b" t-out="p['vat']"/>
+                    <td class="e-blr b" t-out="p['fiscal_code']"/>
+                    <td class="e-blr s8 b" t-out="p['phone']"/>
+                    <td class="e-blr s8 b"><span class="x105" t-out="p['number']"/></td>
+                    <td class="e-blr s8"><span class="x105" t-out="p['date']"/></td>
+                    <td class="e-blr s8 nw"><span class="dn-page-no">1</span> Di <span class="dn-page-count">1</span></td>
+                </tr>
+            </table>
+            <div class="dn-head-end" style="height: 8.29mm;"/>
+        </div>
+    </template>
+
+    <!-- Piede: trasporto, destinazione della merce, firme. Ancorato al fondo. -->
+    <template id="report_fo_delivery_note_foot">
+        <table style="width: 196.0mm;">
+            <colgroup>
+                <col style="width: 21.73mm;"/><col style="width: 21.17mm;"/><col style="width: 56.05mm;"/>
+                <col style="width: 42.55mm;"/><col style="width: 32.7mm;"/><col style="width: 21.8mm;"/>
+            </colgroup>
+            <tr>
+                <td class="e-tlr">N. Colli</td>
+                <td class="e-tlr">Peso</td>
+                <td class="e-tlr">Causale del trasporto</td>
+                <td class="e-tlr">Aspetto dei beni</td>
+                <td class="e-tlr">Data del trasporto</td>
+                <td class="e-tlr">Ora del trasporto</td>
+            </tr>
+            <tr class="s8">
+                <td class="e-blr s8" t-out="p['packages']"/>
+                <td class="e-blr s8" t-out="p['weight']"/>
+                <td class="e-blr s8 b" t-out="p['reason']"/>
+                <td class="e-blr s8" t-out="p['appearance']"/>
+                <td class="e-blr s8" t-out="p['transport_date']"/>
+                <td class="e-blr s8" t-out="p['transport_time']"/>
+            </tr>
+        </table>
+        <table style="width: 196.0mm;">
+            <colgroup><col style="width: 65.33mm;"/><col style="width: 65.34mm;"/><col style="width: 65.33mm;"/></colgroup>
+            <tr>
+                <td class="e-tlr">Trasporto a cura di</td>
+                <td class="e-tlr">Incaricato del trasporto</td>
+                <td class="e-tlr">Porto</td>
+            </tr>
+            <tr>
+                <td class="e-blr s8" t-out="p['transport_method']"/>
+                <td class="e-blr s8" t-out="p['carrier']"/>
+                <td class="e-blr s8" t-out="p['transport_condition']"/>
+            </tr>
+        </table>
+        <table style="width: 196.0mm;">
+            <tr><td class="e-tblr s85 b">Destinazione della merce</td></tr>
+            <tr>
+                <td class="e-blr s9">
+                    <t t-foreach="p['destination']" t-as="line">
+                        <div t-att-class="'pre b' if line_index == 1 else 'pre'" style="height: 14px;" t-out="line"/>
+                    </t>
+                </td>
+            </tr>
+        </table>
+        <div style="height: 4.02mm;"/>
+        <table class="s9" style="width: 196.0mm;">
+            <colgroup><col style="width: 89.83mm;"/><col style="width: 25.24mm;"/><col style="width: 80.93mm;"/></colgroup>
+            <tr>
+                <td class="s9">FIRMA del conducente/vettore__________________________________</td>
+                <td/>
+                <td class="s9">FIRMA del destinatario_____________________________________</td>
+            </tr>
+        </table>
+    </template>
+
+    <!-- Il corpo: ogni figlio di `.dn-flow` e' un blocco che non si spezza. -->
+    <template id="report_fo_delivery_note_flow">
+        <div class="dn-flow">
+            <table style="margin-left: 5.01mm; width: 196.0mm;">
+                <colgroup>
+                    <col style="width: 27.45mm;"/><col style="width: 124.53mm;"/><col style="width: 11.99mm;"/>
+                    <col style="width: 22.97mm;"/><col style="width: 9.06mm;"/>
+                </colgroup>
+                <tr>
+                    <td class="e-tbl c">Codice</td>
+                    <td class="e-tb c">Descrizione</td>
+                    <td class="e-tb c">U.M.</td>
+                    <td class="e-tb c">Quantità</td>
+                    <td class="e-tbr c s7">S/P</td>
+                </tr>
+            </table>
+            <t t-foreach="p['groups']" t-as="group">
+                <div t-if="group['heading']" class="s9 c" style="margin-left: 5.01mm; width: 196.0mm;">
+                    <t t-out="group['heading']"/><t t-out="group['suffix']"/>
+                </div>
+                <t t-foreach="group['lines']" t-as="line">
+                    <div t-if="line['kit_heading']" class="s9 b c" style="margin-left: 5.01mm; width: 196.0mm;" t-out="line['kit_heading']"/>
+                    <t t-foreach="line['rows']" t-as="row">
+                        <table style="margin-left: 5.01mm; width: 196.0mm;">
+                            <colgroup>
+                                <col style="width: 27.45mm;"/><col style="width: 124.53mm;"/><col style="width: 11.99mm;"/>
+                                <col style="width: 22.97mm;"/><col style="width: 9.06mm;"/>
+                            </colgroup>
+                            <tr>
+                                <td class="s8 m" style="padding-right: 5.05px;" t-out="row['code']"/>
+                                <td class="s8 m" style="padding-right: 10.9px;">
+                                    <div><t t-foreach="row['name']" t-as="part"><span t-if="part[1]" class="nw" t-out="part[0]"/><t t-else="" t-out="part[0]"/></t></div>
+                                    <div t-if="row['lot']">Lotto S/N: <t t-out="row['lot']"/></div>
+                                </td>
+                                <td class="s8 m c" t-out="row['uom']"/>
+                                <td class="s7 m r" style="padding-right: 2.65mm;" t-out="row['qty']"/>
+                                <td class="s7 m c" t-out="row['balance']"/>
+                            </tr>
+                        </table>
+                    </t>
+                    <!-- Il paragrafo vuoto fra un gruppo e l'altro c'e' solo nel DDT
+                         con i seriali (nel modello senza seriali LibreOffice lo toglie). -->
+                    <div t-if="p['with_lots']" style="height: 14px;"/>
+                </t>
+            </t>
+            <table style="margin-left: 5.01mm; width: 196.0mm;">
+                <tr><td class="s9" style="border-top: 0.5px solid #000; padding-top: 3px;">&#160;</td></tr>
+            </table>
+            <div style="height: 14px;"/>
+            <t t-foreach="p['notes']" t-as="note">
+                <div class="s8 pre" style="margin-left: 5.01mm; width: 196.0mm; white-space: pre-wrap;" t-out="note or '&#160;'"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_delivery_note_document">
+        <t t-set="p" t-value="prints[o.id]"/>
+        <div class="article fo-dn" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+            <t t-call="fornitureospedaliere_report.report_fo_delivery_note_style"/>
+            <!--
+              data-body-limit-mm: dove finisce lo spazio del corpo (il piede
+              comincia a 219,99 mm, l'ODT lascia lo spazio fra corpo e piede).
+              data-foot-bottom-mm: il fondo del piede, che cresce verso l'alto.
+            -->
+            <div class="dn-doc" data-page-mm="296.9" data-foot-bottom-mm="282.95" data-foot-gap-mm="4.5">
+                <div class="dn-proto">
+                    <div class="dn-proto-head"><t t-call="fornitureospedaliere_report.report_fo_delivery_note_head"/></div>
+                    <div class="dn-proto-foot"><t t-call="fornitureospedaliere_report.report_fo_delivery_note_foot"/></div>
+                </div>
+                <t t-call="fornitureospedaliere_report.report_fo_delivery_note_flow"/>
+            </div>
+            <t t-call="fornitureospedaliere_report.report_fo_delivery_note_paginate"/>
+        </div>
+    </template>
+
+    <!--
+      Impaginazione: per ogni documento una pagina alla volta, alta quanto il
+      foglio. In cima la testata (clonata), in fondo il piede (clonato), in
+      mezzo i blocchi del corpo finche' ci stanno. Poi "Pag. N Di M".
+      La misura aspetta i caratteri (stesso accorgimento di report_fo_odt_paginate).
+    -->
+    <template id="report_fo_delivery_note_paginate">
+        <div class="dn-font-preload" aria-hidden="true"
+             style="position: absolute; left: 0; top: 0; visibility: hidden; white-space: nowrap;">
+            <span style="font-family: 'DejaVu Sans';">Ag</span>
+            <span style="font-family: 'DejaVu Sans'; font-weight: bold;">Ag</span>
+            <span style="font-family: 'Liberation Sans Narrow';">Ag</span>
+            <span style="font-family: 'Liberation Sans Narrow'; font-weight: bold;">Ag</span>
+        </div>
+        <script>
+            (function () {
+                var spans = document.querySelectorAll('.dn-font-preload span');
+                for (var f = 0; f &lt; spans.length; f++) { spans[f].offsetWidth; }
+            })();
+            window.addEventListener('load', function () { setTimeout(function () {
+                var docs = document.querySelectorAll('.dn-doc');
+                for (var d = 0; d &lt; docs.length; d++) {
+                    var doc = docs[d];
+                    var probe = document.createElement('div');
+                    probe.style.height = '100mm';
+                    doc.appendChild(probe);
+                    var mm = probe.offsetHeight / 100;
+                    doc.removeChild(probe);
+                    var pageH = parseFloat(doc.getAttribute('data-page-mm')) * mm;
+                    var footBottom = parseFloat(doc.getAttribute('data-foot-bottom-mm')) * mm;
+                    var footGap = parseFloat(doc.getAttribute('data-foot-gap-mm')) * mm;
+                    var protoHead = doc.querySelector('.dn-proto-head');
+                    var protoFoot = doc.querySelector('.dn-proto-foot');
+                    var flow = doc.querySelector('.dn-flow');
+                    if (!flow) { continue; }
+                    var blocks = Array.prototype.slice.call(flow.children);
+                    var pages = [];
+                    var makePage = function () {
+                        var page = document.createElement('div');
+                        page.className = 'dn-page';
+                        var head = protoHead.cloneNode(true);
+                        page.appendChild(head);
+                        var foot = protoFoot.cloneNode(true);
+                        foot.className = 'dn-foot';
+                        page.appendChild(foot);
+                        var body = document.createElement('div');
+                        body.className = 'dn-body';
+                        page.appendChild(body);
+                        doc.appendChild(page);
+                        var headEnd = head.querySelector('.dn-head-end');
+                        var top = headEnd.offsetTop + headEnd.offsetHeight;
+                        var footH = foot.offsetHeight;
+                        foot.style.top = (footBottom - footH) + 'px';
+                        body.style.top = top + 'px';
+                        pages.push(page);
+                        return {body: body, room: footBottom - footH - footGap - top, used: 0};
+                    };
+                    var current = makePage();
+                    for (var i = 0; i &lt; blocks.length; i++) {
+                        if ((' ' + blocks[i].className + ' ').indexOf(' dn-newpage ') &gt;= 0 &amp;&amp; current.used &gt; 0) {
+                            current = makePage();
+                        }
+                        current.body.appendChild(blocks[i]);
+                        var h = blocks[i].offsetHeight;
+                        if (current.used + h &gt; current.room &amp;&amp; current.used &gt; 0) {
+                            current = makePage();
+                            current.body.appendChild(blocks[i]);
+                        }
+                        current.used += h;
+                    }
+                    flow.parentNode.removeChild(flow);
+                    doc.removeChild(doc.querySelector('.dn-proto'));
+                    for (var n = 0; n &lt; pages.length; n++) {
+                        if (n &lt; pages.length - 1) { pages[n].className += ' dn-break'; }
+                        var nos = pages[n].querySelectorAll('.dn-page-no');
+                        for (var k = 0; k &lt; nos.length; k++) { nos[k].textContent = String(n + 1); }
+                        var counts = pages[n].querySelectorAll('.dn-page-count');
+                        for (var c = 0; c &lt; counts.length; c++) { counts[c].textContent = String(pages.length); }
+                    }
+                }
+            }, 300); });
+        </script>
+    </template>
+
+    <template id="report_fo_delivery_note">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="fornitureospedaliere_report.report_fo_delivery_note_document"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_fo_dn_noserial">
+        <t t-call="fornitureospedaliere_report.report_fo_delivery_note"/>
+    </template>
+
+    <!--
+      Verbale di collaudo (6.1: verbale_collaudo, VerbaleDiCollaudo.odt, che il
+      6.1 consegnava in ODT; qui in PDF). Misure dal PDF che LibreOffice fa
+      dell'ODT del 6.1 (picking 47561, 45505 su tre pagine, 47558). Il 6.1
+      usava Tahoma (licenza Microsoft, decisione 02/12/2026: niente Tahoma);
+      qui DejaVu Sans Condensed, che ha le larghezze di Tahoma (+1,9% il
+      tondo, +0,7% il neretto: DejaVu Sans normale e' piu' largo del 13% e
+      andrebbe a capo prima). I due file sono nel modulo (licenza Bitstream
+      Vera, libera), perche' il server ha di solito solo fonts-dejavu-core,
+      che il Condensed non lo contiene, con la famiglia rinominata «FO DejaVu
+      Sans Condensed»: con il nome originale QtWebKit lo registra come «DejaVu
+      Sans» e stampa il DejaVu Sans largo di sistema. Testata e piede si ripetono su ogni pagina; il
+      riquadro finale (garanzia, dichiarazioni, firme) non si spezza e va alla
+      pagina dopo se non ci sta, come la tabella dell'ODT.
+    -->
+    <record id="action_report_fo_acceptance_test" model="ir.actions.report">
+        <field name="name">Acceptance Test Report</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fornitureospedaliere_report.report_fo_acceptance_test</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_acceptance_test</field>
+        <field name="print_report_name">'Verbale di collaudo - %s' % (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_fo_delivery_note"/>
+    </record>
+
+    <template id="report_fo_dejavu_condensed_fonts">
+        <style>
+            @font-face { font-family: 'FO DejaVu Sans Condensed'; font-weight: normal;
+                         src: url('/fornitureospedaliere_report/static/src/fonts/dejavu/FODejaVuSansCondensed.ttf') format('truetype'); }
+            @font-face { font-family: 'FO DejaVu Sans Condensed'; font-weight: bold;
+                         src: url('/fornitureospedaliere_report/static/src/fonts/dejavu/FODejaVuSansCondensed-Bold.ttf') format('truetype'); }
+        </style>
+    </template>
+
+    <template id="report_fo_acceptance_test_style">
+        <style>
+            .fo-vc, .fo-vc table { font-family: 'FO DejaVu Sans Condensed', 'DejaVu Sans Condensed', 'DejaVu Sans', sans-serif; color: #000; font-size: 9pt; line-height: 12px;
+                                   word-wrap: normal; overflow-wrap: normal; }
+            .fo-vc table { border-collapse: separate; border-spacing: 0; table-layout: fixed; margin-left: 5.12mm; width: 200.03mm; }
+            .fo-vc td { padding: 0 1.25mm; vertical-align: top; text-align: left; font-weight: normal; border: 0; background: transparent; }
+            .fo-vc .dn-page { position: relative; width: 210mm; height: 296.9mm; overflow: hidden; }
+            .fo-vc .dn-break { page-break-after: always; }
+            .fo-vc .dn-head { position: relative; height: 45.1mm; }
+            .fo-vc .dn-body { position: absolute; left: 0; width: 210mm; }
+            .fo-vc .dn-foot { position: absolute; left: 0; width: 210mm; }
+            .fo-vc .dn-proto { display: none; }
+            .fo-vc .t8 { font-size: 8pt; line-height: 10.5px; }
+            .fo-vc .t9 { font-size: 9pt; line-height: 12px; }
+            .fo-vc .t10 { font-size: 10pt; line-height: 13.5px; }
+            .fo-vc .t11 { font-size: 11pt; line-height: 14.5px; }
+            .fo-vc .b { font-weight: bold; }
+            .fo-vc .pre { white-space: pre-wrap; }
+            .fo-vc .ws { word-spacing: -1px; }
+            .fo-vc .x105 { display: inline-block; white-space: nowrap; -webkit-transform: scaleX(1.05); -webkit-transform-origin: 0 0; }
+        </style>
+    </template>
+
+    <template id="report_fo_acceptance_test_head">
+        <div class="dn-head">
+            <div style="position: absolute; left: 5.36mm; top: 10.11mm; width: 200.03mm; height: 29.84mm; box-shadow: inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000, inset 0.5px 0 0 #000, inset -0.5px 0 0 #000;"/>
+            <div style="position: absolute; left: 65.37mm; top: 10.11mm; width: 1px; height: 29.84mm; box-shadow: inset 0.5px 0 0 #000;"/>
+            <img src="/fornitureospedaliere_report/static/src/img/delivery_note/company_logo.png" alt=""
+                 style="position: absolute; left: 8.8mm; top: 11.5mm; width: 50.06mm; height: 26.99mm;"/>
+            <div class="b" style="position: absolute; left: 73.0mm; top: 22.15mm; font-size: 17pt; line-height: 22.5px; white-space: nowrap;">VERBALE DI COLLAUDO</div>
+        </div>
+        <div class="dn-head-end"/>
+    </template>
+
+    <template id="report_fo_acceptance_test_foot">
+        <div class="t9" style="position: relative; height: 6.5mm;">
+            <div style="position: absolute; left: 5.0mm; top: 2.83mm; white-space: nowrap;">Mod 14 03/3</div>
+            <div style="position: absolute; left: 165.1mm; top: 2.83mm; white-space: nowrap;">Pagina <span class="dn-page-no">1</span> di <span class="dn-page-count">1</span></div>
+        </div>
+    </template>
+
+    <template id="report_fo_acceptance_test_flow">
+        <div class="dn-flow">
+            <div style="height: 3.51mm;"/>
+            <table>
+                <colgroup><col style="width: 94.99mm;"/><col style="width: 10.05mm;"/><col style="width: 94.99mm;"/></colgroup>
+                <tr>
+                    <td class="t9 b" style="height: 4.63mm; padding-top: 0.45mm; box-shadow: inset 1.5px 0 0 #000, inset 0 1.5px 0 #000;">Cliente</td>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td class="t9 b pre" style="padding-top: 0.22mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 1.5px 0 #000;"> Luogo di  Installazione</td>
+                </tr>
+                <tr>
+                    <td class="t10 b" style="height: 10.74mm; padding-top: 0.17mm; box-shadow: inset 1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000;">
+                        <t t-foreach="p['customer_lines']" t-as="line"><div class="pre" t-out="line"/></t>
+                    </td>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td class="t10" style="padding-top: 0.17mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000;">
+                        <div class="b pre" t-out="p['site_name']"/>
+                        <t t-foreach="p['site_lines']" t-as="line"><div class="pre" t-out="line or '&#160;'"/></t>
+                    </td>
+                </tr>
+                <tr><td colspan="3" style="height: 4.97mm; padding: 0; box-shadow: inset 0 1.5px 0 #000;"/></tr>
+                <tr>
+                    <td class="t9" style="padding-top: 0.19mm; padding-bottom: 0.25mm; box-shadow: inset 1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">
+                        <div class="b">Riferimenti</div>
+                        <t t-foreach="p['references']" t-as="ref"><div><span class="x105" t-out="ref"/></div></t>
+                    </td>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td class="t9 b" style="padding-top: 0.19mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -0.5px 0 #000;">Personale istruito sul funzionamento</td>
+                </tr>
+                <tr>
+                    <td class="t9" style="padding-top: 0.19mm; padding-bottom: 0.27mm; box-shadow: inset 1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">
+                        <div>Ddt n. <span class="x105 b" t-out="p['number']"/></div>
+                        <div>Del <span class="x105" t-out="p['date']"/></div>
+                    </td>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td style="box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000;"/>
+                </tr>
+            </table>
+            <div class="t10 b" style="height: 13.45mm; box-sizing: border-box; padding: 5.48mm 0 0 5.0mm; margin-left: 5.12mm; width: 200.03mm; box-shadow: inset 0 1.5px 0 #000;">
+                <span style="position: relative; left: -5.12mm;">Materiale fornito</span>
+            </div>
+            <table>
+                <colgroup><col style="width: 94.96mm;"/><col style="width: 50.03mm;"/><col style="width: 55.04mm;"/></colgroup>
+                <tr class="t10">
+                    <td class="b" style="height: 5.84mm; padding-top: 0.18mm; box-shadow: inset 1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">Descrizione</td>
+                    <td class="b" style="padding-top: 0.18mm; box-shadow: inset 1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">Codice</td>
+                    <td class="b" style="padding-top: 0.18mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">Matricola/Lotto</td>
+                </tr>
+            </table>
+            <t t-foreach="p['groups']" t-as="group">
+                <div t-if="group['heading']" class="t9" style="font-style: italic; height: 3.3mm; padding-top: 0.22mm; box-sizing: border-box; margin-left: 17.3mm; white-space: nowrap;" t-out="group['heading']"/>
+                <t t-foreach="group['rows']" t-as="row">
+                    <table>
+                        <colgroup><col style="width: 94.96mm;"/><col style="width: 50.03mm;"/><col style="width: 55.04mm;"/></colgroup>
+                        <tr class="t8">
+                            <!-- La riga dell'ODT e' alta 5,89 mm; il motore arriva a 5,82 o 5,95
+                                 (passo di 0,13 mm): righe alterne, la media torna. -->
+                            <td t-att-style="'height: %smm; padding-top: 1.34mm; padding-bottom: 1.25mm; padding-right: 3.2mm; box-shadow: inset 0.5px 0 0 #000, inset -0.5px 0 0 #000, inset 0 -0.5px 0 #000;' % ('3.48' if row_index % 2 else '3.42')">
+                                <div style="padding-left: 10.0mm; text-indent: -10.0mm;"><t t-foreach="row['description']" t-as="part"><span t-if="part[1]" style="white-space: nowrap;" t-out="part[0]"/><t t-else="" t-out="part[0]"/></t></div>
+                            </td>
+                            <td style="padding-top: 1.34mm; box-shadow: inset 0.5px 0 0 #000, inset -0.5px 0 0 #000, inset 0 -0.5px 0 #000;" t-out="row['code']"/>
+                            <td style="padding-top: 1.34mm; box-shadow: inset -0.5px 0 0 #000, inset 0 -0.5px 0 #000;" t-out="row['lot']"/>
+                        </tr>
+                    </table>
+                </t>
+            </t>
+            <table>
+                <colgroup><col style="width: 94.99mm;"/><col style="width: 10.05mm;"/><col style="width: 94.99mm;"/></colgroup>
+                <tr><td colspan="3" class="t9 b pre" style="height: 5.85mm; padding-top: 0.22mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">Garanzia:  24 mesi</td></tr>
+                <tr>
+                    <td colspan="3" class="t9" style="padding: 3.43mm 0 4.95mm; box-shadow: inset 0 1.5px 0 #000;">
+                        <div class="ws" style="margin-left: 4.99mm; margin-right: 0.8mm; text-indent: 4.99mm;">Sono allegati al presente verbale di collaudo: Certificati di conformità; Manuale d’uso.</div>
+                        <div class="ws" style="margin-left: 4.99mm; margin-right: 0.8mm; text-indent: 4.99mm;">La sottoscrizione del presente verbale di collaudo attesta che dalle prove eseguite e dalla ricognizione generale della funzionalità è risultato che:</div>
+                        <div class="ws" style="margin-left: 4.99mm; margin-right: 0.8mm; text-indent: 4.99mm;">La sottoscrizione del presente verbale di collaudo attesta che è stata consegnata tutta la documentazione associata al prodotto così come ufficialmente rilasciata per ogni conseguente effetto contrattuale di legge inclusa la presa in carico da parte della stazione appaltante. Con la sottoscrizione del presente documento il committente dichiara di aver preso visione delle regole di uso diligente allegate.</div>
+                        <div class="ws" style="margin-left: 4.99mm; margin-right: 0.8mm; text-indent: 4.99mm;">Infine si attesta, ai sensi dell’art. 102 DLT 50/2016, che l’oggetto del contratto in termini di prestazioni, obbiettivi e caratteristiche tecniche, economiche e qualitative è stato realizzato ed eseguito nel rispetto delle previsioni contrattuali e delle pattuizioni concordate in sede di aggiudicazione</div>
+                    </td>
+                </tr>
+                <tr class="t9">
+                    <td class="b" style="height: 4.78mm; padding-top: 0.26mm; box-shadow: inset 1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -0.5px 0 #000;">Per il fornitore (nome e firma)</td>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td class="b" style="padding-top: 0.26mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -0.5px 0 #000;">Per il cliente (nome e firma)</td>
+                </tr>
+                <tr>
+                    <td class="t11" style="height: 4.77mm; padding-top: 0.15mm; box-shadow: inset 1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000;">Ing. Giorgio Formentini</td>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td style="box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000;"/>
+                </tr>
+                <tr>
+                    <td style="height: 5.06mm; box-shadow: inset 1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -1.5px 0 #000;"/>
+                    <td style="box-shadow: inset 1.5px 0 0 #000;"/>
+                    <td style="box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 0.5px 0 #000, inset 0 -1.5px 0 #000;"/>
+                </tr>
+                <tr><td colspan="3" class="t9 b pre" style="height: 9.37mm; padding-top: 0.23mm; box-shadow: inset 1.5px 0 0 #000, inset -1.5px 0 0 #000, inset 0 1.5px 0 #000, inset 0 -1.5px 0 #000;">Verbale redatto a :                                                                     Il  : </td></tr>
+            </table>
+        </div>
+    </template>
+
+    <template id="report_fo_acceptance_test_document">
+        <t t-set="p" t-value="prints[o.id]"/>
+        <div class="article fo-vc" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+            <t t-call="fornitureospedaliere_report.report_fo_dejavu_condensed_fonts"/>
+            <t t-call="fornitureospedaliere_report.report_fo_acceptance_test_style"/>
+            <div class="dn-doc" data-page-mm="296.9" data-foot-bottom-mm="287.5" data-foot-gap-mm="2.0">
+                <div class="dn-proto">
+                    <div class="dn-proto-head"><t t-call="fornitureospedaliere_report.report_fo_acceptance_test_head"/></div>
+                    <div class="dn-proto-foot"><t t-call="fornitureospedaliere_report.report_fo_acceptance_test_foot"/></div>
+                </div>
+                <t t-call="fornitureospedaliere_report.report_fo_acceptance_test_flow"/>
+            </div>
+            <t t-call="fornitureospedaliere_report.report_fo_delivery_note_paginate"/>
+        </div>
+    </template>
+
+    <template id="report_fo_acceptance_test">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="fornitureospedaliere_report.report_fo_acceptance_test_document"/>
+            </t>
+        </t>
+    </template>
+
+    <!--
+      Cartellino verde ed etichetta verde: la scheda di controllo della merce
+      in arrivo, una per riga (6.1: stock.picking.cartellino, Cartellino_Verde.odt,
+      e stock.picking.cartellino2, Cartellino_Verde_etichetta.odt dal database,
+      tutti e due consegnati in ODT; qui in PDF). Misure dal PDF che LibreOffice
+      fa dell'ODT del 6.1 (picking 47555, 47581, 47613; etichette 47560, 47598,
+      47612). Il cartellino e' un A6 orizzontale con la cornice di pagina; ogni
+      riga comincia su una pagina nuova, e le righe della scheda che non ci
+      stanno passano alla pagina dopo, come nel 6.1 (descrizione su due righe:
+      il DDT finisce da solo sulla seconda pagina). L'etichetta e' 80 x 100 mm,
+      una per pezzo.
+    -->
+    <record id="paperformat_fo_green_tag" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Green tag A6</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_width">148</field>
+        <field name="page_height">105</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="paperformat_fo_green_label" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Green label 80x100</field>
+        <field name="default" eval="False"/>
+        <field name="format">custom</field>
+        <field name="page_width">80</field>
+        <field name="page_height">100</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_fo_green_tag" model="ir.actions.report">
+        <field name="name">Green Tag</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fornitureospedaliere_report.report_fo_green_tag</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_green_tag</field>
+        <field name="print_report_name">'Cartellino verde - %s' % (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_fo_green_tag"/>
+    </record>
+
+    <record id="action_report_fo_green_label" model="ir.actions.report">
+        <field name="name">Green Label</field>
+        <field name="model">stock.picking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fornitureospedaliere_report.report_fo_green_label</field>
+        <field name="report_file">fornitureospedaliere_report.report_fo_green_label</field>
+        <field name="print_report_name">'Etichetta verde - %s' % (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="paperformat_fo_green_label"/>
+    </record>
+
+    <template id="report_fo_green_tag_style">
+        <style>
+            .fo-gt, .fo-gt table { font-family: 'Liberation Serif', 'Times New Roman', serif; color: #000; font-size: 12pt; line-height: 18.5px;
+                                   word-wrap: normal; overflow-wrap: normal; }
+            .fo-gt table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+            .fo-gt td { padding: 3.5px 3.5px 4px; vertical-align: top; text-align: left; font-weight: normal; border: 0; background: transparent; }
+            .fo-gt .dn-page { position: relative; width: 148mm; height: 104.9mm; overflow: hidden; }
+            .fo-gt.fo-gl .dn-page { width: 80mm; height: 99.9mm; }
+            .fo-gt .dn-break { page-break-after: always; }
+            .fo-gt .dn-body { position: absolute; left: 0; width: 148mm; }
+            .fo-gt .dn-foot { position: absolute; left: 0; }
+            .fo-gt .dn-proto { display: none; }
+            .fo-gt .b { font-weight: bold; }
+            .fo-gt .pre { white-space: pre-wrap; }
+            .fo-gt table.gt-odd td { padding-bottom: 3.5px; }
+            .fo-gt .x105 { display: inline-block; white-space: nowrap; -webkit-transform: scaleX(1.05); -webkit-transform-origin: 0 0; }
+            .fo-gt .t6 { font-size: 6pt; line-height: 11px; }
+            .fo-gt .t7 { font-size: 7pt; line-height: 10.5px; }
+            .fo-gt .t8 { font-size: 8pt; line-height: 12.5px; }
+            .fo-gt .t9 { font-size: 9pt; line-height: 14px; }
+        </style>
+    </template>
+
+    <template id="report_fo_green_tag_head">
+        <!-- Cornice della pagina (bordo 0,06 pt a 1,01 mm dal foglio). -->
+        <div style="position: absolute; left: 1.01mm; top: 1.01mm; width: 146.0mm; height: 103.0mm; box-shadow: inset 0 0 0 0.5px #000;"/>
+        <div class="dn-head-end" style="height: 1.5mm;"/>
+    </template>
+
+    <template id="report_fo_green_tag_flow">
+        <div class="dn-flow">
+            <t t-foreach="p['rows']" t-as="row">
+                <!-- Righe 1-3 della scheda: logo, "MATERIALE CONTROLLATO", esito. -->
+                <div class="dn-newpage" style="position: relative; height: 23.46mm;">
+                    <img src="/fornitureospedaliere_report/static/src/img/delivery_note/company_logo.png" alt=""
+                         style="position: absolute; left: 7.0mm; top: 1.0mm; width: 38.1mm; height: 20.5mm;"/>
+                    <div style="position: absolute; left: 48.03mm; top: 0.97mm; white-space: nowrap;">MATERIALE CONTROLLATO</div>
+                    <div class="b pre" style="position: absolute; left: 48.03mm; top: 7.77mm; white-space: pre;">ESITO: ACCETTATO (<span style="background: #00ff00;"> X </span>)             RIFIUTATO (<span style="background: #ff0000;">  </span>)</div>
+                </div>
+                <t t-set="cells" t-value="[
+                    ('3', p['reason'], '', ''),
+                    ('2', 'CODICE  ' + row['code'], row['uom_qty'], ''),
+                    ('3', 'DESCRIZIONE  ' + row['name'], '', ''),
+                    ('3', 'MATRICOLA ' + row['lot'], '', ''),
+                    ('S', p['supplier'], '', ''),
+                    ('3', 'TIPO DI CONTROLLO', '', ''),
+                    ('1', ' (X) FORMALE', 'FIRMA : ' + p['user'] + ' ' + p['today'], ''),
+                    ('1', ' (  ) DOCUMENTALE', 'FIRMA :', ''),
+                    ('1', ' (  ) FUNZIONALE', 'FIRMA :', ''),
+                    ('1', 'RIF. ORDINE', 'N. ' + p['order'] + ' DEL ' + p['order_date'], ''),
+                    ('D', 'DDT', p['ddt'], p['ddt_date']),
+                ]"/>
+                <t t-foreach="cells" t-as="cell">
+                    <!-- Riga dell'ODT 6,81 mm; il motore fa 6,75 o 6,88: righe alterne. -->
+                    <table t-att-class="'gt-odd' if cell_index % 2 else ''" style="margin-left: 5.03mm; width: 142.0mm;">
+                        <colgroup><col style="width: 42.03mm;"/><col style="width: 28.96mm;"/><col style="width: 71.01mm;"/></colgroup>
+                        <tr>
+                            <t t-if="cell[0] == '3'"><td colspan="3" class="pre" t-out="cell[1] or '&#160;'"/></t>
+                            <t t-elif="cell[0] == 'S'"><td colspan="3" class="pre"><span class="b">FORNITORE </span><t t-out="cell[1]"/></td></t>
+                            <t t-elif="cell[0] == '2'">
+                                <td colspan="2" class="pre" t-out="cell[1]"/>
+                                <td class="pre" t-out="cell[2]"/>
+                            </t>
+                            <t t-elif="cell[0] == 'D'">
+                                <td class="pre" t-out="cell[1]"/>
+                                <td colspan="2" class="pre">N. <span class="x105" t-out="cell[2]"/> DEL <span class="x105" t-out="cell[3]"/></td>
+                            </t>
+                            <t t-else="">
+                                <td class="pre" t-out="cell[1]"/>
+                                <td colspan="2" class="pre" t-out="cell[2]"/>
+                            </t>
+                        </tr>
+                    </table>
+                </t>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_green_tag_document">
+        <t t-set="p" t-value="prints[o.id]"/>
+        <div class="article fo-gt" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-data-oe-lang="o.env.context.get('lang')">
+            <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+            <t t-call="fornitureospedaliere_report.report_fo_green_tag_style"/>
+            <div class="dn-doc" data-page-mm="104.9" data-foot-bottom-mm="103.5" data-foot-gap-mm="0">
+                <div class="dn-proto">
+                    <div class="dn-proto-head"><t t-call="fornitureospedaliere_report.report_fo_green_tag_head"/></div>
+                    <div class="dn-proto-foot"/>
+                </div>
+                <t t-call="fornitureospedaliere_report.report_fo_green_tag_flow"/>
+            </div>
+            <t t-call="fornitureospedaliere_report.report_fo_delivery_note_paginate"/>
+        </div>
+    </template>
+
+    <template id="report_fo_green_tag">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="fornitureospedaliere_report.report_fo_green_tag_document"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Etichetta verde 80 x 100 mm: una pagina per pezzo, a posizioni fisse,
+         piu' l'etichetta vuota finale del 6.1 (tutti e cinque i PDF 6.1 del
+         collaudo finiscono con una pagina bianca). -->
+    <template id="report_fo_green_label_page">
+        <div class="dn-page dn-break">
+            <img src="/fornitureospedaliere_report/static/src/img/delivery_note/company_logo_label.jpg" alt=""
+                 style="position: absolute; left: 3.46mm; top: 1.45mm; width: 18.69mm; height: 10.07mm;"/>
+            <img t-att-src="row['qr_src']" alt="" style="position: absolute; left: 55.47mm; top: 1.94mm; width: 24.01mm; height: 24.01mm;"/>
+            <table style="position: absolute; left: 2.48mm; top: 12.56mm; width: 75.99mm;">
+                <colgroup><col style="width: 20.64mm;"/><col style="width: 55.35mm;"/></colgroup>
+                <tr><td colspan="2" class="t9 b" style="height: 4.6mm;" t-out="p['reason_label']"/></tr>
+                <tr class="t8">
+                    <td style="height: 5.36mm; vertical-align: middle; box-shadow: inset 0 0.5px 0 #000, inset 0 -0.5px 0 #000;">CODICE</td>
+                    <td style="vertical-align: middle; box-shadow: inset 0 -0.5px 0 #000;" t-out="row['code']"/>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 9.58mm; box-shadow: inset 0 -0.5px 0 #000;">DESCRIZIONE</td>
+                    <td style="box-shadow: inset 0 -0.5px 0 #000;" t-out="row['name']"/>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 3.49mm; box-shadow: inset 0 -0.5px 0 #000;">MATRICOLA</td>
+                    <td style="box-shadow: inset 0 -0.5px 0 #000;" t-out="row['lot']"/>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 6.67mm; box-shadow: inset 0 -0.5px 0 #000;">FORNITORE</td>
+                    <td style="padding-top: 2.62mm; box-shadow: inset 0 -0.5px 0 #000;" t-out="p['supplier']"/>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 3.49mm; box-shadow: inset 0 -0.5px 0 #000;">OPERATORE</td>
+                    <td style="box-shadow: inset 0 -0.5px 0 #000;"><t t-out="p['user']"/> <t t-out="p['today']"/></td>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 3.49mm; box-shadow: inset 0 -0.5px 0 #000;">CONTROLLO</td>
+                    <td style="box-shadow: inset 0 -0.5px 0 #000;">__FUNZ __DOCUM</td>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 3.49mm; box-shadow: inset 0 -0.5px 0 #000;">RIF. ORDINE</td>
+                    <td style="box-shadow: inset 0 -0.5px 0 #000;">N. <t t-out="p['order']"/> DEL <t t-out="p['order_date']"/></td>
+                </tr>
+                <tr class="t8">
+                    <td style="height: 3.49mm; box-shadow: inset 0 -0.5px 0 #000;">DDT</td>
+                    <td style="box-shadow: inset 0 -0.5px 0 #000;">N. <span class="x105" t-out="p['ddt']"/> DEL <span class="x105" t-out="p['ddt_date']"/></td>
+                </tr>
+            </table>
+            <!-- Le due etichettine con il QR in fondo: codice, nome (22 caratteri),
+                 matricola, fornitore (11 caratteri). -->
+            <t t-foreach="[(2.66, 22.1, 75.51), (40.62, 60.1, 75.67)]" t-as="small">
+                <img t-att-src="row['qr_src']" alt="" t-att-style="'position: absolute; left: %smm; top: %smm; width: 19.02mm; height: 19.02mm;' % (small[0], small[2])"/>
+                <div class="t7" t-att-style="'position: absolute; left: %smm; top: %smm; width: 17.9mm; word-wrap: break-word;' % (small[1], small[2] - 0.45)">
+                    <div class="t6">Codice:</div>
+                    <div t-out="row['code']"/>
+                    <div t-out="row['name'][:22]"/>
+                    <div t-out="row['lot']"/>
+                    <div style="white-space: nowrap;" t-out="p['supplier_short']"/>
+                </div>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_fo_green_label">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="p" t-value="prints[o.id]"/>
+                <t t-set="labels" t-value="[row for row in p['rows'] for _n in range(row['labels'])]"/>
+                <div class="article fo-gt fo-gl" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+                     t-att-data-oe-lang="o.env.context.get('lang')">
+                    <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+                    <t t-call="fornitureospedaliere_report.report_fo_green_tag_style"/>
+                    <t t-foreach="labels" t-as="row">
+                        <t t-call="fornitureospedaliere_report.report_fo_green_label_page"/>
+                    </t>
+                    <!-- The 6.1 label ODT ends with an empty label: the printer feeds it
+                         out, so the last printed label can be torn off. -->
+                    <div class="dn-page"/>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

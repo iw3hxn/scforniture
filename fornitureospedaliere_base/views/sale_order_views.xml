@@ -1,0 +1,78 @@
+<odoo>
+    <record id="sale_view_order_form_inherit" model="ir.ui.view">
+        <field name="name">sale.view.order.form.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+
+        <field name="arch" type="xml">
+            <!-- the team decides the number when the order is created (Assistenza «26/0185/A», else «2026/0910/V»), as
+                 the 6.1 shop on top of the form: it cannot stay in the «Other Info» tab -->
+            <xpath expr="//group[@name='order_details']/field[@name='validity_date']" position="before">
+                <xpath expr="//group[@name='sales_person']/field[@name='team_id']" position="move"/>
+            </xpath>
+            <xpath expr="//group[@name='order_details']/field[@name='validity_date']" position="after">
+                <field name="convention_code"/>
+                <field name="delivery_days"/>
+            </xpath>
+
+            <xpath expr="//group[@name='sales_person']/field[@name='client_order_ref']" position="after">
+                <field name="contact_partner_id" options="{'no_create': True}"/>
+                <field name="referent_team_id" options="{'no_create': True}"/>
+            </xpath>
+
+            <xpath expr="//group[@name='sale_reporting']/field[@name='origin']" position="after">
+                <field name="confirmation_date" invisible="not confirmation_date"/>
+                <field name="legacy_state" invisible="not legacy_state"/>
+                <field name="is_legacy_archived" invisible="not is_legacy_archived"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="before">
+                <field name="multiple_discount" optional="hide"/>
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='discount']" position="after">
+                <field name="is_free" optional="hide"/>
+                <field name="quote_option" optional="hide"/>
+                <field name="preferred_supplier_id" optional="hide" options="{'no_create': True}"/>
+                <field name="legacy_cost_price" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_view_sales_order_filter_inherit" model="ir.ui.view">
+        <field name="name">sale.view.sales.order.filter.inherit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="convention_code"/>
+                <filter string="Archived in OpenERP 6.1" name="legacy_archived" domain="[('is_legacy_archived', '=', True)]"/>
+                <filter string="OpenERP 6.1 Status" name="group_legacy_state" context="{'group_by': 'legacy_state'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_team_form_view" model="ir.ui.view">
+        <field name="name">crm.team.form.fornitureospedaliere</field>
+        <field name="model">crm.team</field>
+        <field name="inherit_id" ref="sales_team.crm_team_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='left']" position="inside">
+                <field name="note"/>
+                <field name="order_sequence_id" groups="base.group_system" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="res_company_form_view" model="ir.ui.view">
+        <field name="name">res.company.form.fornitureospedaliere</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='currency_id']" position="after">
+                <field name="repair_team_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

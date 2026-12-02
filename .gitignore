@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# OCA module still in pull request, linked from the workspace (OCA-PR/l10n_it_riba_oca): not part of this repo
+oca_pr/

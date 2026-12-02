@@ -1,0 +1,84 @@
+<odoo>
+
+    <!--
+      Preventivo / ordine di vendita come la stampa del 6.1 (report Aeroo
+      sale.order.sc, modello profile_sc/sale_order/templates/sale_order.odt).
+      L'impaginazione la fa report/sale_order/sale_order_report.py: qui si
+      disegnano le pagine che restituisce, elemento per elemento, a coordinate
+      in pt. Testata e piede stanno dentro ogni pagina: la loro altezza cambia
+      da un ordine all'altro (indirizzo, condizioni di vendita o di assistenza).
+    -->
+    <record id="paperformat_fo_sale_order" model="report.paperformat">
+        <field name="name">SC Forniture Ospedaliere - Sale Order A4</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <!-- dpi 192 e documento a zoom 2 (report_fo_odt_style): un pt del CSS resta un pt della carta -->
+        <field name="dpi">192</field>
+        <field name="disable_shrinking" eval="True"/>
+    </record>
+
+    <record id="action_report_fo_sale_order" model="ir.actions.report">
+        <field name="name">Quotation / Order</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">fornitureospedaliere_report.report_sale_order_fo</field>
+        <field name="report_file">fornitureospedaliere_report.report_sale_order_fo</field>
+        <field name="binding_model_id" ref="sale.model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'%s' % (object.name or '').replace('/', '')</field>
+        <field name="paperformat_id" ref="paperformat_fo_sale_order"/>
+    </record>
+
+    <!-- La stampa del 6.1 sostituisce quella standard nel menu Stampa; la standard resta
+         usata dall'invio per e-mail e dal portale. -->
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="binding_model_id" eval="False"/>
+    </record>
+    <!-- Il generatore di preventivi PDF aggiunge una seconda «Preventivo / Ordine» (layout standard): due voci con
+         lo stesso nome nel menu Stampa, fuori anche questa (resta per i modelli e-mail che la usano). -->
+    <record id="sale_pdf_quote_builder.action_report_saleorder_raw" model="ir.actions.report">
+        <field name="binding_model_id" eval="False"/>
+    </record>
+
+    <template id="report_sale_order_fo_page">
+        <div class="fo-so-page" t-att-style="'page-break-after: always;' if not page_last else ''">
+            <t t-foreach="page['items']" t-as="item">
+                <img t-if="item['kind'] == 'img'" class="fo-so-img" t-att-src="item['src']" t-att-style="item['style']" alt=""/>
+                <div t-elif="item['kind'] == 'rule'" class="fo-so-rule" t-att-style="item['style']"/>
+                <div t-else="" class="fo-so-text" t-att-style="item['style']"><t t-foreach="item['parts']" t-as="part"><span t-att-style="part['style']" t-out="part['text']"/></t></div>
+            </t>
+        </div>
+    </template>
+
+    <template id="report_sale_order_fo">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+                     t-att-data-oe-lang="o.partner_id.lang">
+                    <t t-call="fornitureospedaliere_report.report_fo_odt_style"/>
+                    <style>
+                        .fo-so-page { position: relative; width: 595.28pt; height: 841.4pt; overflow: hidden;
+                                      margin: 0; padding: 0; background: #fff; }
+                        .fo-so-page .fo-so-text { position: absolute; white-space: pre !important; word-wrap: normal !important;
+                                                  overflow-wrap: normal !important; color: #000; }
+                        .fo-so-page .fo-so-text span { line-height: inherit; white-space: pre !important; }
+                        .fo-so-page .fo-so-rule, .fo-so-page .fo-so-img { position: absolute; }
+                    </style>
+                    <t t-set="pages" t-value="layouts[o.id]"/>
+                    <t t-foreach="pages" t-as="page">
+                        <t t-set="page_last" t-value="page_index == len(pages) - 1"/>
+                        <t t-call="fornitureospedaliere_report.report_sale_order_fo_page"/>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>

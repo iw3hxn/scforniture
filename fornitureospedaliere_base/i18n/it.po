@@ -1,0 +1,1125 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fornitureospedaliere_base
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-01 23:17+0000\n"
+"PO-Revision-Date: 2026-12-01 23:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__test_date
+msgid "Acceptance Test Date"
+msgstr "Data collaudo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_stock_picking__customer_address_id
+msgid ""
+"Address of the customer printed under its name on the delivery note. Empty: "
+"the address of the customer."
+msgstr ""
+"Indirizzo del cliente stampato sotto il suo nome sul DDT. Vuoto: l'indirizzo"
+" del cliente."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_invoice_method__after_repair
+msgid "After Repair"
+msgstr "Dopo la riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__convention_code
+msgid "Agreement Job Code"
+msgstr "Codice commessa convenzione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order_line__quote_option
+msgid ""
+"Alternative of the quotation the line belongs to; Base is the main offer."
+msgstr ""
+"Alternativa del preventivo a cui appartiene la riga; Base è l'offerta "
+"principale."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__approver_id
+msgid "Approved By"
+msgstr "Approvato da"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__is_legacy_archived
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.sale_view_sales_order_filter_inherit
+msgid "Archived in OpenERP 6.1"
+msgstr "Archiviato in OpenERP 6.1"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr "Conti bancari"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_setup_bank_manual_config__print_bank_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner_bank__print_bank_name
+msgid "Bank Name on Quotations"
+msgstr "Nome banca su preventivi"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__company_bank_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__company_bank_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__company_bank_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__company_bank_id
+msgid ""
+"Bank account printed on the documents of this partner when the payment is "
+"not a RiBa."
+msgstr ""
+"Conto bancario stampato sui documenti di questo partner quando il pagamento "
+"non è una Ri.Ba."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_account_setup_bank_manual_config__print_bank_name
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner_bank__print_bank_name
+msgid ""
+"Bank name printed next to the IBAN on quotations and orders. Empty: the name"
+" of the bank."
+msgstr ""
+"Nome della banca stampato accanto all'IBAN su preventivi e ordini. Vuoto: il"
+" nome della banca."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__riba_bank_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__riba_bank_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__riba_bank_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__riba_bank_id
+msgid "Bank of the customer (ABI and CAB) where the RiBa are collected."
+msgstr "Banca del cliente (ABI e CAB) su cui si incassano le Ri.Ba."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order_line__quote_option__0
+msgid "Base"
+msgstr "Base"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_invoice_method__b4repair
+msgid "Before Repair"
+msgstr "Prima della riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_purchase_order__team_id
+msgid ""
+"Business line the purchase is made for (sales, public tenders, service)."
+msgstr ""
+"Linea di business per cui si acquista (vendite, gare pubbliche, assistenza)."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__cig
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__cig
+msgid "CIG"
+msgstr "CIG"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__cup
+msgid "CUP"
+msgstr "CUP"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__cancel
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__cancel
+msgid "Cancelled"
+msgstr "Annullato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__transport_condition_id
+msgid "Carriage Condition"
+msgstr "Resa"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__carrier_partner_id
+msgid "Carrier"
+msgstr "Vettore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_purchase_order__carrier_partner_id
+msgid "Carrier that delivers the goods of this order."
+msgstr "Vettore che consegna la merce di questo ordine."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order_line__multiple_discount
+msgid ""
+"Chained discounts as quoted to the customer, e.g. 50+10+5; the line discount"
+" is their result."
+msgstr ""
+"Sconti in cascata come proposti al cliente, es. 50+10+5; lo sconto di riga è"
+" il loro risultato."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__customer_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__customer_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__customer_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__customer_code
+msgid ""
+"Code of the customer printed on quotations, delivery notes and invoices "
+"(e.g. C634)."
+msgstr "Codice del cliente stampato su preventivi, DDT e fatture (es. C634)."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__ipa_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__ipa_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__ipa_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__ipa_code
+msgid "Code of the public administration in the IPA index."
+msgstr "Codice della pubblica amministrazione nell'indice IPA."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__unique_office_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__unique_office_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__unique_office_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__unique_office_code
+msgid ""
+"Code of the public administration office (Codice Univoco Ufficio) printed on"
+" the documents."
+msgstr ""
+"Codice univoco dell'ufficio della pubblica amministrazione, stampato sui "
+"documenti."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__supplier_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__supplier_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__supplier_code
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__supplier_code
+msgid "Code of the vendor printed on purchase orders (e.g. F175)."
+msgstr "Codice del fornitore stampato sugli ordini di acquisto (es. F175)."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_res_company
+msgid "Companies"
+msgstr "Aziende"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__company_bank_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__company_bank_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__company_bank_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__company_bank_id
+msgid "Company Bank Account"
+msgstr "Banca aziendale"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__is_completed
+msgid "Completed"
+msgstr "Completato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__confirmation_date
+msgid "Confirmation Date"
+msgstr "Data conferma"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__confirmed
+msgid "Confirmed"
+msgstr "Confermato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_res_partner
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__contact_name
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Contact"
+msgstr "Contatto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__contact_email
+msgid "Contact Email"
+msgstr "E-mail contatto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__contact_partner_id
+msgid "Contact Person"
+msgstr "Referente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__contact_phone
+msgid "Contact Phone"
+msgstr "Telefono contatto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__agreement_id
+msgid "Contract"
+msgstr "Contratto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__agreement_type_id
+msgid "Contract Type"
+msgstr "Tipo contratto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__convention_code
+msgid "Convention Code"
+msgstr "Codice commessa convenzione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__customer_address_id
+msgid "Customer Address"
+msgstr "Indirizzo cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__customer_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__customer_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__customer_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__customer_code
+msgid "Customer Code"
+msgstr "Cod. cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__customer_hours
+msgid "Customer Hours"
+msgstr "Ore cliente"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Customer Order"
+msgstr "Ordine del cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__customer_ref
+msgid "Customer Reference"
+msgstr "Riferimento cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__customer_ref_date
+msgid "Customer Reference Date"
+msgstr "Data riferimento cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__wait_customer_validation
+msgid "Customer Validation"
+msgstr "In attesa del cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__payment_issue
+msgid "Customer with Payment Issues"
+msgstr "Cliente con problemi di pagamento"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__confirmation_date
+msgid ""
+"Date the order was confirmed in OpenERP 6.1. Printed in the order references"
+" of invoices."
+msgstr ""
+"Data di conferma dell'ordine in OpenERP 6.1. Si stampa nei riferimenti "
+"all'ordine delle fatture."
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_equipment_form_view
+msgid "Dates and supplier"
+msgstr "Date e fornitore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__delivery_days
+msgid "Days from confirmation to delivery promised on the quotation."
+msgstr "Giorni dalla conferma alla consegna promessi nel preventivo."
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Delay Reasons"
+msgstr "Motivazioni ritardo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__delivery_days
+msgid "Delivery Days"
+msgstr "Giorni consegna"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_account_move_line__origin
+msgid ""
+"Delivery note and order the line comes from (e.g. OUT/02318:16/0334/V); the "
+"printed invoice groups the lines by it."
+msgstr ""
+"DDT e ordine da cui viene la riga (es. OUT/02318:16/0334/V); la stampa della"
+" fattura raggruppa le righe per questo valore."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_account_move_line__multiple_discount
+msgid ""
+"Discount as typed on the line, e.g. 10+5; the line discount is its result."
+msgstr ""
+"Sconto come digitato sulla riga, es. 10+5; lo sconto della riga ne è il "
+"risultato."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_purchase_order_line__multiple_discount
+msgid ""
+"Discount as typed on the line, e.g. 40+20; the line discount is its result."
+msgstr ""
+"Sconto come digitato sulla riga, es. 40+20; lo sconto della riga ne è il "
+"risultato."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_journal__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order_line__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner_bank__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_move__display_name
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__display_name
+msgid "Display Name"
+msgstr "Nome visualizzato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__distance_km
+msgid "Distance (km)"
+msgstr "Distanza (km)"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__done
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__done
+msgid "Done"
+msgstr "Completato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__electronic_order_date
+msgid "Electronic Order Date"
+msgstr "Data ordine informatizzato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__electronic_order_number
+msgid "Electronic Order Number"
+msgstr "Numero ordine informatizzato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__equipment_id
+msgid "Equipment"
+msgstr "Macchina"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__fault_found
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Fault Found"
+msgstr "Guasto riscontrato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__fault_search
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Fault Search"
+msgstr "Ricerca guasto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__fax
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__fax
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__fax
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__fax
+msgid "Fax"
+msgstr "Fax"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_fsm_equipment
+msgid "Field Service Equipment"
+msgstr "Attrezzatura assistenza sul campo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_fsm_order
+msgid "Field Service Order"
+msgstr "Ordine assistenza sul campo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__functional_check
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Functional Check"
+msgstr "Verifica funzionale"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__fsm_location_id
+msgid "Hospital site or ward where the equipment is serviced."
+msgstr "Presidio o reparto dell'ospedale dove si interviene sulla macchina."
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Hours"
+msgstr "Ore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_journal__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order_line__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner_bank__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_move__id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__id
+msgid "ID"
+msgstr "ID"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__ipa_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__ipa_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__ipa_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__ipa_code
+msgid "IPA Code"
+msgstr "Codice IPA"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_equipment_form_view
+msgid "Identification"
+msgstr "Identificazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__progress
+msgid "In Progress"
+msgstr "In corso"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__internal_code
+msgid "Internal Code"
+msgstr "Codice interno"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_equipment__internal_code
+msgid "Internal code of the device."
+msgstr "Codice interno dell'apparecchiatura."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__intervention_tag_ids
+msgid "Intervention Types"
+msgstr "Tipi di intervento"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__inventory_code
+msgid "Inventory Code"
+msgstr "Numero inventario"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_equipment__inventory_code
+msgid "Inventory number assigned by the hospital."
+msgstr "Numero di inventario assegnato dall'ospedale."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__invoice_except
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__invoice_except
+msgid "Invoice Exception"
+msgstr "Eccezione fattura"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__legacy_invoice_method
+msgid "Invoice Method"
+msgstr "Metodo di fatturazione"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Invoicing"
+msgstr "Fatturazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__convention_code
+msgid "Job code of the public agreement (convenzione) the order belongs to."
+msgstr "Codice commessa della convenzione a cui appartiene l'ordine."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_account_journal
+msgid "Journal"
+msgstr "Registro"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_account_move
+msgid "Journal Entry"
+msgstr "Registrazione contabile"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_account_move_line
+msgid "Journal Item"
+msgstr "Movimento contabile"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_account_journal__sequence_shared_journal_ids
+msgid ""
+"Journals whose entries use the same numbering as this one: the next number "
+"follows the last one given in any of them."
+msgstr ""
+"Registri le cui registrazioni usano la stessa numerazione di questo: il "
+"numero successivo segue l'ultimo assegnato in uno qualsiasi di essi."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__lab_hours
+msgid "Lab Hours"
+msgstr "Ore laboratorio"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__note
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_move__note
+msgid "Line Note"
+msgstr "Nota di riga"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order_line__is_free
+msgid "Line delivered without charge to the customer."
+msgstr "Riga consegnata al cliente senza addebito."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__wait_manager_validation
+msgid "Manager Validation"
+msgstr "Validazione responsabile"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_equipment__serial_number
+msgid ""
+"Manufacturer serial number of the device. Kept here when the device has no "
+"lot in stock."
+msgstr ""
+"Matricola del costruttore. Si tiene qui quando l'apparecchiatura non ha un "
+"lotto a magazzino."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__model
+msgid "Model"
+msgstr "Modello"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__multiple_discount
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order_line__multiple_discount
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__multiple_discount
+msgid "Multiple Discount"
+msgstr "Sconto multiplo"
+
+#. module: fornitureospedaliere_base
+#. odoo-python
+#: code:addons/fornitureospedaliere_base/models/sale_order.py:0
+msgid "New"
+msgstr "Nuovo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__payment_issue__no
+msgid "No"
+msgstr "No"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__is_free
+msgid "No Charge"
+msgstr "Omaggio"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_invoice_method__none
+msgid "No Invoice"
+msgstr "Nessuna fattura"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__note
+msgid "Notes"
+msgstr "Note"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__repair_note
+msgid "Notes printed on the invoice of the repair."
+msgstr "Note riportate sulla fattura della riparazione."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_crm_team__order_sequence_id
+msgid ""
+"Numbers the new quotations of this team instead of the standard sales order "
+"sequence."
+msgstr ""
+"Numera i nuovi preventivi di questo team al posto della numerazione standard"
+" degli ordini di vendita."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__legacy_state
+msgid "OpenERP 6.1 State"
+msgstr "Stato OpenERP 6.1"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__legacy_state
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.sale_view_sales_order_filter_inherit
+msgid "OpenERP 6.1 Status"
+msgstr "Stato in OpenERP 6.1"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_stock_picking__operation_reason_id
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.stock_view_picking_internal_search_inherit
+msgid "Operation Reason"
+msgstr "Causale"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__display_name
+msgid "Order"
+msgstr "Ordine"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__referent_team_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__referent_team_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__referent_team_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__referent_team_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order__referent_team_id
+msgid "Our Contact"
+msgstr "Ns. referente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__referent_team_id
+msgid ""
+"Our person in charge of the order, printed on the quotation with the note of"
+" the team."
+msgstr ""
+"Nostro referente dell'ordine, stampato sul preventivo con la nota del team."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_location__referent_team_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_person__referent_team_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_partner__referent_team_id
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_users__referent_team_id
+msgid "Our person in charge of this partner, proposed on its orders."
+msgstr "Nostro referente per questo partner, proposto sui suoi ordini."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__is_partial
+msgid "Partial"
+msgstr "Parziale"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__contact_partner_id
+msgid "Person of the customer the order was agreed with."
+msgstr "Persona del cliente con cui è stato concordato l'ordine."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__preferred_supplier_id
+msgid "Preferred Supplier"
+msgstr "Fornitore preferito"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_stock_move__note
+msgid "Printed after the product name on the delivery note."
+msgstr "Stampata dopo il nome del prodotto sul DDT."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_crm_team__note
+msgid ""
+"Printed next to the name when the team is the contact person of an order "
+"(e.g. a phone number)."
+msgstr ""
+"Stampata accanto al nome quando il team è il referente di un ordine (es. un "
+"numero di telefono)."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_account_move_line__note
+msgid "Printed under the description of the line."
+msgstr "Stampata sotto la descrizione della riga."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__processed
+msgid "Processed"
+msgstr "Elaborato"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__used_products_html
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Products Used"
+msgstr "Prodotti usati"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_stock_picking__cup
+msgid "Public project code (Codice Unico di Progetto) of the public customer."
+msgstr "Codice Unico di Progetto del cliente pubblico."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_purchase_order
+msgid "Purchase Order"
+msgstr "Ordine di acquisto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr "Riga ordine di acquisto"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__quotation_id
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__draft
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__draft
+msgid "Quotation"
+msgstr "Preventivo"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__quote_option
+msgid "Quotation Option"
+msgstr "Opzione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_crm_team__order_sequence_id
+msgid "Quotation Sequence"
+msgstr "Numerazione preventivi"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__ready
+msgid "Ready to Repair"
+msgstr "Pronto per la riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__regeneration_move_ids
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Regenerated Products"
+msgstr "Prodotti rigenerati"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__regenerated_products_html
+msgid "Regenerated Products List"
+msgstr "Elenco prodotti rigenerati"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__regeneration_picking_id
+msgid "Regenerated Products Transfer"
+msgstr "Trasferimento prodotti rigenerati"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__regeneration_value
+msgid "Regeneration Value"
+msgstr "Valore rigenerazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__repair_id
+msgid "Repair"
+msgstr "Riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__repair_count
+msgid "Repair Count"
+msgstr "Numero riparazioni"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__repair_end_date
+msgid "Repair End Date"
+msgstr "Fine riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__repair_note
+msgid "Repair Notes"
+msgstr "Note riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_repair_order
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__repair_order_id
+msgid "Repair Order"
+msgstr "Ordine di riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_company__repair_team_id
+msgid "Repair Sales Team"
+msgstr "Team vendite delle riparazioni"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__quotation_id
+msgid "Repair quotation sent to the customer."
+msgstr "Preventivo di riparazione inviato al cliente."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_account_move_line__repair_order_id
+msgid ""
+"Repair the line invoices: the printed invoice shows its machine, site, "
+"department and technical reports."
+msgstr ""
+"Riparazione fatturata dalla riga: la stampa della fattura ne mostra "
+"macchina, presidio, reparto e rapporti tecnici."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__repair_ids
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_equipment_form_view
+msgid "Repairs"
+msgstr "Riparazioni"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__fault_description
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Reported Fault"
+msgstr "Guasto segnalato"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Request"
+msgstr "Richiesta"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__riba_bank_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__riba_bank_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__riba_bank_id
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__riba_bank_id
+msgid "RiBa Bank"
+msgstr "Banca Ri.Ba."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_order__distance_km
+msgid "Round trip distance from the workshop."
+msgstr "Distanza andata e ritorno dalla sede."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_fsm_order__travel_duration
+msgid "Round trip driving time in hours."
+msgstr "Tempo di guida andata e ritorno, in ore."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_purchase_order__team_id
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.purchase_order_search_view
+msgid "Sales Channel"
+msgstr "Canale di vendita"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_sale_order
+msgid "Sales Order"
+msgstr "Ordine di vendita"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Riga ordine di vendita"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_crm_team
+msgid "Sales Team"
+msgstr "Team di vendita"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_res_company__repair_team_id
+msgid ""
+"Sales team given to the sales orders created from a repair order; its "
+"quotation sequence numbers them."
+msgstr ""
+"Team vendite assegnato agli ordini di vendita creati da una riparazione; la "
+"sua numerazione preventivi li numera."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__send_to_customer
+msgid "Send To Customer"
+msgstr "Da inviare al cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__serial_number
+msgid "Serial Number"
+msgstr "Matricola"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__fsm_location_id
+msgid "Service Location"
+msgstr "Luogo dell'intervento"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_journal__sequence_shared_journal_ids
+msgid "Shares Numbering With"
+msgstr "Numerazione condivisa con"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__shipping_except
+msgid "Shipping Exception"
+msgstr "Eccezione spedizione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_account_move_line__origin
+msgid "Source Document"
+msgstr "Documento di origine"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order__legacy_state
+msgid "Status of the order in OpenERP 6.1, before the migration."
+msgstr "Stato dell'ordine in OpenERP 6.1, prima della migrazione."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_stock_move
+msgid "Stock Move"
+msgstr "Movimento di magazzino"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__wait_supervisor_validation
+msgid "Supervisor Validation"
+msgstr "Validazione supervisore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__supplier_id
+msgid "Supplier"
+msgstr "Fornitore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__wait_technical_validation
+msgid "Technical Validation"
+msgstr "Validazione tecnica"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_stock_picking__cig
+msgid ""
+"Tender identification code (Codice Identificativo Gara) of the public "
+"customer."
+msgstr "Codice Identificativo Gara del cliente pubblico."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__cig
+msgid "Tender identification code (Codice Identificativo Gara)."
+msgstr "Codice identificativo di gara."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__2binvoiced
+msgid "To Be Invoiced"
+msgstr "Da fatturare"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__sale_order__legacy_state__manual
+msgid "To Invoice"
+msgstr "Da fatturare"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_list_view
+msgid "Total"
+msgstr "Totale"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__total_hours
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__total_hours
+msgid "Total Hours"
+msgstr "Ore totali"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_stock_picking
+msgid "Transfer"
+msgstr "Trasferimento"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Travel"
+msgstr "Viaggio"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__travel_zone
+msgid "Travel Allowance"
+msgstr "Trasferta"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__travel_duration
+msgid "Travel Duration"
+msgstr "Durata viaggio"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__travel_hours
+msgid "Travel Hours"
+msgstr "Ore viaggio"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__analyzing
+msgid "Under Examination"
+msgstr "In esame"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__under_repair
+msgid "Under Repair"
+msgstr "In riparazione"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__unique_office_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__unique_office_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__unique_office_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__unique_office_code
+msgid "Unique Office Code"
+msgstr "Codice univoco ufficio"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_sale_order_line__legacy_cost_price
+msgid "Unit Cost (6.1)"
+msgstr "Costo unitario (6.1)"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_sale_order_line__legacy_cost_price
+msgid "Unit cost of the product recorded on the line in OpenERP 6.1."
+msgstr "Costo unitario del prodotto registrato sulla riga in OpenERP 6.1."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_location__supplier_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_person__supplier_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_partner__supplier_code
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_res_users__supplier_code
+msgid "Vendor Code"
+msgstr "Cod. fornitore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__visit_count
+msgid "Visit Count"
+msgstr "Numero visite"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__visit_date
+msgid "Visit Date"
+msgstr "Data visita"
+
+#. module: fornitureospedaliere_base
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
+msgid "Visit Report"
+msgstr "Rapporto tecnico"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__visit_ids
+#: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.view_repair_order_form
+msgid "Visits"
+msgstr "Visite"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__wait_confirmation
+msgid "Waiting for Customer Confirmation"
+msgstr "In attesa di conferma del cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__wait_outgo
+msgid "Waiting for Outgo"
+msgstr "In attesa di uscita"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__wait_delivery
+msgid "Waiting to Deliver to Customer"
+msgstr "In attesa di consegna al cliente"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__sending2manu
+msgid "Waiting to Deliver to Supplier"
+msgstr "In attesa di invio al fornitore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__legacy_state__wait_reception
+msgid "Waiting to Receive from Supplier"
+msgstr "In attesa di ricevimento dal fornitore"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_equipment__warranty_end_date
+msgid "Warranty End Date"
+msgstr "Fine garanzia"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_stock_picking__operation_reason_id
+msgid "Why the goods move: sale, repair, loan for evaluation, return..."
+msgstr ""
+"Perché si muove la merce: vendita, riparazione, conto visione, reso..."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,field_description:fornitureospedaliere_base.field_repair_order__delay_days
+msgid "Working Days"
+msgstr "Giorni lavorativi"
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields,help:fornitureospedaliere_base.field_repair_order__delay_days
+msgid ""
+"Working days between the customer request and the end of the repair, as "
+"computed by OpenERP 6.1."
+msgstr ""
+"Giorni lavorativi fra la richiesta del cliente e la fine della riparazione, "
+"come calcolati da OpenERP 6.1."
+
+#. module: fornitureospedaliere_base
+#: model:ir.model.fields.selection,name:fornitureospedaliere_base.selection__repair_order__payment_issue__yes_authorized
+msgid "Yes - Service Authorized"
+msgstr "Sì - Intervento autorizzato"
