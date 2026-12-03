@@ -60,6 +60,7 @@ class SettingsStep:
         self.field_service()
         self.split_payment_private()
         self.fiscal_position_taxes()
+        self.prepayment_accounts()
         for line in self.report:
             _logger.info("settings: %s", line)
 
@@ -127,3 +128,16 @@ class SettingsStep:
                     if target not in position.tax_ids:
                         position.tax_ids = [(4, target.id)]
             self.report.append(f"posizione «{position.name}»: {', '.join(position.tax_ids.mapped('name'))}")
+
+    def prepayment_accounts(self):
+        """Ratei e risconti attivi as current assets.
+
+        why: l10n_it_financial_statements_report 19.0 lists asset_prepayments among the negative-sign types, so the
+        balance sheet subtracts them from the assets (2024: 3.144,73 € shown as −3.144,73, assets − liabilities
+        6.289,46 below the result). Fixed upstream for 18.0 in OCA/l10n-italy#5377 (open since 24/10/2026), not
+        yet on 19.0: no patch of ours, the two accounts take the type the report sums with the right sign.
+        """
+        accounts = self.env["account.account"].with_context(active_test=False).search([("account_type", "=", "asset_prepayments")])
+        if accounts:
+            accounts.write({"account_type": "asset_current"})
+        self.report.append(f"ratei/risconti attivi come attività correnti: {len(accounts)} conti ({', '.join(accounts.mapped('code'))})")
