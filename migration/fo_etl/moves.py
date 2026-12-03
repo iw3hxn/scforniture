@@ -2,7 +2,7 @@
 
 6.1 shape (measured on the 01/12/2026 dump): 36.737 entries outside invoices; 18 in draft.
 
-Not migrated (rule 26: Odoo computes year-end balances):
+Left to the «closings» step (fo_etl/closings.py), which migrates them with their OCA fiscal year closing:
 - the year-end closings CHIU (balance sheet), C-EC (P&L), UT-PE (result → equity) of every year;
 - the OPEJ reopening of 1 January when it mirrors the CHIU of the day before (same total).
 The other OPEJ entries are real movements and are migrated: the 2014 initial load (OPEJ--/2014/0001 dated

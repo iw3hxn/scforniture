@@ -1,8 +1,10 @@
 """Step «verify»: fidelity to the cent between 6.1 and 19 (rule 26). Read only; always rolled back.
 
-Three comparisons, written to the report directory:
-- verify_accounts.tsv: movement per account and year (6.1 accounts mapped onto 19; closing/reopening entries of
-  6.1 excluded, as in the «moves» step);
+Four comparisons, written to the report directory:
+- verify_accounts.tsv: movement per account and year (6.1 accounts mapped onto 19), every posted entry included:
+  the year-end closings and reopenings (C-EC, UT-PE, CHIU, OPEJ) are migrated by the «closings» step;
+- verify_closings.tsv: the closing entries per year and journal (count, total debit, 19 entry linked to its OCA
+  fiscal year closing);
 - verify_partners.tsv: movement per partner and year on receivable/payable;
 - verify_residuals.tsv: residual of every open/paid invoice (6.1 ``residual`` vs 19 ``amount_residual``).
 Only differences ≥ 0,01 € are listed; the log prints the totals.
@@ -32,8 +34,39 @@ class VerifyStep:
             writer.writerows(rows)
         return path
 
+    def _closings(self):
+        """Closing/reopening entries of 6.1 vs their 19 twins: same journal, date, number, total, linked closing."""
+        closing_moves = MoveStep(self.etl)._excluded()
+        moves = self.etl.id_map("account_move")
+        rows = []
+        checked = 0
+        for row in self.etl.rows(
+            """SELECT m.id, m.name, m.date, j.code, (SELECT sum(debit) FROM account_move_line l WHERE l.move_id = m.id) AS total
+               FROM account_move m JOIN account_journal j ON j.id = m.journal_id WHERE m.id = ANY(%s) ORDER BY m.date, j.code""",
+            (list(closing_moves),),
+        ):
+            move = self.env["account.move"].browse(moves.get(row["id"]))
+            total61 = round(float(row["total"] or 0), 2)
+            if not move:
+                rows.append([row["date"], row["code"], row["name"], f"{total61:.2f}", "", "non migrata"])
+                continue
+            checked += 1
+            total19 = round(sum(move.line_ids.mapped("debit")), 2)
+            problems = []
+            if abs(total19 - total61) >= 0.01:
+                problems.append(f"totale {total19 - total61:+.2f}")
+            if move.journal_id.code != row["code"] or move.date != row["date"] or move.name != row["name"] or move.state != "posted":
+                problems.append(f"{move.journal_id.code} {move.date} {move.name} {move.state}")
+            if not move.fyc_id:
+                problems.append("senza chiusura OCA")
+            if problems:
+                rows.append([row["date"], row["code"], row["name"], f"{total61:.2f}", f"{total19:.2f}", "; ".join(problems)])
+        self._write("verify_closings.tsv", ["data", "registro", "numero", "totale 6.1", "totale 19", "differenza"], rows)
+        _logger.info("verify closings: %s entries, %s differ", checked, len(rows))
+
     def run(self):
-        excluded = list(MoveStep(self.etl)._excluded())
+        # every posted 6.1 entry, closings included: since the «closings» step each one has its 19 twin
+        self._closings()
         sub_partner = MoveStep(self.etl)._subaccount_partners()
         acc = self.etl.id_map("account_account")
         codes = {a.id: a.code for a in self.env["account.account"].with_context(active_test=False).search([])}
@@ -47,9 +80,8 @@ class VerifyStep:
             """SELECT l.account_id, extract(year FROM m.date)::int AS y, l.partner_id, a.type,
                       sum(l.debit - l.credit) AS bal
                FROM account_move_line l JOIN account_move m ON m.id = l.move_id JOIN account_account a ON a.id = l.account_id
-               WHERE m.state = 'posted' AND NOT (m.id = ANY(%s))
-               GROUP BY 1, 2, 3, 4""",
-            (excluded,),
+               WHERE m.state = 'posted'
+               GROUP BY 1, 2, 3, 4"""
         ):
             new_acc = acc.get(row["account_id"])
             old[(new_acc, row["y"])] += float(row["bal"] or 0)

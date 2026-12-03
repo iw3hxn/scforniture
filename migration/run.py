@@ -60,6 +60,10 @@ LAZY_STEPS = {
     "flows": ("flows", "FlowStep"),
     "sales_status": ("sales_extra", "SaleInvoiceStatusStep"),
     "tools": ("tools", "ToolsStep"),
+    # 03/12/2026: year-end closings, bank statements and cash registers
+    "closings": ("closings", "ClosingStep"),
+    "statements": ("statements", "StatementStep"),
+    "statements_open": ("statements", "OpenStatementStep"),  # 2026 draft statements: cut-over only, not in travaso.sh
 }
 
 STEPS = {"partners": PartnerStep, "products": ProductStep, "equipment": EquipmentStep, "accounts": AccountStep, "taxes": TaxStep, "stamp": StampStep, "invoices": InvoiceStep, "moves": MoveStep, "reconcile": ReconcileStep, "verify": VerifyStep}
