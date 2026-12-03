@@ -15,7 +15,9 @@ created 23-25/11/2025, state «in_progress», fiscal years still open), each wit
   move configurations pointing to the entries, which carry fyc_id and closing_type: fo61 xmlid
   account_fiscal_year_closing_fyc_<id>;
 - the CHIU line and the OPEJ line of the same reconcilable account and partner are reconciled together: they
-  net to zero and must not stay as open items (6.1 has partner sub-accounts and no open-item list on them);
+  net to zero and must not stay as open items (6.1 has partner sub-accounts and no open-item list on them); the
+  method is account.fiscalyear.closing._reconcile_closing_opening of fornitureospedaliere_base, the one that runs
+  when a closing is posted from 19;
 - the closing template «Chiusura esercizio (come 6.1)» (fo61 xmlid fyc_template_fo), the same four entries for
   the years closed from 19 (2025 onwards): Accounting > Configuration > Fiscal year closing templates.
 
@@ -113,36 +115,20 @@ class ClosingStep(MoveStep):
 
     # ------------------------------------------------- CHIU ↔ OPEJ reconcile
     def _reconcile_pairs(self):
-        Line = self.env["account.move.line"].with_context(**QUIET)
-        closings = self.env["account.fiscalyear.closing"].browse(list(self.etl.id_map("account_fiscal_year_closing_fyc").values()))
-        reconciled = 0
+        """The same reconciliation as a closing posted from 19 (fornitureospedaliere_base), one savepoint per year."""
+        closings = self.env["account.fiscalyear.closing"].with_context(**QUIET).browse(
+            list(self.etl.id_map("account_fiscal_year_closing_fyc").values()))
         for closing in closings:
-            close = closing.move_config_ids.filtered(lambda c: c.code == "CHIU").move_id
-            opening = closing.move_config_ids.filtered(lambda c: c.code == "OPEJ").move_id
-            if not close or not opening:
-                continue
-            groups = defaultdict(lambda: Line.browse())
-            for line in (close | opening).line_ids:
-                if line.account_id.reconcile and not line.reconciled:
-                    groups[(line.account_id, line.partner_id)] |= line
-            plan = []
-            for (account, partner), part in groups.items():
-                if len(part.move_id) < 2:
-                    continue
-                if abs(round(sum(part.mapped("balance")), 2)) >= 0.01:
-                    self.etl.issue("closing_pair_unbalanced", "account_fiscal_year_closing_fyc", closing.year, account.code,
-                                   f"{partner.name or '-'}: chiusura e riapertura non si annullano ({sum(part.mapped('balance')):+.2f})")
-                    continue
-                plan.append(part)
             try:
-                # why: one plan per year; reconcile() per pair re-syncs the 300-line entries every time (20+ minutes)
                 with self.env.cr.savepoint():
-                    Line._reconcile_plan(plan)
-                reconciled += len(plan)
+                    unbalanced = closing._reconcile_closing_opening()
             except Exception as error:  # isolate the year, report it, go on
                 self.etl.issue("closing_pair_failed", "account_fiscal_year_closing_fyc", closing.year, "", str(error).splitlines()[0][:160])
-            _logger.info("closings %s: %s closing/opening pairs reconciled", closing.year, len(plan))
-        _logger.info("closings: %s closing/opening pairs reconciled", reconciled)
+                continue
+            for account, partner, balance in unbalanced:
+                self.etl.issue("closing_pair_unbalanced", "account_fiscal_year_closing_fyc", closing.year, account.code,
+                               f"{partner.name or '-'}: chiusura e riapertura non si annullano ({balance:+.2f})")
+            _logger.info("closings %s: closing/opening reconciled, %s pairs left open", closing.year, len(unbalanced))
 
     # ------------------------------------------------------------- template
     def pl_patterns(self):

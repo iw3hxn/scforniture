@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="wizard_report_financial_statements_report_exclude_closing" model="ir.ui.view">
+        <field name="name">wizard.report.financial.statements.report.exclude.closing</field>
+        <field name="model">trial.balance.report.wizard</field>
+        <field name="inherit_id" ref="l10n_it_financial_statements_report.wizard_report_financial_statements_report" />
+        <field name="arch" type="xml">
+            <field name="target_move" position="after">
+                <field name="exclude_closing_moves" />
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -474,6 +474,11 @@ msgid "Field Service Order"
 msgstr "Ordine assistenza sul campo"
 
 #. module: fornitureospedaliere_base
+#: model:ir.model,name:fornitureospedaliere_base.model_account_fiscalyear_closing
+msgid "Fiscal year closing"
+msgstr "Chiusura anno fiscale"
+
+#. module: fornitureospedaliere_base
 #: model:ir.model.fields,field_description:fornitureospedaliere_base.field_fsm_order__functional_check
 #: model_terms:ir.ui.view,arch_db:fornitureospedaliere_base.fsm_order_form
 msgid "Functional Check"

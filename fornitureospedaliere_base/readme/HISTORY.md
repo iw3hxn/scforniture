@@ -1,3 +1,22 @@
+## 19.0.1.3.0 (2026-12-03)
+
+### Features
+
+- I report della contabilità hanno l'opzione «Escludi le scritture di chiusura», attiva: un anno chiuso mostra i
+  suoi saldi nel bilancio di verifica, nello stato patrimoniale, nel conto economico e nei saldi dei partner, come
+  in 6.1 dove si lasciava fuori il periodo di chiusura (modulo nuovo account_financial_report_exclude_closing).
+  Dove: Contabilità > Rendicontazione > Rendiconti OCA > Bilancio di verifica, Resoconto bilancio contabile
+  Come provarlo: bilancio di verifica 2024 con e senza la spunta: con la spunta i saldi, senza tutto a zero
+
+### Bugfixes
+
+- Chiudendo un anno da Odoo, la chiusura e la riapertura si riconciliano cliente per cliente e fornitore per
+  fornitore, come negli anni chiusi in 6.1 (prima Odoo le abbinava per conto, con un solo abbinamento per tutti i
+  clienti: togliere la riconciliazione a uno la toglieva a tutti).
+  Dove: Contabilità > Contabilità > Chiusure anno fiscale
+  Come provarlo: chiudere l'anno con il modello «Chiusura esercizio (come 6.1)», Calcolare, Confermare e registrare:
+  in Riconciliazione non resta nessuna riga della chiusura
+
 ## 19.0.1.2.1 (2026-12-02)
 
 ### Features

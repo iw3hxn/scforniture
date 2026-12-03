@@ -1,6 +1,7 @@
 # SC Forniture Ospedaliere — Base: guida di installazione
 
-Modulo `fornitureospedaliere_base`, versione 19.0.1.2.0, Odoo 19 Community + OCA. Guida del 02/12/2026, scritta
+Modulo `fornitureospedaliere_base`, versione 19.0.1.3.0, Odoo 19 Community + OCA. Guida del 02/12/2026, aggiornata il
+03/12/2026 per la chiusura d'esercizio (19.0.1.3.0, provata sul db `fornitureospedaliere19_travaso7`), scritta
 sul db `fornitureospedaliere19` (copia locale con lo storico 6.1 migrato); la serie «/A» con i tipi d'ordine
 (19.0.1.1.0) e i flussi della 19.0.1.2.0 (approvazione, richieste d'acquisto, rotte, storico prezzi) sono provati sul
 db `fornitureospedaliere19_travaso4`. Le schermate sono prese da utenti reali
@@ -26,6 +27,8 @@ Odoo standard non ha. Estende le schede che già ci sono; l'unico menu nuovo è 
 | **Approvazione del preventivo** (dalla 19.0.1.2.0) | i tre gruppi di revisori della 6.1 (`sale_order_confirm`): **Vendite: validazione tecnica**, **del responsabile**, **ordine cliente**, usati dalle regole di approvazione del modulo OCA `sale_tier_validation`. Le regole le crea l'ETL (step `flows`), perché puntano ai tipi d'ordine migrati (§5.8) |
 | **Richieste d'acquisto dall'ordine** (dalla 19.0.1.2.0) | alla conferma di un ordine, i prodotti «acquista su ordine» generano una richiesta d'acquisto (OCA `purchase_request`) già approvata, una per ordine, con il **fornitore preferito** della riga (in 6.1 `sale_direct_buy`) e il cliente sulla riga; bottone **Richieste d'acquisto** sull'ordine |
 | **Storico prezzi** (dalla 19.0.1.2.0) | ogni variazione del prezzo di vendita o del costo di un prodotto, con data e utente (in 6.1 `product_price_history`, 499.119 righe migrate); bottone **Storico prezzi** sul prodotto per i responsabili |
+| **Chiusura d'esercizio** (dalla 19.0.1.3.0) | un anno chiuso da Odoo con il modello «Chiusura esercizio (come 6.1)» (modulo OCA `account_fiscal_year_closing`) riconcilia la chiusura con la riapertura per conto e per partner, come negli anni chiusi in 6.1: niente resta nelle partite aperte, e ogni cliente e fornitore ha il suo abbinamento (§5.10) |
+| **Report con l'anno chiuso** (dalla 19.0.1.3.0, modulo `account_financial_report_exclude_closing`) | opzione **Escludi le scritture di chiusura**, attiva di default, in Bilancio di verifica, Resoconto bilancio contabile (stato patrimoniale e conto economico), Mastro, Partite aperte e Scadenzario: un anno chiuso mostra i suoi saldi, come in 6.1 dove si lasciava fuori il periodo di chiusura. Senza l'opzione il 2024 si legge a zero |
 | **Fatturazione dai DDT** | i clienti si fatturano dai DDT (`l10n_it_delivery_note`), come in 6.1: un ordine chiuso in 6.1 il cui DDT era ancora «da fatturare» torna fatturabile dal bottone **Crea fattura** del DDT (§5.7) |
 
 ![La riparazione con i campi del modulo](img/riparazione.png)
@@ -45,6 +48,8 @@ Odoo standard non ha. Estende le schede che già ci sono; l'unico menu nuovo è 
 ![Dalla richiesta all'ordine fornitore: il fornitore è quello della riga](img/richiesta_crea_rdp.png)
 
 ![Lo storico prezzi di un prodotto](img/storico_prezzi.png)
+
+![Lo stato patrimoniale 2024 con «Escludi le scritture di chiusura»](img/bilancio_escludi_chiusure.png)
 
 ## 2. Cosa non fa
 
@@ -69,7 +74,10 @@ Odoo standard non ha. Estende le schede che già ci sono; l'unico menu nuovo è 
 | `sale-workflow` | `sale_order_type` (i negozi 6.1) |
 | `tier-validation` | `base_tier_validation`, `sale_tier_validation` (approvazione del preventivo; repository da aggiungere all'`addons_path`) |
 | `purchase-workflow` | `purchase_request` (richieste d'acquisto) |
-| `l10n-italy` | `l10n_it_delivery_note`, `l10n_it_abicab`, `l10n_it_vat_registries`, `l10n_it_account_vat_period_end_settlement`, `l10n_it_riba_oca` (oggi dalla PR OCA #5090, in `fornitureospedaliere/oca_pr`) |
+| `account-closing` | `account_fiscal_year_closing` (chiusura d'esercizio) |
+| `account-financial-reporting` | `account_financial_report` (bilancio di verifica, mastro, partite aperte) |
+| `fornitureospedaliere` (questo repository) | `account_financial_report_exclude_closing` (l'opzione dei report, modulo generico, senza nulla del cliente) |
+| `l10n-italy` | `l10n_it_financial_statements_report` (stato patrimoniale e conto economico), `l10n_it_delivery_note`, `l10n_it_abicab`, `l10n_it_vat_registries`, `l10n_it_account_vat_period_end_settlement`, `l10n_it_riba_oca` (oggi dalla PR OCA #5090, in `fornitureospedaliere/oca_pr`) |
 | `brand`, `product-attribute` | `product_brand`, `product_manufacturer` |
 | `sign`, `server-*`, `web`, `queue`, `account-*`, `bank-payment`, `reporting-engine`, `sale-workflow`, `purchase-workflow`, `stock-logistics-workflow`, `delivery-carrier`, `partner-contact` | dipendenze dei moduli sopra |
 
@@ -112,6 +120,18 @@ flock <scratchpad>/fo19_upgrade.lock ./odoo/odoo-bin -c etc/odoo_fornitureospeda
   numero nascosto «WH/OUT/DDT» preso a ogni consegna validata, lo spegne l'ETL togliendo quella sequenza dal tipo
   di operazione Consegne (§5.7).
 
+- Dalla 19.0.1.3.0 dipende da `account_fiscal_year_closing`, `l10n_it_financial_statements_report` (già installati
+  sul db migrato) e dal modulo nuovo `account_financial_report_exclude_closing`, che l'aggiornamento installa:
+  aggiunge il campo **Escludi le scritture di chiusura** ai report e una vista ereditata per ciascuno dei cinque
+  wizard. Nessun dato, nessun gruppo, nessuna regola. Comando, sul db di lavoro:
+
+  ```bash
+  flock /tmp/fo19_upgrade.lock ./odoo/odoo-bin -c etc/odoo_fornitureospedaliere.conf -d <db> \
+      -i account_financial_report_exclude_closing -u fornitureospedaliere_base --stop-after-init --no-http
+  ```
+
+  Poi va riavviato il server che serve il db, perché carichi il codice nuovo.
+
 **Cosa cambia per chi lavora**: sulle schede elencate compaiono i campi della 6.1. Dalla 19.0.1.1.0 il preventivo
 ha il campo **Tipo** (il negozio della 6.1), che decide team e numero: tipo Assistenza `26/0185/A` e seguenti, tipi
 Vendite e Me.Pa. `2026/0909/V`; il tipo proposto è Vendite. **Crea preventivo** da una riparazione dà il tipo
@@ -130,6 +150,16 @@ Dalla 19.0.1.2.0, sul db migrato (con lo step `flows`):
   con cliente e fornitore, e le trasforma in ordini fornitore;
 - **una riparazione** con ricambi «acquista su ordine» genera anch'essa una richiesta d'acquisto, in bozza (§8);
 - **i responsabili** vedono il bottone **Storico prezzi** sul prodotto; gli altri no. Il nome «Macchina» sostituisce «Attrezzatura» nei campi del modulo; i menu OCA restano «Attrezzature».
+
+Dalla 19.0.1.3.0, per chi fa la contabilità (Contabilità / Amministratore e chi legge i report):
+
+- **i report OCA** (*Contabilità › Rendicontazione › Rendiconti OCA*) si aprono con **Escludi le scritture di
+  chiusura** spuntato: il bilancio di verifica al 31/12/2024 mostra 158 conti con saldo invece di 4, lo stato
+  patrimoniale 2024 attività 1.531.264,37 € e passività 1.400.337,70 € invece di 32,89 € e 32,89 €. Chi vuole il
+  saldo dopo la chiusura toglie la spunta. Il Libro giornale e i registri IVA non cambiano;
+- **una chiusura registrata da Odoo** riconcilia chiusura e riapertura cliente per cliente e fornitore per
+  fornitore (per il 2025, provato senza salvare: 202 abbinamenti da due righe, invece di 5 abbinamenti di cui uno da
+  210 righe di partner diversi).
 
 ## 5. Configurazione, passo per passo
 
@@ -205,6 +235,32 @@ responsabile dell'app.
    - *Impostazioni › Utenti*: gli utenti Acquisti hanno **Responsabile richiesta di acquisto**, i venditori
      **Utente richiesta di acquisto**.
 
+10. **Chiudere un anno da Odoo (per esempio il 2026)**, come Contabilità / Amministratore (sul db migrato
+    egranatelli).
+    1. Prima: tutte le registrazioni del 2026 confermate. Il modello controlla le bozze («Controllare registrazioni
+       bozza»): se ce n'è una, **Calcolare** si ferma con l'elenco (ID e data) delle registrazioni in bozza.
+    2. *Contabilità › Contabilità › Chiusure anno fiscale › Nuovo*.
+    3. **Anno** = 2026: **Dalla data** 01/01/2026, **Alla data** 31/12/2026 e **Data apertura** 01/01/2027 si
+       compilano da soli.
+    4. **Modello chiusura** = «Chiusura esercizio (come 6.1)». Compaiono le quattro righe di **Configurazione
+       registrazioni**, ognuna con il suo registro: C-EC «Perdite e profitti» (i conti economici su 9900050005
+       PROFITTI E PERDITE), UT-PE «Perdite e profitti netti» (9900050005 su 2800450005 UTILE DI ESERCIZIO), CHIU
+       «Chiusura anno fiscale» (lo stato patrimoniale a zero, clienti e fornitori partita per partita) e OPEJ
+       «Apertura anno fiscale» (la riapertura al 01/01/2027).
+    5. **Calcolare**: lo stato diventa **Processata**. **Mostrare registrazioni** apre le quattro registrazioni in
+       bozza per controllarle; **Ricalcolare** le rifà se nel frattempo è cambiato qualcosa.
+    6. **Confermare e registrare**: lo stato diventa **Registrata**, le quattro registrazioni sono confermate e la
+       chiusura è riconciliata con la riapertura per conto e partner: le righe CHIU e OPEJ dei clienti, dei
+       fornitori e degli altri conti riconciliabili non compaiono nelle partite aperte, nello scadenzario né in
+       *Contabilità › Riconciliazione*.
+    7. Dopo: i report del 2026 con **Escludi le scritture di chiusura** spuntato mostrano i saldi dell'anno; il
+       2027 parte dalla riapertura. Per annullare: **Annulla** sulla chiusura (toglie le riconciliazioni e
+       cancella le quattro registrazioni), poi **Bozza**.
+
+    Provato senza salvare sul db `fornitureospedaliere19_travaso7` il 03/12/2026 sul 2025 (l'ultimo anno aperto),
+    come egranatelli: C-EC 107 righe, UT-PE 2, CHIU e OPEJ 268 ciascuna; 404 righe riconciliabili, 0 aperte, 202
+    abbinamenti da un solo partner.
+
 ## 6. Diritti
 
 Il modulo non ne aggiunge: ogni campo segue i diritti del documento su cui sta.
@@ -221,6 +277,8 @@ Il modulo non ne aggiunge: ogni campo segue i diritti del documento su cui sta.
 | Vendite: validazione ordine cliente | i preventivi da approvare | **Valida** / **Rifiuta** |
 | Acquisti / Utente con «Responsabile richiesta di acquisto» | tutte le richieste d'acquisto | **Crea RdP** dalle righe |
 | Vendite / Amministratore, Acquisti / Amministratore | **Storico prezzi** del prodotto e il menu *Vendite › Prodotti › Storico prezzi* | niente: lo storico è in sola lettura, lo scrive Odoo a ogni variazione |
+| Contabilità / Amministratore | **Chiusure anno fiscale** e i loro modelli | **Calcolare**, **Confermare e registrare**, **Annulla** (i diritti sono del modulo OCA, solo per questo gruppo) |
+| «Mostrare funzionalità contabili - Sola lettura» e superiori | i report OCA con **Escludi le scritture di chiusura** | l'opzione nel wizard, per la sola stampa |
 | Contabilità / Fatturazione (con Magazzino / Utente) | DDT da fatturare | **Crea fattura** sul DDT e *Azioni › Crea fatture* (il bottone è del solo gruppo Fatturazione) |
 
 Lo step `access` dell'ETL ha dato ai tecnici 6.1 (Repair/User) Magazzino/Utente, Assistenza sul campo/Dispatcher e
@@ -258,6 +316,16 @@ Contratti/Utente.
 9. **Storico prezzi**: come rscrepanti, prodotto «BANCO DI LAVORO 2 SCRIVANIA…», *Altro › Storico prezzi*: la riga
    6.1 del 23/09/2019 (costo da 1,00 a 660,00, Sabrina Isidori). Come sisidori il bottone non c'è.
 
+10. **Report con l'anno chiuso** (provati a schermo come egranatelli sul db `fornitureospedaliere19_travaso7` il
+    03/12/2026, su un server di prova): *Contabilità › Rendicontazione › Rendiconti OCA › Bilancio di verifica*,
+    **Intervallo date** 2024, **Escludi le scritture di chiusura** spuntato (lo è già), **Visualizza**: 158 conti
+    con saldo finale diverso da zero, 1400 CREDITI V/CLIENTI 708.009,91 €. Senza la spunta: 4 conti (i residui
+    della 6.1 sotto), 1400 a 0,00 €. *Resoconto bilancio contabile*, **Tipo di rendiconto** Stato patrimoniale, 2024:
+    attività 1.531.264,37 €, passività 1.400.337,70 €; conto economico 2024: utile 137.216,13 €. I saldi per conto
+    sono quelli della 6.1 senza le scritture di chiusura: 351 conti 6.1 confrontati, 0 differenze (escluso
+    2800450005, che nei report OCA porta gli utili degli anni prima). I saldi dei partner al 31/12/2024: crediti
+    708.009,91 €, debiti 398.734,79 €; senza la spunta 0,00 €.
+
 **Disinstallare.** *Applicazioni › SC Forniture Ospedaliere - Base › Disinstalla*. Si perdono le colonne del modulo
 e quindi i dati 6.1 che portano (codici cliente, ore dei rapporti, matricole, ordine del cliente): su un db
 migrato non va disinstallato. Disinstallare prima `fornitureospedaliere_report`, che dipende da questo modulo.
@@ -294,3 +362,11 @@ migrato non va disinstallato. Disinstallare prima `fornitureospedaliere_report`,
    i 123 servizi «produrre» non hanno rotte in 19.
 11. **Posizioni fiscali create dalla 6.1**: collegate alle imposte 19 dallo step `settings` dell'ETL (decisione di
    Carlo del 02/12/2026; dettaglio in `mappa_61_19.md` §7).
+12. **Residui delle chiusure 6.1**: con **Escludi le scritture di chiusura** tolto, il 31/12/2024 non è a zero su
+    quattro conti, che restano a saldo anche dopo le chiusure importate dalla 6.1: 2400150005 DENARO IN CASSA −32,89 € e 4000 DEBITI
+    V/FORNITORI 32,89 €; 4100050005NONUSARE FATTURE DA RICEVERE −16.669,61 € e 5500050010 BILANCIO DI CHIUSURA
+    16.669,61 €. Sono dati della 6.1, da guardare con chi tiene la contabilità.
+13. **Stato patrimoniale e utile**: nello stato patrimoniale 2024 la differenza fra attività e passività
+    (130.926,67 €) non è l'utile del conto economico (137.216,13 €): mancano 6.289,46 €, causa non ancora cercata.
+    Il bilancio di verifica dello stesso anno torna conto per conto con la 6.1, quindi è da guardare nella
+    classificazione dei conti del report `l10n_it_financial_statements_report`.
