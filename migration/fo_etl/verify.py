@@ -11,13 +11,12 @@ Only differences ≥ 0,01 € are listed; the log prints the totals.
 """
 
 import csv
+import importlib
 import logging
 import os
 from collections import defaultdict
 
 from odoo.exceptions import UserError
-
-from odoo.addons.l10n_it_financial_statements_report.models import account_account as financial_statements
 
 from .moves import MoveStep
 
@@ -74,6 +73,9 @@ class VerifyStep:
         With the upstream module the balance sheet shows the 2024 prepayments negative (-3.144,73) and assets minus
         liabilities off by 6.289,46, without any other error: the travaso stops here instead.
         """
+        # why: run.py imports this file before the addons path is set up, so the module is looked up once the registry is
+        # loaded, from the folder that won in the addons path
+        financial_statements = importlib.import_module("odoo.addons.l10n_it_financial_statements_report.models.account_account")
         if "asset_prepayments" in financial_statements.ACCOUNT_TYPES_NEGATIVE_SIGN:
             raise UserError(
                 f"l10n_it_financial_statements_report loaded from {financial_statements.__file__}: prepayments have the "
