@@ -62,7 +62,7 @@ LAZY_STEPS = {
     "tools": ("tools", "ToolsStep"),
     # 03/12/2026: year-end closings, bank statements and cash registers
     "closings": ("closings", "ClosingStep"),
-    "credit_calls": ("credit_calls", "CreditCallStep"),  # 6.1 payment reminder calls → notes on the customer
+    "credit_calls": ("credit_calls", "CreditCallStep"),  # 6.1 payment reminder calls → OCA overdue reminders and call activities
     "statements": ("statements", "StatementStep"),
     "statements_open": ("statements", "OpenStatementStep"),  # 2026 draft statements: cut-over only, not in travaso.sh
 }

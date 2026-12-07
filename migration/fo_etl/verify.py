@@ -15,6 +15,10 @@ import logging
 import os
 from collections import defaultdict
 
+from odoo.exceptions import UserError
+
+from odoo.addons.l10n_it_financial_statements_report.models import account_account as financial_statements
+
 from .moves import MoveStep
 
 _logger = logging.getLogger("fo_etl")
@@ -64,7 +68,20 @@ class VerifyStep:
         self._write("verify_closings.tsv", ["data", "registro", "numero", "totale 6.1", "totale 19", "differenza"], rows)
         _logger.info("verify closings: %s entries, %s differ", checked, len(rows))
 
+    def _check_statement_signs(self):
+        """Prepayments are an asset: the fixed module (OCA/l10n-italy#5377, oca_pr) must be the one loaded.
+
+        With the upstream module the balance sheet shows the 2024 prepayments negative (-3.144,73) and assets minus
+        liabilities off by 6.289,46, without any other error: the travaso stops here instead.
+        """
+        if "asset_prepayments" in financial_statements.ACCOUNT_TYPES_NEGATIVE_SIGN:
+            raise UserError(
+                f"l10n_it_financial_statements_report loaded from {financial_statements.__file__}: prepayments have the "
+                "negative sign. Put fornitureospedaliere/oca_pr before l10n-italy in the addons_path."
+            )
+
     def run(self):
+        self._check_statement_signs()
         # every posted 6.1 entry, closings included: since the «closings» step each one has its 19 twin
         self._closings()
         sub_partner = MoveStep(self.etl)._subaccount_partners()

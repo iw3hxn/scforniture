@@ -1,0 +1,1 @@
+Prepayments are assets: the balance sheet adds them instead of subtracting them, so assets minus liabilities equals the result of the period again (port of OCA/l10n-italy#5377 to 19.0).

@@ -12,7 +12,7 @@
 #
 # Si ferma al primo errore. Ripartibile: un passo finito lascia <cartella_report>/state/<passo>.done e non si
 # rifà; uno step ETL interrotto riparte da dove era (gli step saltano i record con xmlid fo61 già presente).
-# Variabili: YEARS (default 2014..anno corrente), MIN_FREE_GB (default 30), CONF, FORCE_RESTORE=1,
+# Variabili: W (workspace, default la macchina di sviluppo), YEARS (default 2014..anno corrente), MIN_FREE_GB (default 30), CONF, FORCE_RESTORE=1,
 # STOP_AFTER=<passo> (si ferma dopo quel passo).
 set -u
 set -o pipefail
@@ -26,7 +26,7 @@ DB=$2
 REPORT=$(realpath -m "$3")
 SRC=${4:-fornitureospedaliere61_travaso}
 
-W=/home/carlo/PycharmProjects/odoo19
+W=${W:-/home/carlo/PycharmProjects/odoo19}  # workspace: odoo/, .venv/, fornitureospedaliere/
 PY=$W/.venv/bin/python
 CONF=${CONF:-$W/etc/odoo_fornitureospedaliere.conf}
 RUN=$W/fornitureospedaliere/migration/run.py

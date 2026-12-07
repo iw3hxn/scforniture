@@ -5,7 +5,8 @@ The production dump has no filestore: every ir_attachment row has db_datas NULL 
 This script reads `datas` of each attachment and writes it to DEST/<store_fname>, the same layout as
 the 6.1 filestore, so the ETL can read files by store_fname.
 
-- ids come from the local copy of the dump (or, with --since-id, also newer ones from production);
+- ids come from --local-db: the 6.1 db restored from the dump taken at the stop, so the files born after the first
+  download are fetched too;
 - resumable: a file already on disk with the expected size is skipped;
 - the production certificate is expired: TLS verification is off for this host only.
 

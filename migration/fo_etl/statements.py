@@ -123,6 +123,11 @@ class StatementStep:
                     if st["state"] == "confirm":
                         self.etl.issue("statement_line_no_move", "account_bank_statement_line", line["id"], st["name"],
                                        f"{line['date']} {float(line['amount'] or 0):.2f} «{line['name']}»: confermata senza scrittura in 6.1")
+                    else:
+                        # the bank work in progress at the stop: it enters only with the cut-over step «statements_open»
+                        self.etl.issue("statement_draft_line", "account_bank_statement_line", line["id"], st["name"],
+                                       f"{line['date']} {float(line['amount'] or 0):.2f} «{line['name']}»: estratto in bozza, "
+                                       "da portare con lo step statements_open dopo verify")
                     continue
                 move19 = moves.get(move61)
                 if not move19:
