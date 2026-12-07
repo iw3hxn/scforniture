@@ -135,6 +135,7 @@ step 12_reconcile etl reconcile
 step 12a_closings etl closings
 step 12b_fiscal_years etl fiscal_years
 step 12c_statements etl statements
+step 12d_credit_calls etl credit_calls
 for y in $YEARS; do step "13_purchases_$y" etl purchases "$y"; done
 step 13_purchases_all etl purchases
 for y in $YEARS; do step "14_sales_$y" etl sales "$y"; done
